@@ -100,6 +100,11 @@ with the native control. `Pack.InputColumnNumeric`, `InputColumnDecimal` and
 `InputColumnIsoDate` reject characters that do not belong to their stored
 value; `disgust.io.br.Pack` provides CPF/CNPJ, phone, CEP and BRL masks.
 
+Column-style form factories use the shared `Pack.FORM_FIELD_WIDTH` default
+(220 px). In horizontal forms, keep those fields at their preferred width and
+let `Row`/`FlowRow` own the spacing; wrapping every fixed-width field in a
+`fillWidth()` container produces large empty gaps and inconsistent alignment.
+
 ## Tooltip and IconButton
 
 ```java

@@ -48,6 +48,7 @@ import java.util.function.Function;
 public final class Pack {
 
     private Pack() {}
+    public static final int FORM_FIELD_WIDTH = 220;
 
     // ---------------- Ícones ----------------
 
@@ -310,7 +311,7 @@ public final class Pack {
 
 
     public static Component InputColumnNumeric(String label, State<String> inputState, String placeholder) {
-        var inputProps = getInputProps(placeholder).width(100);
+        var inputProps = getInputProps(placeholder).width(FORM_FIELD_WIDTH);
 
         var input = new Input(inputState, inputProps)
                 .onChange(value -> {
@@ -327,7 +328,7 @@ public final class Pack {
 
     /** ISO date entry (yyyy-MM-dd); rejects letters and limits the stored value to ten characters. */
     public static Component InputColumnIsoDate(String label, State<String> inputState) {
-        var input = new Input(inputState, getInputProps("AAAA-MM-DD").width(140))
+        var input = new Input(inputState, getInputProps("AAAA-MM-DD").width(FORM_FIELD_WIDTH))
                 .onChange(value -> {
                     String date = IsoDateInputFormat.normalize(value);
                     return OnChangeResult.of(date, date);
@@ -340,7 +341,7 @@ public final class Pack {
 
     /** Decimal entry stored with a dot separator, suitable for BigDecimal models. */
     public static Component InputColumnDecimal(String label, State<String> inputState, String placeholder) {
-        var input = new Input(inputState, getInputProps(placeholder).width(140))
+        var input = new Input(inputState, getInputProps(placeholder).width(FORM_FIELD_WIDTH))
                 .onInitialize(value -> OnChangeResult.of(DecimalInputFormat.display(value), value == null ? "" : value))
                 .onChange(value -> {
                     String normalized = DecimalInputFormat.normalize(value);
@@ -363,7 +364,7 @@ public final class Pack {
     }
 
     private static Component inputColumnDecimalFixedScale(String label, State<String> inputState, String placeholder, int scale) {
-        var input = new Input(inputState, getInputProps(placeholder).width(140))
+        var input = new Input(inputState, getInputProps(placeholder).width(FORM_FIELD_WIDTH))
                 .onInitialize(value -> {
                     String stored = DecimalInputFormat.fixedScaleFromStored(value, scale);
                     return OnChangeResult.of(DecimalInputFormat.display(stored), stored);
@@ -385,7 +386,7 @@ public final class Pack {
     public static Component InputColumnComEnterHandler(String label, ReadableState<String> inputState, String placeholder,
                                                        Runnable onEnter, Ref<Input> ref) {
         var input = new Input((State<String>) inputState,
-                getInputProps(placeholder).width(100).borderWidth(ThemeManager.theme().border().width())
+                getInputProps(placeholder).width(FORM_FIELD_WIDTH).borderWidth(ThemeManager.theme().border().width())
                         .borderColor(ThemeManager.theme().colors().border()).borderRadius(ThemeManager.theme().border().radiusMd())
         ).onEnter(onEnter);
         if (ref != null) input.ref(ref);

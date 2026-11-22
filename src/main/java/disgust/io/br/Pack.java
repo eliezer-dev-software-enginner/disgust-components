@@ -33,7 +33,7 @@ public final class Pack {
     }
 
     public static Component InputColumnCep(String label, State<String> inputState) {
-        var inputProps = getInputProps("00000-000", 120);
+        var inputProps = getInputProps("00000-000", disgust.io.Pack.FORM_FIELD_WIDTH);
 
         var input = new Input(inputState, inputProps)
                 .onInitialize(value -> OnChangeResult.of(FormatterPack.formatCep(value), value))
@@ -50,7 +50,7 @@ public final class Pack {
     }
 
     public static Component InputColumnCpf(String label, State<String> inputState) {
-        var inputProps = getInputProps("000.000.000-00", 160);
+        var inputProps = getInputProps("000.000.000-00", disgust.io.Pack.FORM_FIELD_WIDTH);
 
         var input = new Input(inputState, inputProps)
                 .onInitialize(value -> OnChangeResult.of(FormatterPack.formatCpf(value), value))
@@ -68,7 +68,7 @@ public final class Pack {
 
     /** Accepts CPF (11 digits) or alphanumeric CNPJ (14 characters) in one field. */
     public static Component InputColumnCpfCnpj(String label, State<String> inputState) {
-        var input = new Input(inputState, getInputProps("CPF ou CNPJ", 190))
+        var input = new Input(inputState, getInputProps("CPF ou CNPJ", disgust.io.Pack.FORM_FIELD_WIDTH))
                 .onInitialize(value -> {
                     String raw = value == null ? "" : value.toUpperCase().replaceAll("[^0-9A-Z]", "");
                     return OnChangeResult.of(formatCpfCnpj(raw), raw);
@@ -89,7 +89,7 @@ public final class Pack {
     }
 
     public static Component InputColumnCnpjAlfanumerico(String label, State<String> inputState) {
-        var inputProps = getInputProps("AA.AAA.AAA/AAAA-DD", 190);
+        var inputProps = getInputProps("AA.AAA.AAA/AAAA-DD", disgust.io.Pack.FORM_FIELD_WIDTH);
 
         var input = new Input(inputState, inputProps)
                 .onInitialize(value -> OnChangeResult.of(FormatterPack.formatCnpj(value), value))
@@ -106,7 +106,7 @@ public final class Pack {
     }
 
     public static Component InputColumnPhone(String label, State<String> inputState) {
-        var inputProps = getInputProps("(00) 00000-0000", 160);
+        var inputProps = getInputProps("(00) 00000-0000", disgust.io.Pack.FORM_FIELD_WIDTH);
 
         var input = new Input(inputState, inputProps)
                 .onInitialize(value -> OnChangeResult.of(FormatterPack.formatPhone(value), value))
@@ -126,7 +126,7 @@ public final class Pack {
 
     public static Component InputColumnCurrency(String label, State<String> inputState, boolean disableInput) {
         var fonticon = Feather.DOLLAR_SIGN.create(15, Color.web("green"));
-        var inputProps = getInputProps("R$ 0,00", 140);
+        var inputProps = getInputProps("R$ 0,00", disgust.io.Pack.FORM_FIELD_WIDTH);
         if (disableInput) {
             fonticon = Feather.SLASH.create(13,Color.web("red"));
             inputProps.disable();
