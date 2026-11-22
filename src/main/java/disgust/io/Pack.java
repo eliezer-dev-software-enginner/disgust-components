@@ -325,6 +325,19 @@ public final class Pack {
                 .c_child(input);
     }
 
+    /** ISO date entry (yyyy-MM-dd); rejects letters and limits the stored value to ten characters. */
+    public static Component InputColumnIsoDate(String label, State<String> inputState) {
+        var input = new Input(inputState, getInputProps("AAAA-MM-DD").width(140))
+                .onChange(value -> {
+                    String date = IsoDateInputFormat.normalize(value);
+                    return OnChangeResult.of(date, date);
+                })
+                .lockCursorToEnd();
+        return new Column()
+                .c_child(new Text(label, new TextProps().fontSize(ThemeManager.theme().typography().small())))
+                .c_child(input);
+    }
+
     /** Decimal entry stored with a dot separator, suitable for BigDecimal models. */
     public static Component InputColumnDecimal(String label, State<String> inputState, String placeholder) {
         var input = new Input(inputState, getInputProps(placeholder).width(140))

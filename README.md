@@ -94,6 +94,12 @@ The pack also provides `password`, `textArea`, `date`, `switchControl`,
 `radioGroup`, `option`, and `slider`. The [visual catalog](web/) shows every
 control and includes copyable Java API examples.
 
+`select` accepts both a fixed `Iterable<T>` and a reactive
+`ReadableState<List<T>>`, so asynchronously loaded choices remain synchronized
+with the native control. `Pack.InputColumnNumeric`, `InputColumnDecimal` and
+`InputColumnIsoDate` reject characters that do not belong to their stored
+value; `disgust.io.br.Pack` provides CPF/CNPJ, phone, CEP and BRL masks.
+
 ## Tooltip and IconButton
 
 ```java

@@ -2,6 +2,7 @@ package disgust.io;
 
 import java.util.List;
 import megalodonte.base.state.State;
+import megalodonte.base.state.ReadableState;
 import megalodonte.components.Checkbox;
 import megalodonte.components.DatePicker;
 import megalodonte.components.RadioGroup;
@@ -28,6 +29,8 @@ class InputsPackApiTest {
                 .getMethod("textArea", State.class, InputProps.class).getReturnType());
         assertEquals(Select.class, InputsPack.class
                 .getMethod("select", Iterable.class, State.class).getReturnType());
+        assertEquals(Select.class, InputsPack.class
+                .getMethod("select", ReadableState.class, State.class).getReturnType());
         assertEquals(DatePicker.class, InputsPack.class
                 .getMethod("date", State.class).getReturnType());
         assertEquals(Checkbox.class, InputsPack.class

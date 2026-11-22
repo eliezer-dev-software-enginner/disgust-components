@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 import megalodonte.base.state.State;
+import megalodonte.base.state.ReadableState;
 import megalodonte.components.Checkbox;
 import megalodonte.components.DatePicker;
 import megalodonte.components.RadioGroup;
@@ -53,6 +54,12 @@ public final class InputsPack {
     }
 
     public static <T> Select<T> select(Iterable<T> items, State<T> selected) {
+        return new Select<T>()
+                .items(Objects.requireNonNull(items, "items"))
+                .value(Objects.requireNonNull(selected, "selected"));
+    }
+
+    public static <T> Select<T> select(ReadableState<List<T>> items, State<T> selected) {
         return new Select<T>()
                 .items(Objects.requireNonNull(items, "items"))
                 .value(Objects.requireNonNull(selected, "selected"));
