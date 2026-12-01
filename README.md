@@ -9,6 +9,22 @@ uses Java 25 and JavaFX 25.0.1; `disgust-components-android` targets Java 17 and
 the native Megalodonte Android bridge. Configure the theme before constructing
 components.
 
+The repository root is an aggregator. Platform code is physically isolated:
+
+```text
+android/             Native Android component library
+desktop/             JavaFX component library
+desktop/icons/       JavaFX Feather icon library
+desktop/showcase/    Optional desktop showcase application
+web/                 Shared static documentation
+docs/                Shared design documentation
+```
+
+There is no shared `core` module: the current common concepts already come from
+Megalodonte contracts, while each Disgust factory returns a platform-specific
+component. Android never depends on `desktop`, and Desktop never depends on
+`android`.
+
 The [Material catalog](docs/MATERIAL_COMPONENTS.md) documents native
 compositions inspired by the main MUI controls. They use Megalodonte components
 and never load a browser or WebView.
@@ -58,9 +74,10 @@ Android renderer.
 
 ## Icon architecture
 
-`disgust-icons` is a separate Gradle subproject and Java module
+`desktop/icons` is a separate Gradle subproject and Java module
 (`disgust.icons`), published as `disgust:disgust-icons:1.0.0-beta`. It depends
-on `megalodonte-base` and JavaFX without depending on `disgust-components` or
+on `megalodonte-base-desktop` and JavaFX without depending on the Desktop
+components artifact or
 Ikonli. Megalodonte applications can therefore use the icons without importing
 the UI packs. `disgust-components` depends on this module and reexports it
 through JPMS.
@@ -206,9 +223,9 @@ masks, and compositions. Its actions only produce local feedback; they do not
 use a database or external services.
 
 ```powershell
-./gradlew.bat :disgust-ui:run
-./gradlew.bat :disgust-ui:build
-./gradlew.bat :disgust-ui:test
+./gradlew.bat :desktop:showcase:run
+./gradlew.bat :desktop:showcase:build
+./gradlew.bat :desktop:showcase:test
 ```
 
 On Linux, replace `./gradlew.bat` with `./gradlew` in Gradle commands.
@@ -219,7 +236,7 @@ one of its tasks is explicitly requested. It does not apply `maven-publish` or
 publish artifacts. Enable `-PwithUi=true` during Gradle synchronization to
 import it into an IDE. This option includes the module in that session and
 therefore in its aggregate tasks as well. Showcase tests generate previews in
-`disgust-ui/build/reports/previews`.
+`desktop/showcase/build/reports/previews`.
 
 ### Libraries
 
@@ -228,8 +245,8 @@ therefore in its aggregate tasks as well. Showcase tests generate previews in
 ./gradlew.bat publishToMavenLocal
 ```
 
-The second command publishes both artifacts. Applications that only need icons
-can use:
+The second command publishes the Desktop components, Desktop icons and Android
+components artifacts. Applications that only need Desktop icons can use:
 
 ```kotlin
 implementation("disgust:disgust-icons:1.0.0-beta")

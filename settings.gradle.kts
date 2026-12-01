@@ -1,10 +1,9 @@
 rootProject.name = "disgust-components"
-include("disgust-icons")
-include("disgust-components-android")
+include(":desktop", ":desktop:icons", ":android")
 
 // The showcase is opt-in: ordinary build/test/publication never configure it.
 if (gradle.startParameter.taskNames.any {
-        it.startsWith(":disgust-ui:") || it.startsWith("disgust-ui:")
+        it.startsWith(":desktop:showcase:") || it.startsWith("desktop:showcase:")
     } || providers.gradleProperty("withUi").orNull == "true") {
-    include("disgust-ui")
+    include(":desktop:showcase")
 }

@@ -15,7 +15,7 @@ javafx {
     modules("javafx.controls", "javafx.graphics")
 }
 dependencies {
-    implementation(project(":"))
+    implementation(project(":desktop"))
     implementation("megalodonte:megalodonte-theme:1.0.0-beta")
     runtimeOnly("org.slf4j:slf4j-simple:2.0.17")
     testImplementation(platform("org.junit:junit-bom:5.10.0"))
@@ -23,7 +23,10 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
-application { mainClass.set("disgust.ui.Main") }
+application {
+    mainClass.set("disgust.ui.Main")
+    applicationName = "disgust-ui"
+}
 tasks.test { useJUnitPlatform() }
 
 tasks.named<JavaExec>("run") {

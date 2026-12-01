@@ -14,7 +14,7 @@ This content **is not a web component library**:
   appearance of native controls.
 
 The source of truth for each component is its Java implementation under
-`src/main` or, when the control belongs to the framework,
+`desktop/src/main`, `android/src/main` or, when the control belongs to the framework,
 `megalodonte-components`. The catalog must use the names, types, constraints,
 and examples from those APIs rather than creating a second component hierarchy.
 

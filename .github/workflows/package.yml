@@ -12,7 +12,7 @@ jobs:
   package:
     uses: eliezer-dev-software-enginner/megalodonte-packaging/.github/workflows/package-javafx.yml@main
     with:
-      project-directory: disgust-ui
+      project-directory: desktop/showcase
       artifact-name: disgust-ui
       dependencies: 'pack-utilities'
       release: false

@@ -8,7 +8,7 @@ main_class = "disgust.ui.Main"
 
 [build]
 mode = "distribution"
-tasks = [":disgust-ui:installDist"]
+tasks = [":desktop:showcase:installDist"]
 jar = "build/install/disgust-ui/lib/disgust-ui-*.jar"
 
 [javafx]
