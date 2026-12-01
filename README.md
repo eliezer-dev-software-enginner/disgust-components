@@ -262,10 +262,10 @@ name; this repository does not configure a metadata transformation for it.
 
 ## License
 
-Disgust is described as MIT, but this repository does not contain its own
-license file; the project terms require confirmation from the maintainer. The
-Feather font is MIT, and the mapping adapted from Ikonli is Apache-2.0. Licenses
-and attribution for these resources are included under `META-INF` in the
-`disgust-icons` JAR.
+This project is licensed under the [MIT License](LICENSE).
+
+The Feather font is MIT, and the mapping adapted from Ikonli is Apache-2.0.
+Licenses and attribution for these resources are included under `META-INF` in
+the `disgust-icons` JAR.
 
 Developed by **Eliezer**.
