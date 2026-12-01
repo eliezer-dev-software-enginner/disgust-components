@@ -1,0 +1,143 @@
+package disgust.io;
+
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import megalodonte.base.components.Component;
+import megalodonte.base.state.ReadableState;
+import megalodonte.base.state.State;
+import megalodonte.base.theme.ThemeManager;
+import megalodonte.components.DatePicker;
+import megalodonte.components.Select;
+import megalodonte.components.Text;
+import megalodonte.components.inputs.Input;
+import megalodonte.components.inputs.OnChangeResult;
+import megalodonte.components.inputs.TextAreaInput;
+import megalodonte.components.layout_components.Column;
+import megalodonte.components.layout_components.Row;
+import megalodonte.props.ColumnProps;
+import megalodonte.props.DatePickerProps;
+import megalodonte.props.InputProps;
+import megalodonte.props.SelectProps;
+import megalodonte.props.TextProps;
+
+/** Declarative Disgust compositions sized for native Android layouts. */
+public final class Pack {
+    private Pack() { }
+
+    private static int bodySize() { return ThemeManager.theme().typography().body(); }
+    private static int smallSize() { return ThemeManager.theme().typography().small(); }
+
+    public static Row TextWithDetails(String label, Object value) {
+        return new Row().children(
+                new Text(label, new TextProps().fontSize(bodySize()).bold()),
+                new Text(value == null ? "" : value.toString(), new TextProps().fontSize(bodySize()))
+        );
+    }
+
+    public static Column TextColumn(String label, String value) {
+        return new Column(new ColumnProps().spacingOf(4)).children(
+                new Text(label, new TextProps().fontSize(bodySize()).bold()),
+                new Text(value == null ? "" : value, new TextProps().fontSize(bodySize()))
+        );
+    }
+
+    public static Row TextWithValue(String label, ReadableState<String> value) {
+        return new Row().children(
+                new Text(label, new TextProps().fontSize(bodySize()).bold()),
+                new Text(Objects.requireNonNull(value), new TextProps().fontSize(bodySize()))
+        );
+    }
+
+    public static Text FormTitle(String title) {
+        return new Text(title, new TextProps().fontSize(ThemeManager.theme().typography().title()).bold());
+    }
+
+    public static Text FormTitle(String title, String color) {
+        return new Text(title, new TextProps().fontSize(ThemeManager.theme().typography().title()).bold().textColor(color));
+    }
+
+    public static Text FormSubtitle(String title) {
+        return new Text(title, new TextProps().fontSize(ThemeManager.theme().typography().subtitle()));
+    }
+
+    public static Text FormSubtitle(String title, String color) {
+        return new Text(title, new TextProps().fontSize(ThemeManager.theme().typography().subtitle()).textColor(color));
+    }
+
+    public static InputProps getInputProps(String placeholder) {
+        return new InputProps().placeHolder(placeholder).fontSize(smallSize()).outlined().fillWidth();
+    }
+
+    public static Column InputColumn(String label, State<String> state, String placeholder) {
+        return labeled(label, new Input(state, getInputProps(placeholder)));
+    }
+
+    public static Component InputColumnNumeric(String label, State<String> state, String placeholder) {
+        var input = new Input(state, getInputProps(placeholder)).onChange(value -> {
+            String numeric = value == null ? "" : value.replaceAll("[^0-9]", "");
+            return OnChangeResult.of(numeric, numeric);
+        });
+        return labeled(label, input);
+    }
+
+    public static Component InputColumnDecimal(String label, State<String> state, String placeholder) {
+        var input = new Input(state, getInputProps(placeholder))
+                .onInitialize(value -> OnChangeResult.of(DecimalInputFormat.display(value), value == null ? "" : value))
+                .onChange(value -> {
+                    String stored = DecimalInputFormat.normalize(value);
+                    return OnChangeResult.of(DecimalInputFormat.display(stored), stored);
+                });
+        return labeled(label, input);
+    }
+
+    public static Component InputColumnDecimalFixedTwo(String label, State<String> state, String placeholder) {
+        return fixedDecimal(label, state, placeholder, 2);
+    }
+
+    public static Component InputColumnDecimalFixedThree(String label, State<String> state, String placeholder) {
+        return fixedDecimal(label, state, placeholder, 3);
+    }
+
+    private static Component fixedDecimal(String label, State<String> state, String placeholder, int scale) {
+        var input = new Input(state, getInputProps(placeholder))
+                .onInitialize(value -> {
+                    String stored = DecimalInputFormat.fixedScaleFromStored(value, scale);
+                    return OnChangeResult.of(DecimalInputFormat.display(stored), stored);
+                })
+                .onChange(value -> {
+                    String stored = DecimalInputFormat.fixedScaleFromInput(value, scale);
+                    return OnChangeResult.of(DecimalInputFormat.display(stored), stored);
+                });
+        return labeled(label, input);
+    }
+
+    public static Component TextAreaColumn(String label, State<String> state, String placeholder) {
+        return TextAreaColumn(label, state, placeholder, 96);
+    }
+
+    public static Component TextAreaColumn(String label, State<String> state, String placeholder, int minHeight) {
+        var props = getInputProps(placeholder).minHeight(minHeight).fillWidth();
+        return labeled(label, new TextAreaInput(state, props));
+    }
+
+    public static Component DatePickerColumn(State<LocalDate> state, String label) {
+        var props = new DatePickerProps()
+                .value(state)
+                .pattern("dd/MM/yyyy", new Locale("pt", "BR"))
+                .placeHolder("dd/mm/aaaa")
+                .editable(false);
+        return labeled(label, DatePicker.localDate(state, props));
+    }
+
+    public static Component SelectColumn(String label, List<String> items, State<String> selected) {
+        return labeled(label, new Select(selected, items, new SelectProps().minWidth(220)));
+    }
+
+    private static Column labeled(String label, Component field) {
+        return new Column(new ColumnProps().spacingOf(6).fillWidth()).children(
+                new Text(label, new TextProps().fontSize(smallSize())), field
+        );
+    }
+}

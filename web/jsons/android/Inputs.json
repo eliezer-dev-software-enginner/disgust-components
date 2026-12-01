@@ -1,0 +1,30 @@
+{
+  "component": "Inputs",
+  "package": "disgust.io.InputsPack",
+  "description": "Entradas Megalodonte ligadas a State e renderizadas por controles Android nativos.",
+  "props": {
+    "state": {"type":"State<T>","required":true,"description":"Fonte de verdade reativa do valor."},
+    "props": {"type":"InputProps | SelectProps","description":"Aparência Material, tamanho, label, placeholder e ações IME."},
+    "label": {"type":"String","description":"Texto visível e acessível de checkbox e switch."}
+  },
+  "constraints": [
+    "Select Android trabalha com List<String> e State<String>",
+    "date usa valor ISO em State<String>; localDate liga State<LocalDate>",
+    "Mudanças de estado vindas de background devem voltar por UI.runOnUi(...)",
+    "Os componentes são declarativos e não expõem a View Android"
+  ],
+  "examples": [
+    {
+      "title":"Texto, senha e observações",
+      "description":"Os campos usam a variante Material configurada em InputProps.",
+      "preview":[{"control":"text","label":"Nome","placeholder":"Digite seu nome"},{"control":"password","label":"Senha","value":"segredo"},{"control":"textarea","label":"Observações","wide":true}],
+      "code":"private final State<String> name = State.of(\"\");\nprivate final State<String> password = State.of(\"\");\nprivate final State<String> notes = State.of(\"\");\n\nvar nameInput = InputsPack.text(name,\n        new InputProps().label(\"Nome\").outlined().fillWidth());\nvar passwordInput = InputsPack.password(password,\n        new InputProps().label(\"Senha\").outlined().fillWidth());\nvar notesInput = InputsPack.textArea(notes,\n        new InputProps().label(\"Observações\").minHeight(96).fillWidth());"
+    },
+    {
+      "title":"Seleção, data e toggles",
+      "description":"Valores permanecem tipados no estado da tela ou ViewModel.",
+      "preview":[{"control":"select","label":"Categoria","options":["Produto","Serviço"],"value":"Produto"},{"control":"date","label":"Entrega","value":"2026-12-01"},{"control":"checkbox","label":"Aceito os termos","checked":true},{"control":"switch","label":"Sincronização automática","checked":true}],
+      "code":"var category = InputsPack.select(\n        List.of(\"Produto\", \"Serviço\"), selectedCategory);\nvar delivery = InputsPack.localDate(deliveryDate);\nvar terms = InputsPack.checkbox(\"Aceito os termos\", accepted);\nvar sync = InputsPack.switchControl(\"Sincronização automática\", automatic);"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "component": "Buttons",
+  "package": "disgust.io.ButtonsPack",
+  "description": "Botões Disgust renderizados como widgets Android nativos, com variantes semânticas, estilos, tamanhos, largura total e drawables nativos.",
+  "props": {
+    "text": {"type": "String", "required": true, "description": "Rótulo visível do botão."},
+    "variant": {"enumRef": "ButtonVariant", "default": "PRIMARY", "description": "Cor semântica resolvida pelo tema."},
+    "style": {"enumRef": "ButtonStyle", "default": "FILLED", "description": "Apresentação preenchida, delineada ou textual."},
+    "size": {"enumRef": "ButtonSize", "default": "MEDIUM", "description": "Tipografia e espaçamento do controle."},
+    "fillWidth": {"type": "boolean", "default": false, "description": "Ocupa a largura disponível no layout Android."},
+    "iconStart / iconEnd": {"type": "disgust.icons.Icon", "description": "Drawable Android no início ou fim; use somente uma posição."},
+    "onClick": {"type": "Runnable", "required": true, "description": "Ação executada pelo evento de toque nativo."}
+  },
+  "enums": {
+    "ButtonVariant": [{"value":"PRIMARY"},{"value":"SECONDARY"},{"value":"SUCCESS"},{"value":"WARNING"},{"value":"DANGER"},{"value":"GHOST"},{"value":"DISABLED"}],
+    "ButtonStyle": [{"value":"FILLED"},{"value":"OUTLINED"},{"value":"TEXT"}],
+    "ButtonSize": [{"value":"SMALL"},{"value":"MEDIUM"},{"value":"LARGE"}]
+  },
+  "constraints": [
+    "Props exige onClick antes da construção",
+    "iconStart e iconEnd são mutuamente exclusivos",
+    "IconButton exige um nome acessível não vazio",
+    "Os drawables são resolvidos pela bridge Android, sem JavaFX ou WebView"
+  ],
+  "examples": [
+    {
+      "title": "Ações mobile",
+      "description": "As variantes usam os mesmos tokens semânticos do tema Megalodonte.",
+      "preview": [{"text":"Salvar","variant":"PRIMARY"},{"text":"Cancelar","variant":"SECONDARY","style":"OUTLINED"},{"text":"Excluir","variant":"DANGER","style":"TEXT"}],
+      "code": "var save = ButtonsPack.ContainedButton(\"Salvar\",\n        new ButtonsPack.Props()\n                .variant(ButtonVariant.PRIMARY)\n                .iconStart(AndroidIcon.SAVE)\n                .fillWidth()\n                .onClick(this::save));\n\nvar cancel = ButtonsPack.OutlinedButton(\"Cancelar\",\n        ButtonVariant.SECONDARY, this::cancel);"
+    },
+    {
+      "title": "Botão somente com ícone",
+      "description": "O nome acessível continua obrigatório mesmo sem texto visual.",
+      "preview": [{"text":"⌕","variant":"PRIMARY","style":"OUTLINED"}],
+      "code": "var search = ButtonsPack.IconButton(\n        AndroidIcon.SEARCH, \"Pesquisar\", this::search);"
+    }
+  ],
+  "shortcuts": [
+    {"name":"ContainedButton / OutlinedButton / TextButton","overloads":[{"params":["text: String","props: Props"]},{"params":["text: String","variant: ButtonVariant","onClick: Runnable"]}]},
+    {"name":"IconButton","overloads":[{"params":["icon: Icon","accessibleLabel: String","onClick: Runnable"]}]}
+  ]
+}

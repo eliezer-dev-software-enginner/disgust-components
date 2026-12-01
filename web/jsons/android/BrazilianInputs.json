@@ -1,0 +1,24 @@
+{
+  "component":"Brazilian inputs",
+  "package":"disgust.io.br.Pack",
+  "description":"Campos Android nativos para CPF, CPF/CNPJ, CNPJ alfanumérico, CEP, telefone e moeda BRL.",
+  "props": {
+    "label":{"type":"String","required":true,"description":"Rótulo visual do campo."},
+    "state":{"type":"State<String>","required":true,"description":"Guarda o valor bruto; moeda guarda centavos."},
+    "disabled":{"type":"boolean","default":false,"description":"Desabilita a edição do campo monetário."}
+  },
+  "constraints":[
+    "Documento, CEP e telefone guardam o valor sem pontuação",
+    "CNPJ alfanumérico converte letras para maiúsculas",
+    "Moeda guarda centavos e exibe BRL",
+    "A máscara é aplicada pelo Input declarativo antes da bridge atualizar a view"
+  ],
+  "examples":[
+    {
+      "title":"Cadastro brasileiro",
+      "description":"As mesmas regras de domínio do desktop são aplicadas aos controles Android.",
+      "preview":[{"control":"text","label":"CPF","value":"123.456.789-01"},{"control":"text","label":"CEP","value":"30110-028"},{"control":"text","label":"Telefone","value":"(31) 99876-5432"},{"control":"text","label":"Total","value":"R$ 1.250,90"}],
+      "code":"return new Column(new ColumnProps().spacingOf(12)).children(\n        Pack.InputColumnCpf(\"CPF\", cpf),\n        Pack.InputColumnCep(\"CEP\", cep),\n        Pack.InputColumnPhone(\"Telefone\", phone),\n        Pack.InputColumnCurrency(\"Total\", cents)\n);"
+    }
+  ]
+}

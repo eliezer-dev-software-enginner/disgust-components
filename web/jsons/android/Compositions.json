@@ -1,0 +1,30 @@
+{
+  "component":"Compositions",
+  "package":"disgust.io.Pack",
+  "description":"Fábricas declarativas de títulos, detalhes e campos rotulados, dimensionadas para layouts mobile.",
+  "props": {
+    "label":{"type":"String","required":true,"description":"Rótulo apresentado acima ou ao lado do valor."},
+    "state":{"type":"State<String> | State<LocalDate>","description":"Estado persistente da tela ou ViewModel."},
+    "placeholder":{"type":"String","description":"Orientação exibida enquanto o campo está vazio."}
+  },
+  "constraints":[
+    "Cada fábrica devolve uma árvore nova de Component",
+    "Campos mobile ocupam a largura disponível por padrão",
+    "Quantidade aceita inteiro; decimais de dinheiro e medidas preservam escalas diferentes",
+    "Não crie State dentro de render()"
+  ],
+  "examples":[
+    {
+      "title":"Hierarquia e detalhes",
+      "description":"Textos usam os tokens tipográficos do tema ativo.",
+      "preview":[{"control":"title","text":"Novo pedido","subtitle":"Dados principais"},{"control":"details","label":"Situação","value":"Em edição"}],
+      "code":"return new Column(new ColumnProps().spacingOf(12)).children(\n        Pack.FormTitle(\"Novo pedido\"),\n        Pack.FormSubtitle(\"Dados principais\"),\n        Pack.TextWithDetails(\"Situação\", \"Em edição\")\n);"
+    },
+    {
+      "title":"Formulário mobile",
+      "description":"Use o helper de acordo com o significado do dado.",
+      "preview":[{"control":"text","label":"Produto","placeholder":"Descrição"},{"control":"text","label":"Quantidade","value":"12"},{"control":"text","label":"Preço","value":"149,90"},{"control":"textarea","label":"Observações","wide":true}],
+      "code":"return new Column(new ColumnProps().spacingOf(12).fillWidth()).children(\n        Pack.InputColumn(\"Produto\", product, \"Descrição\"),\n        Pack.InputColumnNumeric(\"Quantidade\", quantity, \"0\"),\n        Pack.InputColumnDecimalFixedTwo(\"Preço\", price, \"0,00\"),\n        Pack.TextAreaColumn(\"Observações\", notes, \"Detalhes\")\n);"
+    }
+  ]
+}

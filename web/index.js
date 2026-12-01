@@ -1,34 +1,71 @@
 // Each file documents an existing native Java API. The HTML only illustrates it.
-const COMPONENT_FILES = [
-    "ButtonsPack.json",
-    "Inputs.json",
-    "Material.json",
-    "Compositions.json",
-    "BrazilianInputs.json",
-    "Tooltip.json",
-    "Icons.json"
-];
+const CATALOGS = {
+    desktop: [
+        "ButtonsPack.json", "Inputs.json", "Material.json", "Compositions.json",
+        "BrazilianInputs.json", "Tooltip.json", "Icons.json"
+    ],
+    android: [
+        "android/ButtonsPack.json", "android/Inputs.json",
+        "android/Compositions.json", "android/BrazilianInputs.json", "android/Icons.json"
+    ]
+};
 
 const nav = document.getElementById("nav");
 const content = document.getElementById("content");
-const components = {};
+const platformSwitch = document.getElementById("platform-switch");
+const components = { desktop: {}, android: {} };
+let activePlatform = "desktop";
 
 async function loadAll() {
-    for (const file of COMPONENT_FILES) {
-        const res = await fetch(`jsons/${file}`);
-        if (!res.ok) throw new Error(`Não foi possível carregar ${file}`);
-        const data = await res.json();
-        components[data.component] = data;
-
-        const link = document.createElement("a");
-        link.href = `#${data.component}`;
-        link.textContent = data.component;
-        link.onclick = () => render(data.component);
-        nav.appendChild(link);
+    for (const [platform, files] of Object.entries(CATALOGS)) {
+        for (const file of files) {
+            const res = await fetch(`jsons/${file}`);
+            if (!res.ok) throw new Error(`Não foi possível carregar ${file}`);
+            const data = await res.json();
+            components[platform][data.component] = data;
+        }
     }
 
-    const initial = location.hash.replace("#", "") || Object.keys(components)[0];
-    render(components[initial] ? initial : Object.keys(components)[0]);
+    platformSwitch.addEventListener("click", event => {
+        const platform = event.target.dataset.platform;
+        if (platform && CATALOGS[platform]) selectPlatform(platform);
+    });
+
+    const route = parseRoute();
+    activePlatform = route.platform;
+    rebuildNav();
+    render(components[activePlatform][route.component]
+        ? route.component : Object.keys(components[activePlatform])[0]);
+}
+
+function parseRoute() {
+    const hash = decodeURIComponent(location.hash.replace(/^#/, ""));
+    const [candidate, ...rest] = hash.split("/");
+    if (CATALOGS[candidate]) return { platform: candidate, component: rest.join("/") };
+    return { platform: "desktop", component: hash };
+}
+
+function selectPlatform(platform) {
+    activePlatform = platform;
+    rebuildNav();
+    render(Object.keys(components[platform])[0]);
+}
+
+function rebuildNav() {
+    nav.replaceChildren();
+    Object.values(components[activePlatform]).forEach(data => {
+        const link = document.createElement("a");
+        link.href = routeFor(activePlatform, data.component);
+        link.textContent = data.component;
+        link.onclick = event => { event.preventDefault(); render(data.component); };
+        nav.appendChild(link);
+    });
+    platformSwitch.querySelectorAll("button").forEach(button =>
+        button.classList.toggle("active", button.dataset.platform === activePlatform));
+}
+
+function routeFor(platform, component) {
+    return platform === "desktop" ? `#${component}` : `#${platform}/${component}`;
 }
 
 function renderLoadError(error) {
@@ -36,20 +73,26 @@ function renderLoadError(error) {
 }
 
 function render(name) {
-    const data = components[name];
+    const data = components[activePlatform][name];
     if (!data) return;
 
     document.querySelectorAll("#nav a").forEach(a =>
         a.classList.toggle("active", a.textContent === name)
     );
-    location.hash = name;
+    location.hash = routeFor(activePlatform, name);
+
+    const platformLabel = activePlatform === "android" ? "Android" : "Desktop";
+    const platformDetail = activePlatform === "android"
+        ? "As prévias ilustram controles renderizados pela bridge Android nativa; os exemplos usam o artefato disgust-components-android."
+        : "As prévias ilustram controles renderizados por JavaFX; os exemplos usam o artefato desktop existente.";
 
     content.innerHTML = `
         <div class="documentation-notice">
-            <strong>Referência da interface nativa</strong>
-            <span>As prévias abaixo ilustram o que é renderizado pela API Java em aplicações Megalodonte. Elas não são componentes web.</span>
+            <strong>Referência nativa · ${platformLabel}</strong>
+            <span>${platformDetail} Este site é apenas a documentação compartilhada, não uma biblioteca web.</span>
         </div>
         <h1>${data.component}</h1>
+        ${data.package ? `<p class="package-name"><code>${data.package}</code></p>` : ""}
         <p class="component-description">${data.description}</p>
         ${renderExamples(data)}
         ${renderPropsTable(data)}
@@ -305,8 +348,13 @@ function escapeAttribute(str) {
 }
 
 window.addEventListener("hashchange", () => {
-    const name = location.hash.replace("#", "");
-    if (components[name]) render(name);
+    const route = parseRoute();
+    if (!components[route.platform]?.[route.component]) return;
+    if (route.platform !== activePlatform) {
+        activePlatform = route.platform;
+        rebuildNav();
+    }
+    render(route.component);
 });
 
 loadAll().catch(renderLoadError);

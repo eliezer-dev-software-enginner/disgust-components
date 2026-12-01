@@ -2,7 +2,7 @@
 
 This directory contains the static documentation for the native Java components
 provided by Disgust. It describes the available API and approximates what users
-see when those components are rendered in Megalodonte desktop applications.
+see when those components are rendered in Megalodonte desktop and Android applications.
 
 This content **is not a web component library**:
 
@@ -18,9 +18,11 @@ The source of truth for each component is its Java implementation under
 `megalodonte-components`. The catalog must use the names, types, constraints,
 and examples from those APIs rather than creating a second component hierarchy.
 
-The current catalog covers buttons, inputs, Material-style compositions,
-general form compositions, Brazilian formatted inputs, Tooltip, and the
-Feather icon collection exported by the native libraries.
+The Desktop catalog covers buttons, inputs, Material-style compositions,
+general form compositions, Brazilian formatted inputs, Tooltip, and Feather.
+The Android catalog in `jsons/android/` covers the native mobile subset and its
+drawable-based icon collection. Both platforms deliberately share this viewer
+and deployment.
 
 ## Local preview
 

@@ -1,5 +1,6 @@
 rootProject.name = "disgust-components"
 include("disgust-icons")
+include("disgust-components-android")
 
 // The showcase is opt-in: ordinary build/test/publication never configure it.
 if (gradle.startParameter.taskNames.any {

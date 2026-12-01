@@ -1,0 +1,30 @@
+{
+  "component":"Android icons",
+  "package":"disgust.icons",
+  "description":"Ícones nativos baseados em drawables fornecidos pelo Android, utilizáveis isoladamente ou em ButtonsPack.",
+  "props": {
+    "size":{"type":"int","default":20,"description":"Tamanho positivo em dp."},
+    "tint":{"type":"String","description":"Cor opcional; em botões, a cor do texto é herdada quando omitida."},
+    "description":{"type":"String","required":true,"description":"Descrição acessível embutida no catálogo."}
+  },
+  "constraints":[
+    "AndroidIcon usa apenas nomes android:drawable resolvidos pela plataforma",
+    "ResourceIcon também aceita drawable/nome para recursos do aplicativo consumidor",
+    "Cada create(...) devolve um componente novo",
+    "Drawables inexistentes falham explicitamente durante a montagem"
+  ],
+  "examples":[
+    {
+      "title":"Drawables Android",
+      "description":"A coleção cobre ações comuns sem carregar fontes JavaFX ou imagens web.",
+      "preview":[{"control":"icon-grid","items":[{"name":"plus","label":"ADD"},{"name":"save","label":"SAVE"},{"name":"search","label":"SEARCH"},{"name":"edit","label":"EDIT"},{"name":"trash-2","label":"DELETE"},{"name":"send","label":"SEND"}]}],
+      "code":"ResourceIcon search = AndroidIcon.SEARCH.create();\nResourceIcon save = AndroidIcon.SAVE.create(24, \"#2563eb\");\n\nvar saveButton = ButtonsPack.ContainedButton(\"Salvar\",\n        new ButtonsPack.Props()\n                .iconStart(AndroidIcon.SAVE)\n                .onClick(this::save));"
+    },
+    {
+      "title":"Drawable do aplicativo",
+      "description":"Use um recurso vetorial próprio quando a ação não existir no catálogo do Android.",
+      "preview":[{"control":"icon-grid","items":[{"name":"star","label":"CUSTOM"}]}],
+      "code":"Icon favorite = (size, tint) ->\n        new ResourceIcon(\"drawable/ic_favorite\", \"Favorito\", size, tint);"
+    }
+  ]
+}

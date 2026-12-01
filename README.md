@@ -4,22 +4,57 @@
 
 # Disgust Components
 
-Composition library for **Megalodonte**, built with Java 25 and JavaFX 25.0.1.
-Configure the Megalodonte theme before constructing components.
+Native composition libraries for **Megalodonte**. The existing desktop artifact
+uses Java 25 and JavaFX 25.0.1; `disgust-components-android` targets Java 17 and
+the native Megalodonte Android bridge. Configure the theme before constructing
+components.
 
 The [Material catalog](docs/MATERIAL_COMPONENTS.md) documents native
 compositions inspired by the main MUI controls. They use Megalodonte components
 and never load a browser or WebView.
 
-The [`web`](web/) directory contains only static documentation for these
-components. It describes the Java API and illustrates what users see in native
-desktop applications. It is not a Gradle module, does not publish a
+The [`web`](web/) directory contains one static documentation site for Desktop
+and Android. Its platform selector shows the corresponding Java API and
+illustrates each native renderer. It is not a Gradle module, does not publish a
 `disgust-web` artifact, and does not provide browser components. Applications
 consume the implementations from `disgust-components`, `disgust-icons`, and
-Megalodonte.
+Megalodonte. There is intentionally no separate mobile documentation site.
 
 Visit the [public Disgust component showcase](https://disgust-components.vercel.app/#Button)
 to view previews and copy native Java API examples.
+
+## Android artifact
+
+Android applications use the platform-specific artifact alongside the
+Megalodonte Android bridge:
+
+```kotlin
+implementation("megalodonte:megalodonte-bridge-android:1.0.0-beta")
+implementation("disgust:disgust-components-android:1.0.0-beta")
+```
+
+The Android library provides `ButtonsPack`, `InputsPack`, mobile compositions
+in `disgust.io.Pack`, Brazilian fields in `disgust.io.br.Pack`, and
+`disgust.icons.AndroidIcon`. Equivalent APIs keep the desktop package names, so
+shared screens can preserve familiar imports while selecting only the artifact
+for their target platform.
+
+`AndroidIcon` uses drawables supplied by Android. Custom vector drawables from
+the consuming app use the same factory:
+
+```java
+Icon favorite = (size, tint) ->
+        new ResourceIcon("drawable/ic_favorite", "Favorite", size, tint);
+
+var save = ButtonsPack.ContainedButton("Save",
+        new ButtonsPack.Props()
+                .iconStart(AndroidIcon.SAVE)
+                .onClick(this::save));
+```
+
+Hover-only desktop APIs such as `Tooltip` are not exposed on Android. Mobile
+references in the shared catalog list only behavior implemented by the native
+Android renderer.
 
 ## Icon architecture
 

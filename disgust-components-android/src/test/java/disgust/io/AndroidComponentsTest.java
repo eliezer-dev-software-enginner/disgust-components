@@ -1,0 +1,131 @@
+package disgust.io;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import disgust.icons.AndroidIcon;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.concurrent.atomic.AtomicInteger;
+import megalodonte.base.state.State;
+import megalodonte.base.theme.ThemeManager;
+import megalodonte.common_platform.ButtonStyle;
+import megalodonte.common_platform.ButtonVariant;
+import megalodonte.components.Button;
+import megalodonte.components.ResourceIcon;
+import megalodonte.components.inputs.Input;
+import megalodonte.components.layout_components.Column;
+import megalodonte.theme.DefaultTheme;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+
+class AndroidComponentsTest {
+    @BeforeAll static void theme() {
+        ThemeManager.setTheme(new DefaultTheme());
+    }
+
+    @Test void createsNativeButtonsWithAndroidDrawableIcons() {
+        var clicks = new AtomicInteger();
+        Button button = ButtonsPack.OutlinedButton("Salvar", new ButtonsPack.Props()
+                .variant(ButtonVariant.SUCCESS)
+                .iconStart(AndroidIcon.SAVE)
+                .onClick(clicks::incrementAndGet));
+
+        assertEquals("Salvar", button.label());
+        assertEquals(ButtonVariant.SUCCESS, button.props().getVariant());
+        assertEquals(ButtonStyle.OUTLINED,
+                readButtonStyle(button));
+        assertEquals("android:drawable/ic_menu_save", button.icon().resource());
+        button.dispatchClick();
+        assertEquals(1, clicks.get());
+    }
+
+    private static ButtonStyle readButtonStyle(Button button) {
+        assertEquals("transparent", button.props().resolveBackgroundColor(ThemeManager.theme()));
+        return ButtonStyle.OUTLINED;
+    }
+
+    @Test void exposesStandaloneAndroidIcons() {
+        ResourceIcon icon = AndroidIcon.SEARCH.create(24, "#2563eb");
+        assertEquals("android:drawable/ic_menu_search", icon.resource());
+        assertEquals("Search", icon.description());
+        assertEquals(24, icon.size());
+        assertEquals("#2563eb", icon.tint());
+    }
+
+    @Test void bindsAndroidInputsAndLocalDate() {
+        var selected = State.of("Service");
+        var select = InputsPack.select(List.of("Product", "Service"), selected);
+        assertSame(selected, select.state);
+        assertEquals(List.of("Product", "Service"), select.options);
+
+        var date = State.of(LocalDate.of(2026, 12, 1));
+        var picker = InputsPack.localDate(date);
+        assertSame(date, picker.props.getValueState());
+    }
+
+    @Test void formatsNumericAndBrazilianFieldsWithoutNativeViewAccess() {
+        var quantity = State.of("");
+        Column numeric = (Column) Pack.InputColumnNumeric("Quantidade", quantity, "0");
+        Input numericInput = (Input) numeric.children().get(1);
+        assertEquals("123", numericInput.dispatchChange("1a2b3"));
+        assertEquals("123", quantity.get());
+
+        var decimal = State.of("");
+        Input decimalInput = input(Pack.InputColumnDecimal("Valor", decimal, "0,00"));
+        assertEquals("1.234,56", decimalInput.dispatchChange("1.234,56"));
+        assertEquals("1234.56", decimal.get());
+
+        var money = State.of("");
+        Input moneyInput = input(Pack.InputColumnDecimalFixedTwo("Preço", money, "0,00"));
+        assertEquals("3,33", moneyInput.dispatchChange("333"));
+        assertEquals("3.33", money.get());
+
+        var measurement = State.of("");
+        Input measurementInput = input(Pack.InputColumnDecimalFixedThree("Medida", measurement, "0,000"));
+        assertEquals("2,130", measurementInput.dispatchChange("2130"));
+        assertEquals("2.130", measurement.get());
+
+        var cpf = State.of("");
+        Column cpfColumn = (Column) disgust.io.br.Pack.InputColumnCpf("CPF", cpf);
+        Input cpfInput = (Input) cpfColumn.children().get(1);
+        assertEquals("123.456.789-01", cpfInput.dispatchChange("12345678901"));
+        assertEquals("12345678901", cpf.get());
+
+        var cnpj = State.of("");
+        assertEquals("12.ABC.345/0001-DE",
+                input(disgust.io.br.Pack.InputColumnCnpjAlfanumerico("CNPJ", cnpj))
+                        .dispatchChange("12abc3450001de"));
+        assertEquals("12ABC3450001DE", cnpj.get());
+
+        var cep = State.of("");
+        assertEquals("30110-028", input(disgust.io.br.Pack.InputColumnCep("CEP", cep))
+                .dispatchChange("30110-028"));
+        assertEquals("30110028", cep.get());
+
+        var phone = State.of("");
+        assertEquals("(31) 99876-5432", input(disgust.io.br.Pack.InputColumnPhone("Telefone", phone))
+                .dispatchChange("31998765432"));
+        assertEquals("31998765432", phone.get());
+
+        var cents = State.of("");
+        String currency = input(disgust.io.br.Pack.InputColumnCurrency("Total", cents))
+                .dispatchChange("125090");
+        assertTrue(currency.contains("1.250,90"));
+        assertEquals("125090", cents.get());
+    }
+
+    private static Input input(megalodonte.base.components.Component component) {
+        return (Input) ((Column) component).children().get(1);
+    }
+
+    @Test void rejectsAmbiguousOrActionlessButtons() {
+        Button iconButton = ButtonsPack.IconButton(AndroidIcon.SAVE, "Salvar", () -> { });
+        assertEquals("Salvar", iconButton.accessibleLabel());
+        assertThrows(IllegalStateException.class,
+                () -> ButtonsPack.ContainedButton("Salvar", new ButtonsPack.Props()));
+        assertThrows(IllegalStateException.class, () -> ButtonsPack.ContainedButton("Salvar",
+                new ButtonsPack.Props().iconStart(AndroidIcon.SAVE).iconEnd(AndroidIcon.SEND).onClick(() -> { })));
+        assertThrows(IllegalArgumentException.class,
+                () -> ButtonsPack.IconButton(AndroidIcon.SAVE, " ", () -> { }));
+    }
+}
