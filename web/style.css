@@ -18,6 +18,73 @@ body {
     color: var(--text);
 }
 
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+    padding: 10px 24px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255, 255, 255, .96);
+    backdrop-filter: blur(10px);
+}
+
+.header-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.header-brand img { width: 34px; height: 34px; }
+.language-picker { position: relative; }
+
+.language-button,
+.language-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+.language-button {
+    min-width: 154px;
+    padding: 8px 11px;
+    border-radius: 7px;
+}
+
+.language-button:focus-visible,
+.language-option:focus-visible { outline: 3px solid rgba(25, 118, 210, .25); outline-offset: 1px; }
+.language-button img, .language-option img { width: 24px; height: 16px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px rgba(15, 23, 42, .15); }
+.language-chevron { margin-left: auto; color: var(--text-secondary); }
+
+.language-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 30;
+    width: 210px;
+    padding: 5px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .16);
+}
+
+.language-option { width: 100%; padding: 9px 10px; border: 0; border-radius: 5px; text-align: left; }
+.language-option:hover, .language-option[aria-checked="true"] { background: #f0f4ff; color: var(--primary); }
+.language-option[aria-checked="true"]::after { margin-left: auto; content: "✓"; font-weight: 700; }
+
 .layout {
     display: flex;
     min-height: 100vh;
@@ -30,24 +97,9 @@ body {
     border-right: 1px solid var(--border);
     padding: 24px 0;
     position: sticky;
-    top: 0;
-    height: 100vh;
+    top: 64px;
+    height: calc(100vh - 64px);
     overflow-y: auto;
-}
-
-.sidebar-title {
-    font-size: 20px;
-    font-weight: 700;
-    padding: 0 24px 16px;
-    color: var(--primary);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.sidebar-title img {
-    width: 30px;
-    height: 30px;
 }
 
 .platform-switch {
@@ -353,6 +405,10 @@ td code, .inline-code {
 }
 
 @media (max-width: 720px) {
+    .site-header { position: relative; padding: 10px 14px; }
+    .language-button { min-width: 0; }
+    .language-button #current-language-name { display: none; }
+    .language-menu { position: fixed; top: 58px; right: 12px; }
     .layout { display: block; }
     .sidebar { position: static; width: 100%; height: auto; padding: 16px 0 8px; border-right: 0; border-bottom: 1px solid var(--border); }
     #nav { display: flex; overflow-x: auto; padding: 0 12px 8px; }

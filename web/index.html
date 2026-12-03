@@ -10,9 +10,23 @@
      <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
 </head>
 <body>
+    <header class="site-header">
+        <a class="header-brand" href="#" aria-label="Disgust Components">
+            <img src="favicon.png" alt="">
+            <span>Disgust</span>
+        </a>
+        <div class="language-picker">
+            <button id="language-button" class="language-button" type="button"
+                    aria-haspopup="menu" aria-expanded="false">
+                <img id="current-language-flag" src="flags/br.svg" alt="">
+                <span id="current-language-name">Português</span>
+                <span class="language-chevron" aria-hidden="true">▾</span>
+            </button>
+            <div id="language-menu" class="language-menu" role="menu" hidden></div>
+        </div>
+    </header>
     <div class="layout">
         <aside class="sidebar">
-            <div class="sidebar-title"><img src="favicon.png" alt="">Disgust</div>
             <div id="platform-switch" class="platform-switch" aria-label="Plataforma">
                 <button type="button" data-platform="desktop">Desktop</button>
                 <button type="button" data-platform="android">Android</button>
@@ -21,6 +35,7 @@
         </aside>
         <main id="content" class="content"></main>
     </div>
+    <script src="i18n.js"></script>
     <script src="index.js"></script>
 </body>
 </html>

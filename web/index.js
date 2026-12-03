@@ -13,14 +13,86 @@ const CATALOGS = {
 const nav = document.getElementById("nav");
 const content = document.getElementById("content");
 const platformSwitch = document.getElementById("platform-switch");
+const languageButton = document.getElementById("language-button");
+const languageMenu = document.getElementById("language-menu");
+const currentLanguageFlag = document.getElementById("current-language-flag");
+const currentLanguageName = document.getElementById("current-language-name");
+const i18n = window.DisgustI18n;
 const components = { desktop: {}, android: {} };
 let activePlatform = "desktop";
+let activeComponent = "";
+let activeLocale = i18n.initialLocale(localStorage, navigator.language);
+
+function t(key, params) {
+    return i18n.translate(activeLocale, key, params);
+}
+
+function tc(value) {
+    return i18n.translateCatalog(activeLocale, value);
+}
+
+function setupLanguagePicker() {
+    languageButton.addEventListener("click", () => setLanguageMenuOpen(languageMenu.hidden));
+    languageButton.addEventListener("keydown", event => {
+        if (event.key === "ArrowDown") {
+            event.preventDefault();
+            setLanguageMenuOpen(true);
+            languageMenu.querySelector('[aria-checked="true"]')?.focus();
+        }
+    });
+    document.addEventListener("click", event => {
+        if (!event.target.closest(".language-picker")) setLanguageMenuOpen(false);
+    });
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && !languageMenu.hidden) {
+            setLanguageMenuOpen(false);
+            languageButton.focus();
+        }
+    });
+    applyLocale(activeLocale, false);
+}
+
+function setLanguageMenuOpen(open) {
+    languageMenu.hidden = !open;
+    languageButton.setAttribute("aria-expanded", String(open));
+}
+
+function rebuildLanguageMenu() {
+    languageMenu.replaceChildren(...i18n.LANGUAGES.map(language => {
+        const option = document.createElement("button");
+        option.type = "button";
+        option.className = "language-option";
+        option.setAttribute("role", "menuitemradio");
+        option.setAttribute("aria-checked", String(language.locale === activeLocale));
+        option.lang = language.locale;
+        option.innerHTML = `<img src="flags/${language.flag}" alt=""><span>${language.name}</span>`;
+        option.addEventListener("click", () => applyLocale(language.locale));
+        return option;
+    }));
+}
+
+function applyLocale(locale, persist = true) {
+    activeLocale = i18n.normalizeLocale(locale);
+    const language = i18n.LANGUAGES.find(item => item.locale === activeLocale);
+    document.documentElement.lang = activeLocale;
+    document.title = t("pageTitle");
+    currentLanguageFlag.src = `flags/${language.flag}`;
+    currentLanguageName.textContent = language.name;
+    languageButton.setAttribute("aria-label", `${t("language")}: ${language.name}`);
+    platformSwitch.setAttribute("aria-label", t("platform"));
+    rebuildLanguageMenu();
+    setLanguageMenuOpen(false);
+    if (persist) {
+        try { localStorage.setItem(i18n.STORAGE_KEY, activeLocale); } catch { /* Storage can be disabled. */ }
+    }
+    if (activeComponent) render(activeComponent);
+}
 
 async function loadAll() {
     for (const [platform, files] of Object.entries(CATALOGS)) {
         for (const file of files) {
             const res = await fetch(`jsons/${file}`);
-            if (!res.ok) throw new Error(`Não foi possível carregar ${file}`);
+            if (!res.ok) throw new Error(t("loadFileError", { file }));
             const data = await res.json();
             components[platform][data.component] = data;
         }
@@ -69,12 +141,13 @@ function routeFor(platform, component) {
 }
 
 function renderLoadError(error) {
-    content.innerHTML = `<div class="load-error"><strong>Falha ao carregar o catálogo.</strong><span>${escapeHtml(error.message)}</span></div>`;
+    content.innerHTML = `<div class="load-error"><strong>${t("loadError")}</strong><span>${escapeHtml(error.message)}</span></div>`;
 }
 
 function render(name) {
     const data = components[activePlatform][name];
     if (!data) return;
+    activeComponent = name;
 
     document.querySelectorAll("#nav a").forEach(a =>
         a.classList.toggle("active", a.textContent === name)
@@ -82,18 +155,16 @@ function render(name) {
     location.hash = routeFor(activePlatform, name);
 
     const platformLabel = activePlatform === "android" ? "Android" : "Desktop";
-    const platformDetail = activePlatform === "android"
-        ? "As prévias ilustram controles renderizados pela bridge Android nativa; os exemplos usam o artefato disgust-components-android."
-        : "As prévias ilustram controles renderizados por JavaFX; os exemplos usam o artefato desktop existente.";
+    const platformDetail = t(activePlatform === "android" ? "androidDetail" : "desktopDetail");
 
     content.innerHTML = `
         <div class="documentation-notice">
-            <strong>Referência nativa · ${platformLabel}</strong>
-            <span>${platformDetail} Este site é apenas a documentação compartilhada, não uma biblioteca web.</span>
+            <strong>${t("nativeReference", { platform: platformLabel })}</strong>
+            <span>${platformDetail} ${t("docsOnly")}</span>
         </div>
         <h1>${data.component}</h1>
         ${data.package ? `<p class="package-name"><code>${data.package}</code></p>` : ""}
-        <p class="component-description">${data.description}</p>
+        <p class="component-description">${escapeHtml(tc(data.description))}</p>
         ${renderExamples(data)}
         ${renderPropsTable(data)}
         ${renderEnums(data)}
@@ -108,8 +179,8 @@ function render(name) {
 function renderExamples(data) {
     if (!data.examples?.length) return "";
     return data.examples.map(ex => `
-        <h2>${ex.title}</h2>
-        <p class="example-description">${ex.description}</p>
+        <h2>${escapeHtml(tc(ex.title))}</h2>
+        <p class="example-description">${escapeHtml(tc(ex.description))}</p>
         ${ex.preview ? renderPreview(ex.preview, data.palette) : ""}
         ${codeBlock(ex.code)}
     `).join("");
@@ -125,16 +196,16 @@ function renderPreview(items, palette) {
 function renderPreviewInput(item) {
     const id = `preview-${item.control}-${item.label || item.placeholder || "field"}`
         .toLowerCase().replace(/[^a-z0-9-]+/g, "-");
-    const label = item.label ? `<label for="${id}">${item.label}</label>` : "";
+    const label = item.label ? `<label for="${id}">${escapeHtml(tc(item.label))}</label>` : "";
     const value = escapeAttribute(item.value || "");
-    const placeholder = escapeAttribute(item.placeholder || "");
+    const placeholder = escapeAttribute(tc(item.placeholder || ""));
 
     let control;
     switch (item.control) {
         case "alert":
-            return `<div class="preview-alert preview-${item.severity || "info"}"><strong>${escapeHtml((item.severity || "info").toUpperCase())}</strong><span>${escapeHtml(item.text)}</span></div>`;
+            return `<div class="preview-alert preview-${item.severity || "info"}"><strong>${escapeHtml((item.severity || "info").toUpperCase())}</strong><span>${escapeHtml(tc(item.text))}</span></div>`;
         case "chip":
-            return `<span class="preview-chip preview-${item.severity || "info"}">${escapeHtml(item.text)}</span>`;
+            return `<span class="preview-chip preview-${item.severity || "info"}">${escapeHtml(tc(item.text))}</span>`;
         case "avatar":
             return `<span class="preview-avatar">${escapeHtml(item.text)}</span>`;
         case "badge":
@@ -144,11 +215,11 @@ function renderPreviewInput(item) {
         case "divider":
             return `<hr class="preview-divider">`;
         case "paper":
-            return `<div class="preview-paper"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.text || "")}</span></div>`;
+            return `<div class="preview-paper"><strong>${escapeHtml(tc(item.title))}</strong><span>${escapeHtml(tc(item.text || ""))}</span></div>`;
         case "dialog":
-            return `<div class="preview-dialog"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.text)}</span><button>Fechar</button></div>`;
+            return `<div class="preview-dialog"><strong>${escapeHtml(tc(item.title))}</strong><span>${escapeHtml(tc(item.text))}</span><button>${t("close")}</button></div>`;
         case "snackbar":
-            return `<div class="preview-snackbar">${escapeHtml(item.text)}</div>`;
+            return `<div class="preview-snackbar">${escapeHtml(tc(item.text))}</div>`;
         case "accordion":
             return `<details class="preview-accordion" open><summary>${escapeHtml(item.title)}</summary><p>${escapeHtml(item.text)}</p></details>`;
         case "tabs":
@@ -162,7 +233,7 @@ function renderPreviewInput(item) {
         case "title":
             return `<div class="preview-title"><strong>${escapeHtml(item.text)}</strong><span>${escapeHtml(item.subtitle || "")}</span></div>`;
         case "image-selector":
-            return `<div class="preview-image-selector"><div>▧</div><strong>${escapeHtml(item.label)}</strong><button>Selecionar imagem</button></div>`;
+            return `<div class="preview-image-selector"><div>▧</div><strong>${escapeHtml(tc(item.label))}</strong><button>${t("selectImage")}</button></div>`;
         case "menu-item":
             return `<div class="preview-menu-item"><iconify-icon icon="feather:${item.icon || "box"}"></iconify-icon><span>${escapeHtml(item.label)}</span></div>`;
         case "icon-grid":
@@ -175,7 +246,7 @@ function renderPreviewInput(item) {
             break;
         case "select":
             control = `<select id="${id}">${(item.options || []).map(option =>
-                `<option${option === item.value ? " selected" : ""}>${escapeHtml(option)}</option>`).join("")}</select>`;
+                `<option${option === item.value ? " selected" : ""}>${escapeHtml(tc(option))}</option>`).join("")}</select>`;
             break;
         case "checkbox":
             return `<label class="preview-check"><input type="checkbox" ${item.checked ? "checked" : ""}> ${escapeHtml(item.label)}</label>`;
@@ -228,7 +299,7 @@ function renderPreviewButton(item, palette) {
 
     return `
         <button class="preview-btn ${sizeClass} ${styleClass}" style="${colorStyle} ${widthStyle}" ${disabled ? "disabled" : ""}>
-            ${iconStart}${item.text}${iconEnd}
+            ${iconStart}${escapeHtml(tc(item.text))}${iconEnd}
         </button>
     `;
 }
@@ -236,7 +307,7 @@ function renderPreviewButton(item, palette) {
 function codeBlock(code) {
     return `
         <div class="code-block">
-            <button class="copy-btn">Copiar</button>
+            <button class="copy-btn">${t("copy")}</button>
             <pre><code class="language-java">${highlightJava(code)}</code></pre>
         </div>
     `;
@@ -269,18 +340,18 @@ function renderPropsTable(data) {
     if (!data.props) return "";
     const rows = Object.entries(data.props).map(([name, p]) => `
         <tr>
-            <td><code>${name}</code>${p.required ? '<span class="badge badge-required">obrigatório</span>' : ""}</td>
+            <td><code>${name}</code>${p.required ? `<span class="badge badge-required">${t("required")}</span>` : ""}</td>
             <td><code>${p.enumRef || p.type}</code></td>
             <td>${p.default !== undefined ? `<code>${p.default}</code>` : "—"}</td>
-            <td>${p.description}</td>
+            <td>${escapeHtml(tc(p.description))}</td>
         </tr>
     `).join("");
 
     return `
-        <h2>Props</h2>
+        <h2>${t("props")}</h2>
         <table>
             <thead>
-                <tr><th>Nome</th><th>Tipo</th><th>Padrão</th><th>Descrição</th></tr>
+                <tr><th>${t("name")}</th><th>${t("type")}</th><th>${t("default")}</th><th>${t("description")}</th></tr>
             </thead>
             <tbody>${rows}</tbody>
         </table>
@@ -298,9 +369,9 @@ function renderEnums(data) {
 function renderConstraints(data) {
     if (!data.constraints?.length) return "";
     return `
-        <h2>Regras <span class="muted">validadas em runtime</span></h2>
+        <h2>${t("rules")} <span class="muted">${t("runtimeValidated")}</span></h2>
         <ul class="constraints-list">
-            ${data.constraints.map(c => `<li>${c}</li>`).join("")}
+            ${data.constraints.map(c => `<li>${escapeHtml(tc(c))}</li>`).join("")}
         </ul>
     `;
 }
@@ -316,7 +387,7 @@ function renderShortcuts(data) {
         </div>
     `).join("");
 
-    return `<h2>Atalhos estáticos</h2>${items}`;
+    return `<h2>${t("staticShortcuts")}</h2>${items}`;
 }
 
 async function onCopyClick(e) {
@@ -325,12 +396,12 @@ async function onCopyClick(e) {
     button.disabled = true;
     try {
         await navigator.clipboard.writeText(code);
-        button.textContent = "Copiado!";
+        button.textContent = t("copied");
     } catch {
-        button.textContent = "Não foi possível copiar";
+        button.textContent = t("copyError");
     } finally {
         setTimeout(() => {
-            button.textContent = "Copiar";
+            button.textContent = t("copy");
             button.disabled = false;
         }, 1500);
     }
@@ -357,4 +428,5 @@ window.addEventListener("hashchange", () => {
     render(route.component);
 });
 
+setupLanguagePicker();
 loadAll().catch(renderLoadError);

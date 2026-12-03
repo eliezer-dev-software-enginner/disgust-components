@@ -24,6 +24,21 @@ The Android catalog in `jsons/android/` covers the native mobile subset and its
 drawable-based icon collection. Both platforms deliberately share this viewer
 and deployment.
 
+## Languages
+
+The header language menu localizes the documentation interface in Brazilian
+Portuguese, American English, Spanish, French, German, Simplified Chinese, and
+Japanese. The choice is stored in the browser and restored on the next visit;
+when no choice exists, the viewer uses the browser language and falls back to
+Brazilian Portuguese. Flag SVGs are local assets under `flags/` and each file
+must remain at or below 2 MB.
+
+Run the localization checks from the repository root:
+
+```bash
+node --test web/i18n.test.js
+```
+
 ## Local preview
 
 The catalog loads JSON files with `fetch`, so serve it through a local HTTP
