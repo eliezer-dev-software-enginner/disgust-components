@@ -17,6 +17,7 @@ const languageButton = document.getElementById("language-button");
 const languageMenu = document.getElementById("language-menu");
 const currentLanguageFlag = document.getElementById("current-language-flag");
 const currentLanguageName = document.getElementById("current-language-name");
+const repositoryLink = document.getElementById("repository-link");
 const i18n = window.DisgustI18n;
 const components = { desktop: {}, android: {} };
 let activePlatform = "desktop";
@@ -79,6 +80,8 @@ function applyLocale(locale, persist = true) {
     currentLanguageFlag.src = `flags/${language.flag}`;
     currentLanguageName.textContent = language.name;
     languageButton.setAttribute("aria-label", `${t("language")}: ${language.name}`);
+    repositoryLink.setAttribute("aria-label", t("repository"));
+    repositoryLink.title = t("repository");
     platformSwitch.setAttribute("aria-label", t("platform"));
     rebuildLanguageMenu();
     setLanguageMenuOpen(false);

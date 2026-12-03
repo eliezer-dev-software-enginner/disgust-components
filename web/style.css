@@ -43,6 +43,23 @@ body {
 }
 
 .header-brand img { width: 34px; height: 34px; }
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.repository-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+}
+.repository-button:hover { border-color: var(--primary); color: var(--primary); background: #f0f4ff; }
+.repository-button:focus-visible { outline: 3px solid rgba(25, 118, 210, .25); outline-offset: 1px; }
+.repository-button iconify-icon { font-size: 22px; }
 .language-picker { position: relative; }
 
 .language-button,

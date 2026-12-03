@@ -11,19 +11,26 @@
 </head>
 <body>
     <header class="site-header">
-        <a class="header-brand" href="https://github.com/eliezer-dev-software-enginner/disgust-components"
-           target="_blank" rel="noopener noreferrer" aria-label="Disgust Components no GitHub">
+        <a class="header-brand" href="#" aria-label="Disgust Components">
             <img src="favicon.png" alt="">
             <span>Disgust</span>
         </a>
-        <div class="language-picker">
-            <button id="language-button" class="language-button" type="button"
-                    aria-haspopup="menu" aria-expanded="false">
-                <img id="current-language-flag" src="flags/br.svg" alt="">
-                <span id="current-language-name">Português</span>
-                <span class="language-chevron" aria-hidden="true">▾</span>
-            </button>
-            <div id="language-menu" class="language-menu" role="menu" hidden></div>
+        <div class="header-actions">
+            <a id="repository-link" class="repository-button"
+               href="https://github.com/eliezer-dev-software-enginner/disgust-components"
+               target="_blank" rel="noopener noreferrer" aria-label="Repositório no GitHub"
+               title="Repositório no GitHub">
+                <iconify-icon icon="feather:github" aria-hidden="true"></iconify-icon>
+            </a>
+            <div class="language-picker">
+                <button id="language-button" class="language-button" type="button"
+                        aria-haspopup="menu" aria-expanded="false">
+                    <img id="current-language-flag" src="flags/br.svg" alt="">
+                    <span id="current-language-name">Português</span>
+                    <span class="language-chevron" aria-hidden="true">▾</span>
+                </button>
+                <div id="language-menu" class="language-menu" role="menu" hidden></div>
+            </div>
         </div>
     </header>
     <div class="layout">

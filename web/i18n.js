@@ -15,7 +15,7 @@
 
     const messages = {
         "pt-BR": {
-            pageTitle: "Disgust Components — Documentação nativa", language: "Idioma",
+            pageTitle: "Disgust Components — Documentação nativa", language: "Idioma", repository: "Repositório no GitHub",
             platform: "Plataforma", loadFileError: "Não foi possível carregar {file}",
             loadError: "Falha ao carregar o catálogo.", nativeReference: "Referência nativa · {platform}",
             desktopDetail: "As prévias ilustram controles renderizados por JavaFX; os exemplos usam o artefato desktop existente.",
@@ -27,7 +27,7 @@
             staticShortcuts: "Atalhos estáticos", close: "Fechar", selectImage: "Selecionar imagem"
         },
         "en-US": {
-            pageTitle: "Disgust Components — Native documentation", language: "Language",
+            pageTitle: "Disgust Components — Native documentation", language: "Language", repository: "GitHub repository",
             platform: "Platform", loadFileError: "Could not load {file}", loadError: "Failed to load the catalog.",
             nativeReference: "Native reference · {platform}",
             desktopDetail: "The previews illustrate controls rendered by JavaFX; the examples use the existing desktop artifact.",
@@ -38,7 +38,7 @@
             staticShortcuts: "Static shortcuts", close: "Close", selectImage: "Select image"
         },
         "es-ES": {
-            pageTitle: "Disgust Components — Documentación nativa", language: "Idioma",
+            pageTitle: "Disgust Components — Documentación nativa", language: "Idioma", repository: "Repositorio en GitHub",
             platform: "Plataforma", loadFileError: "No se pudo cargar {file}", loadError: "Error al cargar el catálogo.",
             nativeReference: "Referencia nativa · {platform}",
             desktopDetail: "Las vistas previas ilustran controles renderizados por JavaFX; los ejemplos usan el artefacto de escritorio existente.",
@@ -49,7 +49,7 @@
             staticShortcuts: "Atajos estáticos", close: "Cerrar", selectImage: "Seleccionar imagen"
         },
         "fr-FR": {
-            pageTitle: "Disgust Components — Documentation native", language: "Langue",
+            pageTitle: "Disgust Components — Documentation native", language: "Langue", repository: "Dépôt GitHub",
             platform: "Plateforme", loadFileError: "Impossible de charger {file}", loadError: "Échec du chargement du catalogue.",
             nativeReference: "Référence native · {platform}",
             desktopDetail: "Les aperçus illustrent des contrôles rendus par JavaFX ; les exemples utilisent l’artefact desktop existant.",
@@ -60,7 +60,7 @@
             staticShortcuts: "Raccourcis statiques", close: "Fermer", selectImage: "Sélectionner une image"
         },
         "de-DE": {
-            pageTitle: "Disgust Components — Native Dokumentation", language: "Sprache",
+            pageTitle: "Disgust Components — Native Dokumentation", language: "Sprache", repository: "GitHub-Repository",
             platform: "Plattform", loadFileError: "{file} konnte nicht geladen werden", loadError: "Der Katalog konnte nicht geladen werden.",
             nativeReference: "Native Referenz · {platform}",
             desktopDetail: "Die Vorschauen zeigen von JavaFX gerenderte Steuerelemente; die Beispiele verwenden das vorhandene Desktop-Artefakt.",
@@ -71,7 +71,7 @@
             staticShortcuts: "Statische Kurzformen", close: "Schließen", selectImage: "Bild auswählen"
         },
         "zh-CN": {
-            pageTitle: "Disgust Components — 原生文档", language: "语言",
+            pageTitle: "Disgust Components — 原生文档", language: "语言", repository: "GitHub 代码仓库",
             platform: "平台", loadFileError: "无法加载 {file}", loadError: "加载目录失败。",
             nativeReference: "原生参考 · {platform}",
             desktopDetail: "预览展示了 JavaFX 渲染的控件；示例使用现有的桌面端构件。",
@@ -82,7 +82,7 @@
             staticShortcuts: "静态快捷方法", close: "关闭", selectImage: "选择图像"
         },
         "ja-JP": {
-            pageTitle: "Disgust Components — ネイティブドキュメント", language: "言語",
+            pageTitle: "Disgust Components — ネイティブドキュメント", language: "言語", repository: "GitHub リポジトリ",
             platform: "プラットフォーム", loadFileError: "{file} を読み込めません", loadError: "カタログの読み込みに失敗しました。",
             nativeReference: "ネイティブリファレンス · {platform}",
             desktopDetail: "プレビューは JavaFX でレンダリングされるコントロールを示し、例は既存のデスクトップアーティファクトを使用します。",
