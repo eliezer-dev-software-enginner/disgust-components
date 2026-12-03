@@ -197,7 +197,7 @@ function renderPreviewInput(item) {
     const id = `preview-${item.control}-${item.label || item.placeholder || "field"}`
         .toLowerCase().replace(/[^a-z0-9-]+/g, "-");
     const label = item.label ? `<label for="${id}">${escapeHtml(tc(item.label))}</label>` : "";
-    const value = escapeAttribute(item.value || "");
+    const value = escapeAttribute(tc(item.value || ""));
     const placeholder = escapeAttribute(tc(item.placeholder || ""));
 
     let control;
@@ -207,11 +207,11 @@ function renderPreviewInput(item) {
         case "chip":
             return `<span class="preview-chip preview-${item.severity || "info"}">${escapeHtml(tc(item.text))}</span>`;
         case "avatar":
-            return `<span class="preview-avatar">${escapeHtml(item.text)}</span>`;
+            return `<span class="preview-avatar">${escapeHtml(tc(item.text))}</span>`;
         case "badge":
-            return `<span class="preview-badge-wrap"><span class="preview-avatar">${escapeHtml(item.text || "UI")}</span><span class="preview-badge">${escapeHtml(String(item.count))}</span></span>`;
+            return `<span class="preview-badge-wrap"><span class="preview-avatar">${escapeHtml(tc(item.text || "UI"))}</span><span class="preview-badge">${escapeHtml(String(item.count))}</span></span>`;
         case "breadcrumbs":
-            return `<nav class="preview-breadcrumbs">${(item.items || []).map((part, index, all) => `<span class="${index === all.length - 1 ? "current" : ""}">${escapeHtml(part)}</span>`).join("<b>/</b>")}</nav>`;
+            return `<nav class="preview-breadcrumbs">${(item.items || []).map((part, index, all) => `<span class="${index === all.length - 1 ? "current" : ""}">${escapeHtml(tc(part))}</span>`).join("<b>/</b>")}</nav>`;
         case "divider":
             return `<hr class="preview-divider">`;
         case "paper":
@@ -221,40 +221,40 @@ function renderPreviewInput(item) {
         case "snackbar":
             return `<div class="preview-snackbar">${escapeHtml(tc(item.text))}</div>`;
         case "accordion":
-            return `<details class="preview-accordion" open><summary>${escapeHtml(item.title)}</summary><p>${escapeHtml(item.text)}</p></details>`;
+            return `<details class="preview-accordion" open><summary>${escapeHtml(tc(item.title))}</summary><p>${escapeHtml(tc(item.text))}</p></details>`;
         case "tabs":
-            return `<div class="preview-tabs">${(item.items || []).map((part, index) => `<span class="${index === (item.selected || 0) ? "active" : ""}">${escapeHtml(part)}</span>`).join("")}</div>`;
+            return `<div class="preview-tabs">${(item.items || []).map((part, index) => `<span class="${index === (item.selected || 0) ? "active" : ""}">${escapeHtml(tc(part))}</span>`).join("")}</div>`;
         case "progress":
             return `<div class="preview-progress"><span style="width:${Number(item.value) || 0}%"></span><b>${Number(item.value) || 0}%</b></div>`;
         case "tooltip":
-            return `<span class="preview-tooltip"><button>${escapeHtml(item.label)}</button><span>${escapeHtml(item.text)}</span></span>`;
+            return `<span class="preview-tooltip"><button>${escapeHtml(tc(item.label))}</button><span>${escapeHtml(tc(item.text))}</span></span>`;
         case "details":
-            return `<div class="preview-details"><strong>${escapeHtml(item.label)}</strong><span>${escapeHtml(item.value)}</span></div>`;
+            return `<div class="preview-details"><strong>${escapeHtml(tc(item.label))}</strong><span>${escapeHtml(tc(item.value))}</span></div>`;
         case "title":
-            return `<div class="preview-title"><strong>${escapeHtml(item.text)}</strong><span>${escapeHtml(item.subtitle || "")}</span></div>`;
+            return `<div class="preview-title"><strong>${escapeHtml(tc(item.text))}</strong><span>${escapeHtml(tc(item.subtitle || ""))}</span></div>`;
         case "image-selector":
             return `<div class="preview-image-selector"><div>▧</div><strong>${escapeHtml(tc(item.label))}</strong><button>${t("selectImage")}</button></div>`;
         case "menu-item":
-            return `<div class="preview-menu-item"><iconify-icon icon="feather:${item.icon || "box"}"></iconify-icon><span>${escapeHtml(item.label)}</span></div>`;
+            return `<div class="preview-menu-item"><iconify-icon icon="feather:${item.icon || "box"}"></iconify-icon><span>${escapeHtml(tc(item.label))}</span></div>`;
         case "icon-grid":
-            return `<div class="preview-icon-grid">${(item.items || []).map(icon => `<div><iconify-icon icon="feather:${icon.name}"></iconify-icon><span>${escapeHtml(icon.label)}</span></div>`).join("")}</div>`;
+            return `<div class="preview-icon-grid">${(item.items || []).map(icon => `<div><iconify-icon icon="feather:${icon.name}"></iconify-icon><span>${escapeHtml(tc(icon.label))}</span></div>`).join("")}</div>`;
         case "password":
             control = `<input id="${id}" type="password" value="${value}" placeholder="${placeholder}">`;
             break;
         case "textarea":
-            control = `<textarea id="${id}" placeholder="${placeholder}" rows="4">${escapeHtml(item.value || "")}</textarea>`;
+            control = `<textarea id="${id}" placeholder="${placeholder}" rows="4">${escapeHtml(tc(item.value || ""))}</textarea>`;
             break;
         case "select":
             control = `<select id="${id}">${(item.options || []).map(option =>
                 `<option${option === item.value ? " selected" : ""}>${escapeHtml(tc(option))}</option>`).join("")}</select>`;
             break;
         case "checkbox":
-            return `<label class="preview-check"><input type="checkbox" ${item.checked ? "checked" : ""}> ${escapeHtml(item.label)}</label>`;
+            return `<label class="preview-check"><input type="checkbox" ${item.checked ? "checked" : ""}> ${escapeHtml(tc(item.label))}</label>`;
         case "switch":
-            return `<label class="preview-switch"><input type="checkbox" ${item.checked ? "checked" : ""}><span></span>${escapeHtml(item.label)}</label>`;
+            return `<label class="preview-switch"><input type="checkbox" ${item.checked ? "checked" : ""}><span></span>${escapeHtml(tc(item.label))}</label>`;
         case "radio":
-            return `<fieldset class="preview-radio"><legend>${escapeHtml(item.label)}</legend>${(item.options || []).map((option, index) =>
-                `<label><input type="radio" name="${id}" ${index === 0 ? "checked" : ""}> ${escapeHtml(option)}</label>`).join("")}</fieldset>`;
+            return `<fieldset class="preview-radio"><legend>${escapeHtml(tc(item.label))}</legend>${(item.options || []).map((option, index) =>
+                `<label><input type="radio" name="${id}" ${index === 0 ? "checked" : ""}> ${escapeHtml(tc(option))}</label>`).join("")}</fieldset>`;
         case "range":
             control = `<input id="${id}" type="range" min="${item.min}" max="${item.max}" value="${item.value}">`;
             break;

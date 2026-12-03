@@ -96,7 +96,7 @@
 
     // Catalog strings stay beside the interface translations while Java code,
     // API names, enum values and package names deliberately remain unchanged.
-    const catalogMessages = {
+    const builtInCatalogMessages = {
         "en-US": {
             "Botão com variações de cor semântica, preenchimento e tamanho, inspirado na API do MUI Button.": "Button with semantic color, fill, and size variants, inspired by the MUI Button API.",
             "Conteúdo textual do botão.": "Button text content.", "Cor semântica do botão.": "Semantic button color.",
@@ -191,6 +191,14 @@
         }
     };
 
+    const externalCatalogMessages = root.DisgustCatalogTranslations || {};
+    const catalogMessages = Object.fromEntries(LANGUAGES
+        .filter(language => language.locale !== DEFAULT_LOCALE)
+        .map(language => [language.locale, {
+            ...(externalCatalogMessages[language.locale] || {}),
+            ...(builtInCatalogMessages[language.locale] || {})
+        }]));
+
     function normalizeLocale(candidate) {
         if (!candidate) return DEFAULT_LOCALE;
         const exact = LANGUAGES.find(item => item.locale.toLowerCase() === candidate.toLowerCase());
@@ -217,7 +225,7 @@
         return catalogMessages[normalized]?.[value] ?? value;
     }
 
-    const api = { DEFAULT_LOCALE, LANGUAGES, messages, normalizeLocale, initialLocale, translate, translateCatalog, STORAGE_KEY };
+    const api = { DEFAULT_LOCALE, LANGUAGES, messages, catalogMessages, normalizeLocale, initialLocale, translate, translateCatalog, STORAGE_KEY };
     root.DisgustI18n = api;
     if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
