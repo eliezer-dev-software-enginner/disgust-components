@@ -9,8 +9,13 @@ version = rootProject.version
 repositories {
     mavenCentral()
     mavenLocal()
+    if (System.getenv("JITPACK") == "true") maven { url = uri("https://jitpack.io") }
 }
-dependencies { api("megalodonte:megalodonte-base-desktop:1.0.0-beta") }
+dependencies {
+    api(if (System.getenv("JITPACK") == "true")
+        "com.github.eliezer-dev-software-enginner:megalodonte-base:0.0.0"
+        else "megalodonte:megalodonte-base-desktop:1.0.0-beta")
+}
 java {
     toolchain { languageVersion.set(JavaLanguageVersion.of(25)) }
     withSourcesJar()

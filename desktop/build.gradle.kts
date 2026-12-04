@@ -6,12 +6,13 @@ plugins {
     id("org.openjfx.javafxplugin") version "0.1.0"
 }
 
-group = "disgust"
-version = "1.0.0-beta"
+group = rootProject.group
+version = rootProject.version
 
 repositories {
     mavenLocal()
     mavenCentral()
+    if (System.getenv("JITPACK") == "true") maven { url = uri("https://jitpack.io") }
 }
 
 java {
@@ -32,7 +33,9 @@ javafx {
 }
 
 dependencies {
-    testImplementation("megalodonte:megalodonte-theme:1.0.0-beta")
+    val jitpackBuild = System.getenv("JITPACK") == "true"
+    testImplementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-theme:0.0.0"
+        else "megalodonte:megalodonte-theme:1.0.0-beta")
     // Dependências de teste (mantidas)
     testImplementation(platform("org.junit:junit-bom:5.10.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
@@ -48,13 +51,18 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.9.2")
 
     // Megalodonte
-    api("megalodonte:megalodonte-base-desktop:1.0.0-beta")
-    api("megalodonte:megalodonte-components-desktop:1.0.0-beta")
-    api("megalodonte:megalodonte-reactivity-desktop:1.0.0-beta")
-    implementation("megalodonte:megalodonte-router-desktop:1.0.0-beta")
+    api(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-base:0.0.0"
+        else "megalodonte:megalodonte-base-desktop:1.0.0-beta")
+    api(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-components:0.0.0"
+        else "megalodonte:megalodonte-components-desktop:1.0.0-beta")
+    api(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-reactivity:0.0.0"
+        else "megalodonte:megalodonte-reactivity-desktop:1.0.0-beta")
+    implementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-router:0.0.0"
+        else "megalodonte:megalodonte-router-desktop:1.0.0-beta")
 
     //utilitties
-    implementation("pack.utilities:pack-utilities:1.0.0")
+    implementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:pack-utilities:0.0.0"
+        else "pack.utilities:pack-utilities:1.0.0")
 
     api(project(":desktop:icons"))
 }

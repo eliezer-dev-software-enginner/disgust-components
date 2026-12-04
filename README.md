@@ -45,8 +45,11 @@ Android applications use the platform-specific artifact alongside the
 Megalodonte Android bridge:
 
 ```kotlin
-implementation("megalodonte:megalodonte-bridge-android:1.0.0-beta")
-implementation("disgust:disgust-components-android:1.0.0-beta")
+repositories { google(); mavenCentral(); maven { url = uri("https://jitpack.io") } }
+dependencies {
+    implementation("com.github.eliezer-dev-software-enginner.megalodonte-android:megalodonte-bridge-android:0.0.0")
+    implementation("com.github.eliezer-dev-software-enginner.disgust-components:disgust-components-android:0.0.0")
+}
 ```
 
 The Android library provides `ButtonsPack`, `InputsPack`, mobile compositions
@@ -75,7 +78,9 @@ Android renderer.
 ## Icon architecture
 
 `desktop/icons` is a separate Gradle subproject and Java module
-(`disgust.icons`), published as `disgust:disgust-icons:1.0.0-beta`. It depends
+(`disgust.icons`), published on JitPack as
+`com.github.eliezer-dev-software-enginner.disgust-components:disgust-icons:0.0.0`.
+Its Maven Local coordinate remains `disgust:disgust-icons:1.0.0-beta`. It depends
 on `megalodonte-base-desktop` and JavaFX without depending on the Desktop
 components artifact or
 Ikonli. Megalodonte applications can therefore use the icons without importing
@@ -206,7 +211,20 @@ The parameter change is incompatible with calls that still pass `Ikon`. The
 existing components artifact retains the `distust-io-components` name to
 preserve its published coordinates.
 
-## Build and local publication
+## Installation, build and local publication
+
+Desktop applications normally consume the independently tagged JitPack module:
+
+```kotlin
+repositories { mavenCentral(); maven { url = uri("https://jitpack.io") } }
+dependencies {
+    implementation("com.github.eliezer-dev-software-enginner.disgust-components:distust-io-components:0.0.0")
+}
+```
+
+`distust-io-components` intentionally retains the historical artifact spelling.
+Desktop, icons and Android dependencies may point to different tags from this
+repository. Update a version only after its tag builds successfully on JitPack.
 
 The build uses the Gradle Wrapper (Gradle 9.2.0) and requires a JDK 25 toolchain.
 The `megalodonte:*:1.0.0-beta` and
@@ -246,7 +264,8 @@ therefore in its aggregate tasks as well. Showcase tests generate previews in
 ```
 
 The second command publishes the Desktop components, Desktop icons and Android
-components artifacts. Applications that only need Desktop icons can use:
+components artifacts to Maven Local. Applications that only need Desktop icons
+locally can use:
 
 ```kotlin
 implementation("disgust:disgust-icons:1.0.0-beta")

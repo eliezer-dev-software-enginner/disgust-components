@@ -3,12 +3,13 @@ plugins {
     `maven-publish`
 }
 
-group = "disgust"
+group = rootProject.group
 version = rootProject.version
 
 repositories {
     mavenLocal()
     mavenCentral()
+    if (System.getenv("JITPACK") == "true") maven { url = uri("https://jitpack.io") }
 }
 
 java {
@@ -18,10 +19,15 @@ java {
 }
 
 dependencies {
-    api("megalodonte:megalodonte-base-android:1.0.0-beta")
-    implementation("pack.utilities:pack-formatters:1.0.0")
+    val jitpackBuild = System.getenv("JITPACK") == "true"
+    api(if (jitpackBuild)
+        "com.github.eliezer-dev-software-enginner.megalodonte-android:megalodonte-base-android:0.0.0"
+        else "megalodonte:megalodonte-base-android:1.0.0-beta")
+    implementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:pack-formatters:0.0.0"
+        else "pack.utilities:pack-formatters:1.0.0")
 
-    testImplementation("megalodonte:megalodonte-theme:1.0.0-beta")
+    testImplementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-theme:0.0.0"
+        else "megalodonte:megalodonte-theme:1.0.0-beta")
     testImplementation(platform("org.junit:junit-bom:5.10.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
