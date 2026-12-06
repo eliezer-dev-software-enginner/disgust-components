@@ -34,7 +34,7 @@ javafx {
 
 dependencies {
     val jitpackBuild = System.getenv("JITPACK") == "true"
-    testImplementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-theme:0.0.0"
+    testImplementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-theme:0.0.1"
         else "megalodonte:megalodonte-theme:1.0.0-beta")
     // Dependências de teste (mantidas)
     testImplementation(platform("org.junit:junit-bom:5.10.0"))
@@ -51,17 +51,17 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.9.2")
 
     // Megalodonte
-    api(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-base:0.0.0"
+    api(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-base:0.0.2"
         else "megalodonte:megalodonte-base-desktop:1.0.0-beta")
-    api(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-components:0.0.0"
+    api(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-components:0.0.2"
         else "megalodonte:megalodonte-components-desktop:1.0.0-beta")
-    api(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-reactivity:0.0.0"
+    api(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-reactivity:0.0.1"
         else "megalodonte:megalodonte-reactivity-desktop:1.0.0-beta")
-    implementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-router:0.0.0"
+    implementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-router:0.0.1"
         else "megalodonte:megalodonte-router-desktop:1.0.0-beta")
 
     //utilitties
-    implementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:pack-utilities:0.0.0"
+    implementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:pack-utilities:v1.0.0"
         else "pack.utilities:pack-utilities:1.0.0")
 
     api(project(":desktop:icons"))
