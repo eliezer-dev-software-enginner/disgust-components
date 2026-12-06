@@ -61,7 +61,7 @@ dependencies {
         else "megalodonte:megalodonte-router-desktop:1.0.0-beta")
 
     //utilitties
-    implementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:pack-utilities:v1.0.0"
+    implementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner.pack-utilities:pack-utilities:v1.0.1"
         else "pack.utilities:pack-utilities:1.0.0")
 
     api(project(":desktop:icons"))

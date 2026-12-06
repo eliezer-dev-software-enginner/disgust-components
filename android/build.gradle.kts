@@ -21,12 +21,12 @@ java {
 dependencies {
     val jitpackBuild = System.getenv("JITPACK") == "true"
     api(if (jitpackBuild)
-        "com.github.eliezer-dev-software-enginner.megalodonte-android:megalodonte-base-android:0.0.0"
+        "com.github.eliezer-dev-software-enginner.megalodonte-android:megalodonte-base-android:0.0.1"
         else "megalodonte:megalodonte-base-android:1.0.0-beta")
-    implementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:pack-formatters:0.0.0"
+    implementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner.pack-utilities:pack-formatters:v1.0.1"
         else "pack.utilities:pack-formatters:1.0.0")
 
-    testImplementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-theme:0.0.0"
+    testImplementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-theme:0.0.1"
         else "megalodonte:megalodonte-theme:1.0.0-beta")
     testImplementation(platform("org.junit:junit-bom:5.10.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")

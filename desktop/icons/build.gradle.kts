@@ -13,7 +13,7 @@ repositories {
 }
 dependencies {
     api(if (System.getenv("JITPACK") == "true")
-        "com.github.eliezer-dev-software-enginner:megalodonte-base:0.0.0"
+        "com.github.eliezer-dev-software-enginner:megalodonte-base:0.0.2"
         else "megalodonte:megalodonte-base-desktop:1.0.0-beta")
 }
 java {
