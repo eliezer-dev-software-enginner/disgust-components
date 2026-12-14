@@ -185,6 +185,9 @@ and also displays it when keyboard focus reaches the child. Durations are in
 milliseconds: `enterDelay` applies to hover, while keyboard focus displays the
 tooltip immediately.
 
+`StatusButton.outlined("Save", pendingState, savingState, saveAction)` composes
+an outlined action with a corner dot while changes are pending or saving.
+
 An empty title disables the tooltip. `title(...)` updates its text; `close()`
 removes its installation and listeners and hides it. Installing another Disgust
 Tooltip on the same child closes the previous instance. Construct and configure
