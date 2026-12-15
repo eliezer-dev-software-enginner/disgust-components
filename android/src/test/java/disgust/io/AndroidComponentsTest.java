@@ -132,6 +132,10 @@ class AndroidComponentsTest {
         assertEquals("#FFFFFF", colored.props.getBgColor());
         assertEquals("8080", colored.props.getPlaceholder());
         assertEquals(ThemeManager.theme().colors().border(), colored.props.getBorderColor());
+
+        Input coloredResource = input(Pack.InputColumnFullWidth("Porta *", State.of(""), "8080", "#FFFFFF", "#334455"));
+        assertEquals("#FFFFFF", coloredResource.props.getBgColor());
+        assertEquals("#334455", coloredResource.props.getTextColor());
     }
 
     @Test void fullWidthSelectUsesThemedBorderPaddingAndSupportsBackground() {
@@ -150,6 +154,11 @@ class AndroidComponentsTest {
                 "Conexão *", items, State.of("Opcao A"), "#FAFAFA")).children().get(1);
         assertEquals("#FAFAFA", custom.props.getBgColor());
         assertTrue(custom.props.isFillWidth());
+
+        var colored = (megalodonte.components.Select) ((Column) Pack.SelectColumnFullWidth(
+                "Conexão *", items, State.of("Opcao A"), "#FAFAFA", "#112233")).children().get(1);
+        assertEquals("#FAFAFA", colored.props.getBgColor());
+        assertEquals("#112233", colored.props.getTextColor());
 
         var padded = (megalodonte.components.Select) ((Column) Pack.SelectColumnFullWidth(
                 "Conexão *", items, State.of("Opcao A"), 8, 12)).children().get(1);
