@@ -74,6 +74,29 @@ public final class Pack {
         return labeled(label, new Input(state, getInputProps(placeholder)));
     }
 
+    /** Builds a labeled input that fills the available width.
+     * @param label text shown above the control
+     * @param state caller-owned editable value
+     * @param placeholder hint shown when the value is empty
+     * @param disabled whether editing is unavailable
+     * @return a full-width labeled input
+     */
+    public static Column InputColumnFullWidth(String label, State<String> state, String placeholder, boolean disabled) {
+        var props = getInputProps(placeholder).fillWidth();
+        if (disabled) props.disable();
+        return labeled(label, new Input(state, props));
+    }
+
+    /** Builds an enabled labeled input that fills its parent.
+     * @param label text shown above the control
+     * @param state caller-owned editable value
+     * @param placeholder hint shown when the value is empty
+     * @return a full-width labeled input
+     */
+    public static Column InputColumnFullWidth(String label, State<String> state, String placeholder) {
+        return InputColumnFullWidth(label, state, placeholder, false);
+    }
+
     public static Component InputColumnNumeric(String label, State<String> state, String placeholder) {
         var input = new Input(state, getInputProps(placeholder)).onChange(value -> {
             String numeric = value == null ? "" : value.replaceAll("[^0-9]", "");
@@ -133,6 +156,16 @@ public final class Pack {
 
     public static Component SelectColumn(String label, List<String> items, State<String> selected) {
         return labeled(label, new Select(selected, items, new SelectProps().minWidth(220)));
+    }
+
+    /** Builds a labeled select that fills the available width.
+     * @param label text shown above the control
+     * @param items available choices
+     * @param selected caller-owned selected value
+     * @return a full-width labeled select
+     */
+    public static Component SelectColumnFullWidth(String label, List<String> items, State<String> selected) {
+        return labeled(label, new Select(selected, items, new SelectProps().fillWidth()));
     }
 
     private static Column labeled(String label, Component field) {

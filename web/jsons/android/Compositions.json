@@ -25,6 +25,11 @@
       "description":"Use o helper de acordo com o significado do dado.",
       "preview":[{"control":"text","label":"Produto","placeholder":"Descrição"},{"control":"text","label":"Quantidade","value":"12"},{"control":"text","label":"Preço","value":"149,90"},{"control":"textarea","label":"Observações","wide":true}],
       "code":"return new Column(new ColumnProps().spacingOf(12).fillWidth()).children(\n        Pack.InputColumn(\"Produto\", product, \"Descrição\"),\n        Pack.InputColumnNumeric(\"Quantidade\", quantity, \"0\"),\n        Pack.InputColumnDecimalFixedTwo(\"Preço\", price, \"0,00\"),\n        Pack.TextAreaColumn(\"Observações\", notes, \"Detalhes\")\n);"
-    }
+    },
+    {"title":"Campos com largura completa","description":"Rótulo acima de input ou select, com controle ocupando toda a largura do formulário.","preview":[{"control":"select","label":"Conexão *","options":["Selecione","Wi-Fi","USB"],"value":"Selecione","wide":true},{"control":"text","label":"Endereço *","placeholder":"Selecione","wide":true}],"code":"var connection = Pack.SelectColumnFullWidth(\"Conexão *\", connections, selectedConnection);\nvar address = Pack.InputColumnFullWidth(\"Endereço *\", addressState, \"Selecione\");"}
+  ],
+  "shortcuts":[
+    {"name":"InputColumnFullWidth","overloads":[{"params":["label: String","state: State<String>","placeholder: String"]},{"params":["label: String","state: State<String>","placeholder: String","disabled: boolean"]}]},
+    {"name":"SelectColumnFullWidth","overloads":[{"params":["label: String","items: List<String>","selected: State<String>"]}]}
   ]
 }

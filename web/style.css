@@ -384,6 +384,10 @@ td code, .inline-code {
     flex: 1 1 100%;
 }
 
+.preview-status-button { position: relative; display: inline-flex; }
+.preview-status-button button { border: 1px solid var(--primary); color: var(--primary); background: transparent; }
+.preview-status-dot { position: absolute; top: 2px; right: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); pointer-events: none; }
+
 .preview-field label,
 .preview-radio legend {
     color: var(--text-secondary);

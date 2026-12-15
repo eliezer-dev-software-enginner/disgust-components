@@ -58,6 +58,13 @@ in `disgust.io.Pack`, Brazilian fields in `disgust.io.br.Pack`, and
 shared screens can preserve familiar imports while selecting only the artifact
 for their target platform.
 
+On both platforms, `Pack.InputColumnFullWidth(...)` and
+`Pack.SelectColumnFullWidth(...)` place a label above a control that fills its
+form column. `StatusButton.outlined(label, pending, busy, action)` composes an
+outlined button with a small circle in its top right corner. The circle appears
+while either state is true, as in amigo-pdf's “Sobrescrever” action. Desktop
+accepts `RunnableThrowing` for the action; Android accepts `Runnable`.
+
 `AndroidIcon` uses drawables supplied by Android. Custom vector drawables from
 the consuming app use the same factory:
 

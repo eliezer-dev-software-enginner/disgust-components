@@ -2,11 +2,12 @@
 const CATALOGS = {
     desktop: [
         "ButtonsPack.json", "Inputs.json", "Material.json", "Compositions.json",
-        "BrazilianInputs.json", "Tooltip.json", "Icons.json"
+        "BrazilianInputs.json", "Tooltip.json", "Icons.json", "StatusButton.json"
     ],
     android: [
         "android/ButtonsPack.json", "android/Inputs.json",
-        "android/Compositions.json", "android/BrazilianInputs.json", "android/Icons.json"
+        "android/Compositions.json", "android/BrazilianInputs.json", "android/Icons.json",
+        "android/StatusButton.json"
     ]
 };
 
@@ -239,6 +240,8 @@ function renderPreviewInput(item) {
             return `<div class="preview-image-selector"><div>▧</div><strong>${escapeHtml(tc(item.label))}</strong><button>${t("selectImage")}</button></div>`;
         case "menu-item":
             return `<div class="preview-menu-item"><iconify-icon icon="feather:${item.icon || "box"}"></iconify-icon><span>${escapeHtml(tc(item.label))}</span></div>`;
+        case "status-button":
+            return `<span class="preview-status-button"><button class="preview-btn btn-size-medium btn-style-outlined">${escapeHtml(tc(item.text))}</button><span class="preview-status-dot" aria-hidden="true"></span></span>`;
         case "icon-grid":
             return `<div class="preview-icon-grid">${(item.items || []).map(icon => `<div><iconify-icon icon="feather:${icon.name}"></iconify-icon><span>${escapeHtml(tc(icon.label))}</span></div>`).join("")}</div>`;
         case "password":

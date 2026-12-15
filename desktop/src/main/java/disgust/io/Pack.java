@@ -228,6 +228,19 @@ public final class Pack {
             .minWidth(100)
             .height(31);
 
+    /** Builds a labeled select that grows with a form column.
+     * @param label text shown above the control
+     * @param items available choices
+     * @param selected caller-owned selected value
+     * @return a full-width labeled select
+     */
+    public static Component SelectColumnFullWidth(String label, List<String> items, State<String> selected) {
+        return new Column(new ColumnProps().fillWidth())
+                .c_child(new Text(label, new TextProps().fontSize(ThemeManager.theme().typography().small())))
+                .c_child(new Select<String>(new SelectProps().fillWidth().height(31))
+                        .items(items).value(selected).displayText(value -> value));
+    }
+
     public static <T> Component SelectColumn(String label, State<List<T>> listState, State<T> stateSelected, Function<T, String> display) {
         return new Column()
                 .c_child(new Text(label, new TextProps().fontSize(ThemeManager.theme().typography().small())))
@@ -470,6 +483,31 @@ public final class Pack {
 
     public static Column InputColumn(String label, ReadableState<String> inputState, String placeholder) {
         return InputColumn(label, inputState, placeholder, false);
+    }
+
+    /** Builds a labeled input that grows with a form column.
+     * @param label text shown above the control
+     * @param state caller-owned editable value
+     * @param placeholder hint shown when the value is empty
+     * @param disabled whether editing is unavailable
+     * @return a full-width labeled input
+     */
+    public static Column InputColumnFullWidth(String label, State<String> state, String placeholder, boolean disabled) {
+        var props = getInputProps(placeholder).fillWidth();
+        if (disabled) props.disable();
+        return new Column(new ColumnProps().fillWidth())
+                .c_child(new Text(label, new TextProps().fontSize(ThemeManager.theme().typography().small())))
+                .c_child(new Input(state, props));
+    }
+
+    /** Builds an enabled labeled input that fills its parent.
+     * @param label text shown above the control
+     * @param state caller-owned editable value
+     * @param placeholder hint shown when the value is empty
+     * @return a full-width labeled input
+     */
+    public static Column InputColumnFullWidth(String label, State<String> state, String placeholder) {
+        return InputColumnFullWidth(label, state, placeholder, false);
     }
 
     public static Component InputWithButtonRow(String label, String placeholder, String btnTitle, State<String> inputState, RunnableThrowing onClick) {

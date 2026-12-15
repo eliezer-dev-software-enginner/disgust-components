@@ -44,7 +44,8 @@
       "description":"Helpers menores integram ícones, imagem com texto, rolagem e propriedades comuns de entrada.",
       "preview":[{"control":"menu-item","label":"Pesquisar","icon":"search"},{"control":"paper","title":"Conteúdo rolável","text":"A composição preserva o filho nativo."}],
       "code":"var icon = Pack.icon(Feather.SEARCH, 20, \"#2563eb\");\nvar identity = Pack.imageWithTextRow(\"images/logo.png\", \"Disgust\");\nvar scrollable = Pack.ScrollPaneDefault(content);\nvar inputProps = Pack.getInputProps(\"Pesquisar\");\nvar enter = Pack.InputColumnComEnterHandler(\"Busca\", query, \"Termo\", this::search);"
-    }
+    },
+    {"title":"Campos com largura completa","description":"Rótulo acima de input ou select, com controle ocupando toda a largura do formulário.","preview":[{"control":"select","label":"Conexão *","options":["Selecione","Wi-Fi","USB"],"value":"Selecione","wide":true},{"control":"text","label":"Endereço *","placeholder":"Selecione","wide":true}],"code":"var connection = Pack.SelectColumnFullWidth(\"Conexão *\", connections, selectedConnection);\nvar address = Pack.InputColumnFullWidth(\"Endereço *\", addressState, \"Selecione\");"}
   ],
   "shortcuts":[
     {"name":"TextWithDetails / TextColumn / TextWithValue","overloads":[{"params":["label: String","value: Object","wrapText: boolean"]},{"params":["label: String","value: ReadableState<String>"]}]},
@@ -54,6 +55,8 @@
     {"name":"InputColumnAuth / InputColumnAuthFill","overloads":[{"params":["label: String","state: ReadableState<String>","placeholder: String"]},{"params":["label: String","state: ReadableState<String>","placeholder: String","width: int"]}]},
     {"name":"SelectColumn","overloads":[{"params":["label: String","items: List<T> | State<List<T>> | ListState<T>","selected: State<T>","display: Function<T,String>"]},{"params":["...","compareById: boolean"]}]},
     {"name":"TextAreaColumn","overloads":[{"params":["label: String","state: State<String>","placeholder: String"]},{"params":["label: String","state: State<String>","placeholder: String","height: int"]},{"params":["label: String","state: State<String>","placeholder: String","minHeight: int","maxHeight: int"]}]},
-    {"name":"ImageSelector / CardImageSelector","overloads":[{"params":["title: String","imageState: State<String>","props: ImageProps","callback: RunnableThrowing"]},{"params":["label: String","imageState: State<String>","handleChangeImage: RunnableThrowing"]}]}
+    {"name":"ImageSelector / CardImageSelector","overloads":[{"params":["title: String","imageState: State<String>","props: ImageProps","callback: RunnableThrowing"]},{"params":["label: String","imageState: State<String>","handleChangeImage: RunnableThrowing"]}]},
+    {"name":"InputColumnFullWidth","overloads":[{"params":["label: String","state: State<String>","placeholder: String"]},{"params":["label: String","state: State<String>","placeholder: String","disabled: boolean"]}]},
+    {"name":"SelectColumnFullWidth","overloads":[{"params":["label: String","items: List<String>","selected: State<String>"]}]}
   ]
 }

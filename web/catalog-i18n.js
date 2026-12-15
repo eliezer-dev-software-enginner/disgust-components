@@ -1816,6 +1816,110 @@
         Object.assign(translations[locale], localeCorrections);
     }
 
+    const newComponentTranslations = {
+        "en-US": {
+                "Campos com largura completa": "Full-width fields",
+                "Rótulo acima de input ou select, com controle ocupando toda a largura do formulário.": "Label above an input or select, with the control filling the form width.",
+                "Conexão *": "Connection *",
+                "Selecione": "Select",
+                "Endereço *": "Address *",
+                "Botão delineado com indicador circular de trabalho pendente ou em andamento.": "Outlined button with a circular indicator for pending or ongoing work.",
+                "Texto visível do botão.": "Visible button text.",
+                "Exibe o indicador quando há alterações pendentes.": "Shows the indicator when there are pending changes.",
+                "Exibe o indicador enquanto a ação está em andamento.": "Shows the indicator while the action is running.",
+                "Ação executada ao ativar o botão.": "Action performed when the button is activated.",
+                "O indicador aparece quando pending ou busy é verdadeiro": "The indicator appears when pending or busy is true",
+                "O círculo usa a cor primária do tema e não intercepta o clique": "The circle uses the theme primary color and does not intercept clicks",
+                "Sobrescrever": "Overwrite",
+                "O indicador no canto acompanha os estados da operação.": "The corner indicator follows the operation states."
+        },
+        "es-ES": {
+                "Campos com largura completa": "Campos de ancho completo",
+                "Rótulo acima de input ou select, com controle ocupando toda a largura do formulário.": "Etiqueta encima de un campo o selector, con el control ocupando todo el ancho del formulario.",
+                "Conexão *": "Conexión *",
+                "Selecione": "Seleccione",
+                "Endereço *": "Dirección *",
+                "Botão delineado com indicador circular de trabalho pendente ou em andamento.": "Botón delineado con indicador circular de trabajo pendiente o en curso.",
+                "Texto visível do botão.": "Texto visible del botón.",
+                "Exibe o indicador quando há alterações pendentes.": "Muestra el indicador cuando hay cambios pendientes.",
+                "Exibe o indicador enquanto a ação está em andamento.": "Muestra el indicador mientras se ejecuta la acción.",
+                "Ação executada ao ativar o botão.": "Acción ejecutada al activar el botón.",
+                "O indicador aparece quando pending ou busy é verdadeiro": "El indicador aparece cuando pending o busy es verdadero",
+                "O círculo usa a cor primária do tema e não intercepta o clique": "El círculo usa el color primario del tema y no intercepta el clic",
+                "Sobrescrever": "Sobrescribir",
+                "O indicador no canto acompanha os estados da operação.": "El indicador de la esquina sigue los estados de la operación."
+        },
+        "fr-FR": {
+                "Campos com largura completa": "Champs pleine largeur",
+                "Rótulo acima de input ou select, com controle ocupando toda a largura do formulário.": "Libellé au-dessus du champ ou de la liste, dont le contrôle occupe toute la largeur du formulaire.",
+                "Conexão *": "Connexion *",
+                "Selecione": "Sélectionner",
+                "Endereço *": "Adresse *",
+                "Botão delineado com indicador circular de trabalho pendente ou em andamento.": "Bouton avec contour et indicateur circulaire pour une tâche en attente ou en cours.",
+                "Texto visível do botão.": "Texte visible du bouton.",
+                "Exibe o indicador quando há alterações pendentes.": "Affiche l’indicateur quand des modifications sont en attente.",
+                "Exibe o indicador enquanto a ação está em andamento.": "Affiche l’indicateur pendant l’exécution de l’action.",
+                "Ação executada ao ativar o botão.": "Action effectuée lors de l’activation du bouton.",
+                "O indicador aparece quando pending ou busy é verdadeiro": "L’indicateur apparaît quand pending ou busy est vrai",
+                "O círculo usa a cor primária do tema e não intercepta o clique": "Le cercle utilise la couleur primaire du thème et n’intercepte pas les clics",
+                "Sobrescrever": "Écraser",
+                "O indicador no canto acompanha os estados da operação.": "L’indicateur du coin suit les états de l’opération."
+        },
+        "de-DE": {
+                "Campos com largura completa": "Felder in voller Breite",
+                "Rótulo acima de input ou select, com controle ocupando toda a largura do formulário.": "Beschriftung über Eingabe oder Auswahl, wobei das Steuerelement die gesamte Formularbreite einnimmt.",
+                "Conexão *": "Verbindung *",
+                "Selecione": "Auswählen",
+                "Endereço *": "Adresse *",
+                "Botão delineado com indicador circular de trabalho pendente ou em andamento.": "Umrandete Schaltfläche mit rundem Indikator für ausstehende oder laufende Arbeit.",
+                "Texto visível do botão.": "Sichtbarer Schaltflächentext.",
+                "Exibe o indicador quando há alterações pendentes.": "Zeigt den Indikator bei ausstehenden Änderungen.",
+                "Exibe o indicador enquanto a ação está em andamento.": "Zeigt den Indikator während der Ausführung an.",
+                "Ação executada ao ativar o botão.": "Aktion beim Aktivieren der Schaltfläche.",
+                "O indicador aparece quando pending ou busy é verdadeiro": "Der Indikator erscheint, wenn pending oder busy wahr ist",
+                "O círculo usa a cor primária do tema e não intercepta o clique": "Der Kreis nutzt die Primärfarbe des Designs und fängt keine Klicks ab",
+                "Sobrescrever": "Überschreiben",
+                "O indicador no canto acompanha os estados da operação.": "Der Eckindikator folgt den Zuständen des Vorgangs."
+        },
+        "zh-CN": {
+                "Campos com largura completa": "全宽字段",
+                "Rótulo acima de input ou select, com controle ocupando toda a largura do formulário.": "标签位于输入框或选择框上方，控件占满表单宽度。",
+                "Conexão *": "连接 *",
+                "Selecione": "请选择",
+                "Endereço *": "地址 *",
+                "Botão delineado com indicador circular de trabalho pendente ou em andamento.": "带圆形状态指示点的描边按钮，用于待处理或正在进行的工作。",
+                "Texto visível do botão.": "按钮可见文字。",
+                "Exibe o indicador quando há alterações pendentes.": "有待处理更改时显示指示点。",
+                "Exibe o indicador enquanto a ação está em andamento.": "操作正在运行时显示指示点。",
+                "Ação executada ao ativar o botão.": "激活按钮时执行的操作。",
+                "O indicador aparece quando pending ou busy é verdadeiro": "pending 或 busy 为真时显示指示点",
+                "O círculo usa a cor primária do tema e não intercepta o clique": "圆点使用主题主色且不会拦截点击",
+                "Sobrescrever": "覆盖",
+                "O indicador no canto acompanha os estados da operação.": "角落指示点随操作状态变化。"
+        },
+        "ja-JP": {
+                "Campos com largura completa": "全幅フィールド",
+                "Rótulo acima de input ou select, com controle ocupando toda a largura do formulário.": "入力欄または選択欄の上にラベルを置き、フォームの幅いっぱいに表示します。",
+                "Conexão *": "接続 *",
+                "Selecione": "選択",
+                "Endereço *": "住所 *",
+                "Botão delineado com indicador circular de trabalho pendente ou em andamento.": "保留中または実行中の作業を示す丸い印付きの枠線ボタン。",
+                "Texto visível do botão.": "ボタンに表示する文字。",
+                "Exibe o indicador quando há alterações pendentes.": "未保存の変更がある場合に印を表示します。",
+                "Exibe o indicador enquanto a ação está em andamento.": "操作の実行中に印を表示します。",
+                "Ação executada ao ativar o botão.": "ボタンを押したときに実行する操作。",
+                "O indicador aparece quando pending ou busy é verdadeiro": "pending または busy が真の場合に印を表示します",
+                "O círculo usa a cor primária do tema e não intercepta o clique": "丸印はテーマの主色を使い、クリックを妨げません",
+                "Sobrescrever": "上書き",
+                "O indicador no canto acompanha os estados da operação.": "角の印は操作の状態に連動します。"
+        }
+};
+    for (const [locale, entries] of Object.entries(newComponentTranslations)) {
+        Object.assign(translations[locale], entries);
+        translations[locale]["Wi-Fi"] = "Wi-Fi";
+        translations[locale]["USB"] = "USB";
+    }
+
     const preservedIdentifiers = [
         "ADD", "CALENDAR", "CEP", "CNPJ", "CPF", "CUSTOM", "DELETE", "EDIT",
         "IMAGE", "MD", "PDF", "SAVE", "SEARCH", "SEND", "SETTINGS", "TRASH_2",
