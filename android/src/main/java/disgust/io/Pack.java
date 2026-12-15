@@ -66,16 +66,20 @@ public final class Pack {
         return new Text(title, new TextProps().fontSize(ThemeManager.theme().typography().subtitle()).textColor(color));
     }
 
-    /** Creates the default outlined Android input props with a visible placeholder.
+    /** Creates the default bordered Android input props with a visible placeholder.
      * @param placeholder hint shown at rest and when the value is empty
      * @return configured input props
      */
     public static InputProps getInputProps(String placeholder) {
+        var theme = ThemeManager.theme();
         return new InputProps()
-                .label(placeholder)
                 .placeHolder(placeholder)
-                .fontSize(smallSize())
-                .outlined()
+                .fontSize(theme.typography().small())
+                .bgColor(theme.colors().surface())
+                .borderColor(theme.colors().border())
+                .borderWidth(theme.border().width())
+                .borderRadius(theme.border().radiusMd())
+                .paddingAll(10)
                 .fillWidth();
     }
 
@@ -251,6 +255,23 @@ public final class Pack {
         return labeled(label, new Select(selected, items, Objects.requireNonNull(props).fillWidth()));
     }
 
+    /** Builds a labeled select that fills the available width with custom internal padding.
+     * @param label text shown above the control
+     * @param items available choices
+     * @param selected caller-owned selected value
+     * @param paddingVertical vertical inner padding in density-independent units
+     * @param paddingHorizontal horizontal inner padding in density-independent units
+     * @return a full-width labeled select
+     */
+    public static Component SelectColumnFullWidth(String label, List<String> items, State<String> selected, int paddingVertical, int paddingHorizontal) {
+        var props = themedSelectProps(true, null)
+                .paddingTop(paddingVertical)
+                .paddingDown(paddingVertical)
+                .paddingLeft(paddingHorizontal)
+                .paddingRight(paddingHorizontal);
+        return labeled(label, new Select(selected, items, props));
+    }
+
     /** Creates default themed border props for Android selects.
      * @param fillWidth whether the control should fill the available width
      * @param bgColor explicit background color, or null to use the theme surface
@@ -262,7 +283,8 @@ public final class Pack {
                 .bgColor(bgColor == null ? theme.colors().surface() : bgColor)
                 .borderColor(theme.colors().border())
                 .borderWidth(theme.border().width())
-                .borderRadius(theme.border().radiusMd());
+                .borderRadius(theme.border().radiusMd())
+                .paddingAll(10);
         if (fillWidth) props.fillWidth();
         return props;
     }
