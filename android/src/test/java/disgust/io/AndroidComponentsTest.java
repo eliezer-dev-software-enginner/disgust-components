@@ -118,6 +118,37 @@ class AndroidComponentsTest {
         return (Input) ((Column) component).children().get(1);
     }
 
+    @Test void fullWidthInputShowsPlaceholderAtRestAndSupportsBackground() {
+        var state = State.of("");
+        Input input = input(Pack.InputColumnFullWidth("Endereço *", state, "http://localhost"));
+
+        assertEquals("http://localhost", input.props.getLabel());
+        assertEquals("http://localhost", input.props.getPlaceholder());
+        assertEquals(megalodonte.props.InputProps.Variant.OUTLINED, input.props.getVariant());
+        assertEquals(-1, input.props.getWidth());
+
+        Input colored = input(Pack.InputColumnFullWidth("Porta *", State.of(""), "8080", "#FFFFFF"));
+        assertEquals("#FFFFFF", colored.props.getBgColor());
+        assertEquals("8080", colored.props.getPlaceholder());
+    }
+
+    @Test void fullWidthSelectUsesThemedBorderAndSupportsBackground() {
+        var selected = State.of("Opcao A");
+        var items = List.of("Opcao A", "Opcao B");
+        var column = (Column) Pack.SelectColumnFullWidth("Conexão *", items, selected);
+        var select = (megalodonte.components.Select) column.children().get(1);
+
+        assertTrue(select.props.isFillWidth());
+        assertEquals(ThemeManager.theme().colors().border(), select.props.getBorderColor());
+        assertEquals(ThemeManager.theme().border().width(), select.props.getBorderWidth());
+        assertEquals(ThemeManager.theme().colors().surface(), select.props.getBgColor());
+
+        var custom = (megalodonte.components.Select) ((Column) Pack.SelectColumnFullWidth(
+                "Conexão *", items, State.of("Opcao A"), "#FAFAFA")).children().get(1);
+        assertEquals("#FAFAFA", custom.props.getBgColor());
+        assertTrue(custom.props.isFillWidth());
+    }
+
     @Test void rejectsAmbiguousOrActionlessButtons() {
         Button iconButton = ButtonsPack.IconButton(AndroidIcon.SAVE, "Salvar", () -> { });
         assertEquals("Salvar", iconButton.accessibleLabel());
