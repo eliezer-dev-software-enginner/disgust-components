@@ -66,12 +66,112 @@ public final class Pack {
         return new Text(title, new TextProps().fontSize(ThemeManager.theme().typography().subtitle()).textColor(color));
     }
 
+    /** Creates the default bordered Android input props with a visible placeholder.
+     * @param placeholder hint shown at rest and when the value is empty
+     * @return configured input props
+     */
     public static InputProps getInputProps(String placeholder) {
-        return new InputProps().placeHolder(placeholder).fontSize(smallSize()).outlined().fillWidth();
+        var theme = ThemeManager.theme();
+        return new InputProps()
+                .placeHolder(placeholder)
+                .fontSize(theme.typography().small())
+                .bgColor(theme.colors().surface())
+                .borderColor(theme.colors().border())
+                .borderWidth(theme.border().width())
+                .borderRadius(theme.border().radiusMd())
+                .paddingAll(10)
+                .fillWidth();
     }
 
+    /** Builds a labeled input.
+     * @param label text shown above the control
+     * @param state caller-owned editable value
+     * @param placeholder hint shown when the value is empty
+     * @return a labeled input
+     */
     public static Column InputColumn(String label, State<String> state, String placeholder) {
-        return labeled(label, new Input(state, getInputProps(placeholder)));
+        return InputColumn(label, state, placeholder, false, null, null, true);
+    }
+
+    /** Builds a labeled input.
+     * @param label text shown above the control
+     * @param state caller-owned editable value
+     * @param placeholder hint shown when the value is empty
+     * @param disabled whether editing is unavailable
+     * @return a labeled input
+     */
+    public static Column InputColumn(String label, State<String> state, String placeholder, boolean disabled) {
+        return InputColumn(label, state, placeholder, disabled, null, null, true);
+    }
+
+    /** Builds a labeled input with a custom background color.
+     * @param label text shown above the control
+     * @param state caller-owned editable value
+     * @param placeholder hint shown when the value is empty
+     * @param bgColor background color for the input control, or null for the default themed color
+     * @return a labeled input
+     */
+    public static Column InputColumn(String label, State<String> state, String placeholder, String bgColor) {
+        return InputColumn(label, state, placeholder, false, bgColor, null, true, false);
+    }
+
+    /** Builds a labeled input with a custom background color and optional bold label.
+     * @param label text shown above the control
+     * @param state caller-owned editable value
+     * @param placeholder hint shown when the value is empty
+     * @param bgColor background color for the input control, or null for the default themed color
+     * @param boldLabel whether the label should be rendered in bold
+     * @return a labeled input
+     */
+    public static Column InputColumn(String label, State<String> state, String placeholder, String bgColor, boolean boldLabel) {
+        return InputColumn(label, state, placeholder, false, bgColor, null, true, boldLabel);
+    }
+
+    /** Builds a labeled input with custom colors.
+     * @param label text shown above the control
+     * @param state caller-owned editable value
+     * @param placeholder hint shown when the value is empty
+     * @param bgColor background color for the input control, or null for the default themed color
+     * @param resourceColor text/icon color, or null for the theme default
+     * @return a labeled input
+     */
+    public static Column InputColumn(String label, State<String> state, String placeholder, String bgColor, String resourceColor) {
+        return InputColumn(label, state, placeholder, false, bgColor, resourceColor, true, false);
+    }
+
+    /** Builds a labeled input with full control over common options.
+     * @param label text shown above the control
+     * @param state caller-owned editable value
+     * @param placeholder hint shown when the value is empty
+     * @param disabled whether editing is unavailable
+     * @param bgColor background color for the input control, or null for the default themed color
+     * @param resourceColor text/icon color, or null for the theme default
+     * @param fillWidth whether the input should fill the available width
+     * @return a labeled input
+     */
+    public static Column InputColumn(String label, State<String> state, String placeholder, boolean disabled, String bgColor, String resourceColor, boolean fillWidth) {
+        return InputColumn(label, state, placeholder, disabled, bgColor, resourceColor, fillWidth, false);
+    }
+
+    /** Builds a labeled input with full control over common options.
+     * @param label text shown above the control
+     * @param state caller-owned editable value
+     * @param placeholder hint shown when the value is empty
+     * @param disabled whether editing is unavailable
+     * @param bgColor background color for the input control, or null for the default themed color
+     * @param resourceColor text/icon color, or null for the theme default
+     * @param fillWidth whether the input should fill the available width
+     * @param boldLabel whether the label should be rendered in bold
+     * @return a labeled input
+     */
+    public static Column InputColumn(String label, State<String> state, String placeholder, boolean disabled, String bgColor, String resourceColor, boolean fillWidth, boolean boldLabel) {
+        var props = getInputProps(placeholder);
+        // Android InputProps defaults to fill width (-1); positive width is the only explicit non-fill option.
+        if (fillWidth) props.fillWidth();
+        if (disabled) props.disable();
+        if (bgColor != null) props.bgColor(bgColor);
+        if (resourceColor != null) props.textColor(resourceColor);
+        return labeled(label, new Input(state, props), boldLabel);
     }
 
     public static Component InputColumnNumeric(String label, State<String> state, String placeholder) {
@@ -131,13 +231,134 @@ public final class Pack {
         return labeled(label, DatePicker.localDate(state, props));
     }
 
+    /** Builds a labeled select with the default themed border.
+     * @param label text shown above the control
+     * @param items available choices
+     * @param selected caller-owned selected value
+     * @return a labeled select
+     */
     public static Component SelectColumn(String label, List<String> items, State<String> selected) {
-        return labeled(label, new Select(selected, items, new SelectProps().minWidth(220)));
+        return SelectColumn(label, items, selected, null, null, false);
+    }
+
+    /** Builds a labeled select with the default themed border.
+     * @param label text shown above the control
+     * @param items available choices
+     * @param selected caller-owned selected value
+     * @param fillWidth whether the control should fill the available width
+     * @return a labeled select
+     */
+    public static Component SelectColumn(String label, List<String> items, State<String> selected, boolean fillWidth) {
+        return SelectColumn(label, items, selected, null, null, fillWidth);
+    }
+
+    /** Builds a labeled select with a custom background color.
+     * @param label text shown above the control
+     * @param items available choices
+     * @param selected caller-owned selected value
+     * @param bgColor background color for the select control, or null for the theme surface color
+     * @return a labeled select
+     */
+    public static Component SelectColumn(String label, List<String> items, State<String> selected, String bgColor) {
+        return SelectColumn(label, items, selected, bgColor, null, false);
+    }
+
+    /** Builds a labeled select with a custom background color.
+     * @param label text shown above the control
+     * @param items available choices
+     * @param selected caller-owned selected value
+     * @param bgColor background color for the select control, or null for the theme surface color
+     * @param fillWidth whether the control should fill the available width
+     * @return a labeled select
+     */
+    public static Component SelectColumn(String label, List<String> items, State<String> selected, String bgColor, boolean fillWidth) {
+        return SelectColumn(label, items, selected, bgColor, null, fillWidth, false);
+    }
+
+    /** Builds a labeled select with a custom background color and optional bold label.
+     * @param label text shown above the control
+     * @param items available choices
+     * @param selected caller-owned selected value
+     * @param bgColor background color for the select control, or null for the theme surface color
+     * @param fillWidth whether the control should fill the available width
+     * @param boldLabel whether the label should be rendered in bold
+     * @return a labeled select
+     */
+    public static Component SelectColumn(String label, List<String> items, State<String> selected, String bgColor, boolean fillWidth, boolean boldLabel) {
+        return SelectColumn(label, items, selected, bgColor, null, fillWidth, boldLabel);
+    }
+
+    /** Builds a labeled select with custom colors.
+     * @param label text shown above the control
+     * @param items available choices
+     * @param selected caller-owned selected value
+     * @param bgColor background color for the select control, or null for the theme surface color
+     * @param resourceColor text and icon color, or null for the theme default
+     * @param fillWidth whether the control should fill the available width
+     * @return a labeled select
+     */
+    public static Component SelectColumn(String label, List<String> items, State<String> selected, String bgColor, String resourceColor, boolean fillWidth) {
+        return SelectColumn(label, items, selected, bgColor, resourceColor, fillWidth, false);
+    }
+
+    /** Builds a labeled select with custom colors and optional bold label.
+     * @param label text shown above the control
+     * @param items available choices
+     * @param selected caller-owned selected value
+     * @param bgColor background color for the select control, or null for the theme surface color
+     * @param resourceColor text and icon color, or null for the theme default
+     * @param fillWidth whether the control should fill the available width
+     * @param boldLabel whether the label should be rendered in bold
+     * @return a labeled select
+     */
+    public static Component SelectColumn(String label, List<String> items, State<String> selected, String bgColor, String resourceColor, boolean fillWidth, boolean boldLabel) {
+        var props = themedSelectProps(fillWidth, bgColor);
+        if (!fillWidth) props.minWidth(220);
+        if (resourceColor != null) props.textColor(resourceColor);
+        return labeled(label, new Select(selected, items, props), boldLabel);
+    }
+
+    /** Builds a labeled select with caller-provided native props.
+     * @param label text shown above the control
+     * @param items available choices
+     * @param selected caller-owned selected value
+     * @param props native select props; {@code fillWidth()} is not forced
+     * @return a labeled select
+     */
+    public static Component SelectColumn(String label, List<String> items, State<String> selected, SelectProps props) {
+        return labeled(label, new Select(selected, items, Objects.requireNonNull(props)));
+    }
+
+    /** Creates default themed border props for Android selects.
+     * @param fillWidth whether the control should fill the available width
+     * @param bgColor explicit background color, or null to use the theme surface
+     * @return configured select props
+     */
+    private static SelectProps themedSelectProps(boolean fillWidth, String bgColor) {
+        var theme = ThemeManager.theme();
+        var props = new SelectProps()
+                .bgColor(bgColor == null ? theme.colors().surface() : bgColor)
+                .borderColor(theme.colors().border())
+                .borderWidth(theme.border().width())
+                .borderRadius(theme.border().radiusMd())
+                .paddingAll(10);
+        if (fillWidth) props.fillWidth();
+        return props;
     }
 
     private static Column labeled(String label, Component field) {
-        return new Column(new ColumnProps().spacingOf(6).fillWidth()).children(
-                new Text(label, new TextProps().fontSize(smallSize())), field
-        );
+        return labeled(label, field, false);
+    }
+
+    /** Builds a labeled column with an optional bold label.
+     * @param label text shown above the control
+     * @param field control component
+     * @param boldLabel whether the label should be rendered in bold
+     * @return a labeled column
+     */
+    private static Column labeled(String label, Component field, boolean boldLabel) {
+        var textProps = new TextProps().fontSize(smallSize());
+        if (boldLabel) textProps.bold();
+        return new Column(new ColumnProps().spacingOf(6).fillWidth()).children(new Text(label, textProps), field);
     }
 }

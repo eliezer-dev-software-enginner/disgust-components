@@ -1,0 +1,59 @@
+{
+  "component": "StatusButton",
+  "package": "disgust.io.StatusButton",
+  "description": "Botão delineado com indicador circular de trabalho pendente ou em andamento.",
+  "props": {
+    "label": {
+      "type": "String",
+      "required": true,
+      "description": "Texto visível do botão."
+    },
+    "pending": {
+      "type": "ReadableState<Boolean>",
+      "required": true,
+      "description": "Exibe o indicador quando há alterações pendentes."
+    },
+    "busy": {
+      "type": "ReadableState<Boolean>",
+      "required": true,
+      "description": "Exibe o indicador enquanto a ação está em andamento."
+    },
+    "action": {
+      "type": "Runnable",
+      "required": true,
+      "description": "Ação executada ao ativar o botão."
+    }
+  },
+  "constraints": [
+    "O indicador aparece quando pending ou busy é verdadeiro",
+    "O círculo usa a cor primária do tema e não intercepta o clique"
+  ],
+  "examples": [
+    {
+      "title": "Sobrescrever",
+      "description": "O indicador no canto acompanha os estados da operação.",
+      "preview": [
+        {
+          "control": "status-button",
+          "text": "Sobrescrever"
+        }
+      ],
+      "code": "var button = StatusButton.outlined(\"Sobrescrever\", pending, busy, this::overwrite);"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "outlined",
+      "overloads": [
+        {
+          "params": [
+            "label: String",
+            "pending: ReadableState<Boolean>",
+            "busy: ReadableState<Boolean>",
+            "action: Runnable"
+          ]
+        }
+      ]
+    }
+  ]
+}

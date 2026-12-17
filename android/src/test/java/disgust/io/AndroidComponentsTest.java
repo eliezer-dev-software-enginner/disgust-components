@@ -118,6 +118,61 @@ class AndroidComponentsTest {
         return (Input) ((Column) component).children().get(1);
     }
 
+    @Test void inputColumnShowsPlaceholderAtRestAndSupportsColors() {
+        var state = State.of("");
+        Input input = input(Pack.InputColumn("Endereço *", state, "http://localhost"));
+
+        assertEquals("http://localhost", input.props.getPlaceholder());
+        assertEquals(ThemeManager.theme().colors().border(), input.props.getBorderColor());
+        assertEquals(ThemeManager.theme().border().width(), input.props.getBorderWidth());
+        assertEquals(ThemeManager.theme().colors().surface(), input.props.getBgColor());
+        assertEquals(-1, input.props.getWidth());
+
+        Input colored = input(Pack.InputColumn("Porta *", State.of(""), "8080", "#FFFFFF"));
+        assertEquals("#FFFFFF", colored.props.getBgColor());
+        assertEquals("8080", colored.props.getPlaceholder());
+        assertEquals(ThemeManager.theme().colors().border(), colored.props.getBorderColor());
+
+        Input coloredResource = input(Pack.InputColumn("Porta *", State.of(""), "8080", "#FFFFFF", "#334455"));
+        assertEquals("#FFFFFF", coloredResource.props.getBgColor());
+        assertEquals("#334455", coloredResource.props.getTextColor());
+
+    }
+
+    @Test void selectColumnSupportsFillWidthBorderPaddingAndColors() {
+        var selected = State.of("Opcao A");
+        var items = List.of("Opcao A", "Opcao B");
+        var column = (Column) Pack.SelectColumn("Conexão *", items, selected, true);
+        var select = (megalodonte.components.Select) column.children().get(1);
+
+        assertTrue(select.props.isFillWidth());
+        assertEquals(ThemeManager.theme().colors().border(), select.props.getBorderColor());
+        assertEquals(ThemeManager.theme().border().width(), select.props.getBorderWidth());
+        assertEquals(ThemeManager.theme().colors().surface(), select.props.getBgColor());
+        assertArrayEquals(new int[] {10, 10, 10, 10}, select.props.getPadding());
+
+        var custom = (megalodonte.components.Select) ((Column) Pack.SelectColumn(
+                "Conexão *", items, State.of("Opcao A"), "#FAFAFA", true)).children().get(1);
+        assertEquals("#FAFAFA", custom.props.getBgColor());
+        assertTrue(custom.props.isFillWidth());
+
+        var colored = (megalodonte.components.Select) ((Column) Pack.SelectColumn(
+                "Conexão *", items, State.of("Opcao A"), "#FAFAFA", "#112233", true)).children().get(1);
+        assertEquals("#FAFAFA", colored.props.getBgColor());
+        assertEquals("#112233", colored.props.getTextColor());
+
+        var padded = (megalodonte.components.Select) ((Column) Pack.SelectColumn(
+                "Conexão *", items, State.of("Opcao A"), new megalodonte.props.SelectProps()
+                        .bgColor(ThemeManager.theme().colors().surface())
+                        .borderColor(ThemeManager.theme().colors().border())
+                        .borderWidth(ThemeManager.theme().border().width())
+                        .borderRadius(ThemeManager.theme().border().radiusMd())
+                        .fillWidth()
+                        .paddingTop(8).paddingDown(8).paddingLeft(12).paddingRight(12))).children().get(1);
+        assertArrayEquals(new int[] {8, 12, 8, 12}, padded.props.getPadding());
+        assertTrue(padded.props.isFillWidth());
+    }
+
     @Test void rejectsAmbiguousOrActionlessButtons() {
         Button iconButton = ButtonsPack.IconButton(AndroidIcon.SAVE, "Salvar", () -> { });
         assertEquals("Salvar", iconButton.accessibleLabel());

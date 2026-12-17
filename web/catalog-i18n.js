@@ -1,6 +1,11 @@
 (function (root) {
     const translations = {
       "de-DE": {
+        "Texto e ícone ficam juntos e centralizados, a 8 dp um do outro, mesmo com fillWidth": "Text und Symbol bleiben zusammen und zentriert, 8 dp voneinander entfernt, auch mit fillWidth",
+        "Ícone depois do texto": "Symbol nach dem Text",
+        "Com iconEnd, a seta vem logo após o texto, mesmo quando o botão ocupa toda a largura. Um drawable do próprio aplicativo vira Icon com uma lambda.": "Mit iconEnd steht der Pfeil direkt nach dem Text, auch wenn der Button die ganze Breite einnimmt. Ein Drawable der App selbst wird mit einem Lambda zu einem Icon.",
+        "Começar": "Loslegen",
+        "ResourceIcon também aceita drawable/nome ou só o nome do recurso do aplicativo consumidor": "ResourceIcon akzeptiert auch drawable/Name oder nur den Ressourcennamen der verwendenden App",
         "3 itens · R$ 480,00": "3 Artikel · R$ 480.00",
         "A coleção cobre ações comuns sem carregar fontes JavaFX ou imagens web.": "Die Sammlung deckt gängige Aktionen ab, ohne JavaFX-Schriftarten oder Web-Images zu laden.",
         "A composição preserva o filho nativo.": "Die Komposition bewahrt den einheimischen Sohn.",
@@ -109,7 +114,6 @@
         "Digite seu nome": "Geben Sie Ihren Namen ein",
         "Digite sua senha": "Geben Sie Ihr Passwort ein",
         "Documento, CEP e telefone guardam o valor sem pontuação": "Dokument, CEP und Telefon speichern den Wert ohne Score",
-        "Drawable Android no início ou fim; use somente uma posição.": "Zeichnbares Android am Anfang oder Ende; Verwenden Sie nur eine Position.",
         "Drawable do aplicativo": "Anwendung zeichnerisch",
         "Drawables Android": "Drawables Android",
         "Drawables inexistentes falham explicitamente durante a montagem": "Fehlende Deichsel versagen explizit während der Montage",
@@ -206,7 +210,6 @@
         "RadioGroup associa valores estáveis aos rótulos apresentados ao usuário.": "RadioGroup ordnet stabile Werte den Etiketten zu, die dem Benutzer präsentiert werden.",
         "RadioGroup exige ao menos uma opção e valores únicos": "RadioGroup benötigt mindestens eine Option und eindeutige Werte",
         "Receber notificações": "Empfang von Benachrichtigungen",
-        "ResourceIcon também aceita drawable/nome para recursos do aplicativo consumidor": "ResourceIcon akzeptiert auch ziehbare / Name für Consumer-App-Funktionen",
         "Resumo do pedido": "Zusammenfassung des Antrags",
         "Revise os dados": "Überprüfung der Daten",
         "Rótulo apresentado acima ou ao lado do valor.": "Beschriftung oben oder neben dem Wert angezeigt.",
@@ -292,6 +295,11 @@
         "⌕": "?"
       },
       "en-US": {
+        "Texto e ícone ficam juntos e centralizados, a 8 dp um do outro, mesmo com fillWidth": "Text and icon stay together and centered, 8 dp apart, even with fillWidth",
+        "Ícone depois do texto": "Icon after the text",
+        "Com iconEnd, a seta vem logo após o texto, mesmo quando o botão ocupa toda a largura. Um drawable do próprio aplicativo vira Icon com uma lambda.": "With iconEnd, the arrow comes right after the text, even when the button fills the width. Any drawable from the app itself becomes an Icon with a lambda.",
+        "Começar": "Get started",
+        "ResourceIcon também aceita drawable/nome ou só o nome do recurso do aplicativo consumidor": "ResourceIcon also accepts drawable/name or just the resource name from the consuming app",
         "3 itens · R$ 480,00": "3 items · R$ 480.00",
         "A coleção cobre ações comuns sem carregar fontes JavaFX ou imagens web.": "The collection covers common actions without loading JavaFX fonts or web images.",
         "A composição preserva o filho nativo.": "The composition preserves the native son.",
@@ -400,7 +408,6 @@
         "Digite seu nome": "Enter your name",
         "Digite sua senha": "Enter your password",
         "Documento, CEP e telefone guardam o valor sem pontuação": "Document, CEP and phone save the value without score",
-        "Drawable Android no início ou fim; use somente uma posição.": "Drawable Android at the beginning or end; use only one position.",
         "Drawable do aplicativo": "Application Drawable",
         "Drawables Android": "Drawables Android",
         "Drawables inexistentes falham explicitamente durante a montagem": "Missing drawables explicitly fail during assembly",
@@ -497,7 +504,6 @@
         "RadioGroup associa valores estáveis aos rótulos apresentados ao usuário.": "RadioGroup associates stable values to the labels presented to the user.",
         "RadioGroup exige ao menos uma opção e valores únicos": "RadioGroup requires at least one option and unique values",
         "Receber notificações": "Receive notifications",
-        "ResourceIcon também aceita drawable/nome para recursos do aplicativo consumidor": "ResourceIcon also accepts drawable/name for consumer app features",
         "Resumo do pedido": "Summary of application",
         "Revise os dados": "Review the data",
         "Rótulo apresentado acima ou ao lado do valor.": "Label shown above or next to the value.",
@@ -583,6 +589,11 @@
         "⌕": "?"
       },
       "es-ES": {
+        "Texto e ícone ficam juntos e centralizados, a 8 dp um do outro, mesmo com fillWidth": "El texto y el icono quedan juntos y centrados, a 8 dp de distancia, incluso con fillWidth",
+        "Ícone depois do texto": "Icono después del texto",
+        "Com iconEnd, a seta vem logo após o texto, mesmo quando o botão ocupa toda a largura. Um drawable do próprio aplicativo vira Icon com uma lambda.": "Con iconEnd, la flecha aparece justo después del texto, incluso cuando el botón ocupa todo el ancho. Cualquier drawable de la propia aplicación se convierte en Icon con una lambda.",
+        "Começar": "Comenzar",
+        "ResourceIcon também aceita drawable/nome ou só o nome do recurso do aplicativo consumidor": "ResourceIcon también acepta drawable/nombre o solo el nombre del recurso de la aplicación consumidora",
         "3 itens · R$ 480,00": "3 ítems · R$ 480,00",
         "A coleção cobre ações comuns sem carregar fontes JavaFX ou imagens web.": "La colección cubre acciones comunes sin cargar fuentes JavaFX o imágenes web.",
         "A composição preserva o filho nativo.": "La composición preserva al hijo nativo.",
@@ -691,7 +702,6 @@
         "Digite seu nome": "Escribe tu nombre",
         "Digite sua senha": "Introduzca su contraseña",
         "Documento, CEP e telefone guardam o valor sem pontuação": "Documento, CEP y teléfono guardan el valor sin puntuación",
-        "Drawable Android no início ou fim; use somente uma posição.": "Drawable Android al principio o final; solo use una posición.",
         "Drawable do aplicativo": "Drawable de aplicación",
         "Drawables Android": "Drawables Android",
         "Drawables inexistentes falham explicitamente durante a montagem": "Drawables inexistentes fallan explícitamente durante el montaje",
@@ -788,7 +798,6 @@
         "RadioGroup associa valores estáveis aos rótulos apresentados ao usuário.": "RadioGroup asocia valores estables a las etiquetas presentadas al usuario.",
         "RadioGroup exige ao menos uma opção e valores únicos": "RadioGroup requiere al menos una opción y valores únicos",
         "Receber notificações": "Recibir notificaciones",
-        "ResourceIcon também aceita drawable/nome para recursos do aplicativo consumidor": "ResourceIcon también acepta drawable/nombre para recursos de la aplicación consumidor",
         "Resumo do pedido": "Resumen de la solicitud",
         "Revise os dados": "Revise los datos",
         "Rótulo apresentado acima ou ao lado do valor.": "Rótulo presentado arriba o al lado del valor.",
@@ -874,6 +883,11 @@
         "⌕": "⌕"
       },
       "fr-FR": {
+        "Texto e ícone ficam juntos e centralizados, a 8 dp um do outro, mesmo com fillWidth": "Le texte et l’icône restent groupés et centrés, à 8 dp l’un de l’autre, même avec fillWidth",
+        "Ícone depois do texto": "Icône après le texte",
+        "Com iconEnd, a seta vem logo após o texto, mesmo quando o botão ocupa toda a largura. Um drawable do próprio aplicativo vira Icon com uma lambda.": "Avec iconEnd, la flèche suit directement le texte, même lorsque le bouton occupe toute la largeur. Un drawable de l’application devient un Icon grâce à une lambda.",
+        "Começar": "Commencer",
+        "ResourceIcon também aceita drawable/nome ou só o nome do recurso do aplicativo consumidor": "ResourceIcon accepte aussi drawable/nom ou seulement le nom de la ressource de l’application cliente",
         "3 itens · R$ 480,00": "3 articles - R$ 480,00",
         "A coleção cobre ações comuns sem carregar fontes JavaFX ou imagens web.": "La collection couvre les actions communes sans charger les polices JavaFX ou les images web.",
         "A composição preserva o filho nativo.": "La composition préserve le fils natif.",
@@ -982,7 +996,6 @@
         "Digite seu nome": "Saisissez votre nom",
         "Digite sua senha": "Saisissez votre mot de passe",
         "Documento, CEP e telefone guardam o valor sem pontuação": "Documenter, CEP et téléphone enregistrer la valeur sans score",
-        "Drawable Android no início ou fim; use somente uma posição.": "Drawable Android au début ou à la fin; utiliser une seule position.",
         "Drawable do aplicativo": "Application Tirable",
         "Drawables Android": "Dessinables Android",
         "Drawables inexistentes falham explicitamente durante a montagem": "Les tiroirs manquants échouent explicitement pendant l'assemblage",
@@ -1079,7 +1092,6 @@
         "RadioGroup associa valores estáveis aos rótulos apresentados ao usuário.": "RadioGroup associe des valeurs stables aux étiquettes présentées à l'utilisateur.",
         "RadioGroup exige ao menos uma opção e valores únicos": "RadioGroup nécessite au moins une option et des valeurs uniques",
         "Receber notificações": "Recevoir les notifications",
-        "ResourceIcon também aceita drawable/nome para recursos do aplicativo consumidor": "ResourceIcon accepte également les fonctions drawable/name pour les applications grand public",
         "Resumo do pedido": "Résumé de la demande",
         "Revise os dados": "Examiner les données",
         "Rótulo apresentado acima ou ao lado do valor.": "Étiquette indiquée ci-dessus ou à côté de la valeur.",
@@ -1165,6 +1177,11 @@
         "⌕": "?"
       },
       "ja-JP": {
+        "Texto e ícone ficam juntos e centralizados, a 8 dp um do outro, mesmo com fillWidth": "fillWidth を使っても、テキストとアイコンは 8 dp の間隔で並んだまま中央に配置されます",
+        "Ícone depois do texto": "テキストの後のアイコン",
+        "Com iconEnd, a seta vem logo após o texto, mesmo quando o botão ocupa toda a largura. Um drawable do próprio aplicativo vira Icon com uma lambda.": "iconEnd を使うと、ボタンが横幅いっぱいでも矢印はテキストのすぐ後に表示されます。アプリ独自の drawable はラムダで Icon にできます。",
+        "Começar": "はじめる",
+        "ResourceIcon também aceita drawable/nome ou só o nome do recurso do aplicativo consumidor": "ResourceIcon は drawable/名前、または利用側アプリのリソース名だけも受け付けます",
         "3 itens · R$ 480,00": "3 商品・R$ 480.00",
         "A coleção cobre ações comuns sem carregar fontes JavaFX ou imagens web.": "コレクションは、JavaFXフォントやWebイメージをロードすることなく、一般的なアクションをカバーしています。",
         "A composição preserva o filho nativo.": "構成は、ネイティブの息子を保存します。",
@@ -1273,7 +1290,6 @@
         "Digite seu nome": "お名前を入力してください",
         "Digite sua senha": "パスワードを入力してください",
         "Documento, CEP e telefone guardam o valor sem pontuação": "文書、CEPおよび電話はスコアなしで価値を救います",
-        "Drawable Android no início ou fim; use somente uma posição.": "先頭または末尾にあるDrawable Android。 1つのポジションのみを使用してください。",
         "Drawable do aplicativo": "適用 引くこと",
         "Drawables Android": "ドローブル Android",
         "Drawables inexistentes falham explicitamente durante a montagem": "ドローブルを見逃すことはアセンブリの間にexplicitly失敗します",
@@ -1370,7 +1386,6 @@
         "RadioGroup associa valores estáveis aos rótulos apresentados ao usuário.": "radioGroupは、ユーザーに提示されたラベルに安定した値を関連付けます。",
         "RadioGroup exige ao menos uma opção e valores únicos": "RadioGroupは、少なくとも1つのオプションとユニークな値が必要です。",
         "Receber notificações": "通知を受け取る",
-        "ResourceIcon também aceita drawable/nome para recursos do aplicativo consumidor": "ResourceIconは、消費者アプリの機能の引込み/名前も受け付けます。",
         "Resumo do pedido": "応募要項",
         "Revise os dados": "データの見直し",
         "Rótulo apresentado acima ou ao lado do valor.": "上記または値の横に表示されているラベル。",
@@ -1456,6 +1471,11 @@
         "⌕": "????"
       },
       "zh-CN": {
+        "Texto e ícone ficam juntos e centralizados, a 8 dp um do outro, mesmo com fillWidth": "即使使用 fillWidth，文字和图标也会保持在一起并居中，间距为 8 dp",
+        "Ícone depois do texto": "文字后的图标",
+        "Com iconEnd, a seta vem logo após o texto, mesmo quando o botão ocupa toda a largura. Um drawable do próprio aplicativo vira Icon com uma lambda.": "使用 iconEnd 时，即使按钮占满宽度，箭头也会紧跟在文字之后。应用自己的 drawable 可以通过 lambda 变成 Icon。",
+        "Começar": "开始",
+        "ResourceIcon também aceita drawable/nome ou só o nome do recurso do aplicativo consumidor": "ResourceIcon 也接受 drawable/名称，或仅使用调用方应用的资源名称",
         "3 itens · R$ 480,00": "3项 480.00雷亚尔",
         "A coleção cobre ações comuns sem carregar fontes JavaFX ou imagens web.": "该集合覆盖了常见的动作而无需装入JavaFX字体或web图像.",
         "A composição preserva o filho nativo.": "其构成保留了土生子.",
@@ -1564,7 +1584,6 @@
         "Digite seu nome": "输入您的名字",
         "Digite sua senha": "输入密码",
         "Documento, CEP e telefone guardam o valor sem pontuação": "文档、 CEP 和电话保存值, 无分数",
-        "Drawable Android no início ou fim; use somente uma posição.": "起始或结尾可提取的Android;只使用一个位置.",
         "Drawable do aplicativo": "可提取应用程序",
         "Drawables Android": "可提取 Android 软件",
         "Drawables inexistentes falham explicitamente durante a montagem": "组装过程中丢失的提款符明显失效",
@@ -1661,7 +1680,6 @@
         "RadioGroup associa valores estáveis aos rótulos apresentados ao usuário.": "RadioGroup将稳定值与给用户的标签联系起来.",
         "RadioGroup exige ao menos uma opção e valores únicos": "RadioGroup 需要至少一个选项和唯一值",
         "Receber notificações": "接收通知",
-        "ResourceIcon também aceita drawable/nome para recursos do aplicativo consumidor": "ResourceIcon 也接受可绘制/ 消费者应用特性的名称",
         "Resumo do pedido": "申请书摘要",
         "Revise os dados": "审查数据",
         "Rótulo apresentado acima ou ao lado do valor.": "在数值上或旁边显示标签 。",
@@ -1814,6 +1832,110 @@
 
     for (const [locale, localeCorrections] of Object.entries(corrections)) {
         Object.assign(translations[locale], localeCorrections);
+    }
+
+    const newComponentTranslations = {
+        "en-US": {
+                "Campos com largura completa": "Full-width fields",
+                "Rótulo acima de input ou select, com controle ocupando toda a largura do formulário.": "Label above an input or select, with the control filling the form width.",
+                "Conexão *": "Connection *",
+                "Selecione": "Select",
+                "Endereço *": "Address *",
+                "Botão delineado com indicador circular de trabalho pendente ou em andamento.": "Outlined button with a circular indicator for pending or ongoing work.",
+                "Texto visível do botão.": "Visible button text.",
+                "Exibe o indicador quando há alterações pendentes.": "Shows the indicator when there are pending changes.",
+                "Exibe o indicador enquanto a ação está em andamento.": "Shows the indicator while the action is running.",
+                "Ação executada ao ativar o botão.": "Action performed when the button is activated.",
+                "O indicador aparece quando pending ou busy é verdadeiro": "The indicator appears when pending or busy is true",
+                "O círculo usa a cor primária do tema e não intercepta o clique": "The circle uses the theme primary color and does not intercept clicks",
+                "Sobrescrever": "Overwrite",
+                "O indicador no canto acompanha os estados da operação.": "The corner indicator follows the operation states."
+        },
+        "es-ES": {
+                "Campos com largura completa": "Campos de ancho completo",
+                "Rótulo acima de input ou select, com controle ocupando toda a largura do formulário.": "Etiqueta encima de un campo o selector, con el control ocupando todo el ancho del formulario.",
+                "Conexão *": "Conexión *",
+                "Selecione": "Seleccione",
+                "Endereço *": "Dirección *",
+                "Botão delineado com indicador circular de trabalho pendente ou em andamento.": "Botón delineado con indicador circular de trabajo pendiente o en curso.",
+                "Texto visível do botão.": "Texto visible del botón.",
+                "Exibe o indicador quando há alterações pendentes.": "Muestra el indicador cuando hay cambios pendientes.",
+                "Exibe o indicador enquanto a ação está em andamento.": "Muestra el indicador mientras se ejecuta la acción.",
+                "Ação executada ao ativar o botão.": "Acción ejecutada al activar el botón.",
+                "O indicador aparece quando pending ou busy é verdadeiro": "El indicador aparece cuando pending o busy es verdadero",
+                "O círculo usa a cor primária do tema e não intercepta o clique": "El círculo usa el color primario del tema y no intercepta el clic",
+                "Sobrescrever": "Sobrescribir",
+                "O indicador no canto acompanha os estados da operação.": "El indicador de la esquina sigue los estados de la operación."
+        },
+        "fr-FR": {
+                "Campos com largura completa": "Champs pleine largeur",
+                "Rótulo acima de input ou select, com controle ocupando toda a largura do formulário.": "Libellé au-dessus du champ ou de la liste, dont le contrôle occupe toute la largeur du formulaire.",
+                "Conexão *": "Connexion *",
+                "Selecione": "Sélectionner",
+                "Endereço *": "Adresse *",
+                "Botão delineado com indicador circular de trabalho pendente ou em andamento.": "Bouton avec contour et indicateur circulaire pour une tâche en attente ou en cours.",
+                "Texto visível do botão.": "Texte visible du bouton.",
+                "Exibe o indicador quando há alterações pendentes.": "Affiche l’indicateur quand des modifications sont en attente.",
+                "Exibe o indicador enquanto a ação está em andamento.": "Affiche l’indicateur pendant l’exécution de l’action.",
+                "Ação executada ao ativar o botão.": "Action effectuée lors de l’activation du bouton.",
+                "O indicador aparece quando pending ou busy é verdadeiro": "L’indicateur apparaît quand pending ou busy est vrai",
+                "O círculo usa a cor primária do tema e não intercepta o clique": "Le cercle utilise la couleur primaire du thème et n’intercepte pas les clics",
+                "Sobrescrever": "Écraser",
+                "O indicador no canto acompanha os estados da operação.": "L’indicateur du coin suit les états de l’opération."
+        },
+        "de-DE": {
+                "Campos com largura completa": "Felder in voller Breite",
+                "Rótulo acima de input ou select, com controle ocupando toda a largura do formulário.": "Beschriftung über Eingabe oder Auswahl, wobei das Steuerelement die gesamte Formularbreite einnimmt.",
+                "Conexão *": "Verbindung *",
+                "Selecione": "Auswählen",
+                "Endereço *": "Adresse *",
+                "Botão delineado com indicador circular de trabalho pendente ou em andamento.": "Umrandete Schaltfläche mit rundem Indikator für ausstehende oder laufende Arbeit.",
+                "Texto visível do botão.": "Sichtbarer Schaltflächentext.",
+                "Exibe o indicador quando há alterações pendentes.": "Zeigt den Indikator bei ausstehenden Änderungen.",
+                "Exibe o indicador enquanto a ação está em andamento.": "Zeigt den Indikator während der Ausführung an.",
+                "Ação executada ao ativar o botão.": "Aktion beim Aktivieren der Schaltfläche.",
+                "O indicador aparece quando pending ou busy é verdadeiro": "Der Indikator erscheint, wenn pending oder busy wahr ist",
+                "O círculo usa a cor primária do tema e não intercepta o clique": "Der Kreis nutzt die Primärfarbe des Designs und fängt keine Klicks ab",
+                "Sobrescrever": "Überschreiben",
+                "O indicador no canto acompanha os estados da operação.": "Der Eckindikator folgt den Zuständen des Vorgangs."
+        },
+        "zh-CN": {
+                "Campos com largura completa": "全宽字段",
+                "Rótulo acima de input ou select, com controle ocupando toda a largura do formulário.": "标签位于输入框或选择框上方，控件占满表单宽度。",
+                "Conexão *": "连接 *",
+                "Selecione": "请选择",
+                "Endereço *": "地址 *",
+                "Botão delineado com indicador circular de trabalho pendente ou em andamento.": "带圆形状态指示点的描边按钮，用于待处理或正在进行的工作。",
+                "Texto visível do botão.": "按钮可见文字。",
+                "Exibe o indicador quando há alterações pendentes.": "有待处理更改时显示指示点。",
+                "Exibe o indicador enquanto a ação está em andamento.": "操作正在运行时显示指示点。",
+                "Ação executada ao ativar o botão.": "激活按钮时执行的操作。",
+                "O indicador aparece quando pending ou busy é verdadeiro": "pending 或 busy 为真时显示指示点",
+                "O círculo usa a cor primária do tema e não intercepta o clique": "圆点使用主题主色且不会拦截点击",
+                "Sobrescrever": "覆盖",
+                "O indicador no canto acompanha os estados da operação.": "角落指示点随操作状态变化。"
+        },
+        "ja-JP": {
+                "Campos com largura completa": "全幅フィールド",
+                "Rótulo acima de input ou select, com controle ocupando toda a largura do formulário.": "入力欄または選択欄の上にラベルを置き、フォームの幅いっぱいに表示します。",
+                "Conexão *": "接続 *",
+                "Selecione": "選択",
+                "Endereço *": "住所 *",
+                "Botão delineado com indicador circular de trabalho pendente ou em andamento.": "保留中または実行中の作業を示す丸い印付きの枠線ボタン。",
+                "Texto visível do botão.": "ボタンに表示する文字。",
+                "Exibe o indicador quando há alterações pendentes.": "未保存の変更がある場合に印を表示します。",
+                "Exibe o indicador enquanto a ação está em andamento.": "操作の実行中に印を表示します。",
+                "Ação executada ao ativar o botão.": "ボタンを押したときに実行する操作。",
+                "O indicador aparece quando pending ou busy é verdadeiro": "pending または busy が真の場合に印を表示します",
+                "O círculo usa a cor primária do tema e não intercepta o clique": "丸印はテーマの主色を使い、クリックを妨げません",
+                "Sobrescrever": "上書き",
+                "O indicador no canto acompanha os estados da operação.": "角の印は操作の状態に連動します。"
+        }
+};
+    for (const [locale, entries] of Object.entries(newComponentTranslations)) {
+        Object.assign(translations[locale], entries);
+        translations[locale]["Wi-Fi"] = "Wi-Fi";
+        translations[locale]["USB"] = "USB";
     }
 
     const preservedIdentifiers = [

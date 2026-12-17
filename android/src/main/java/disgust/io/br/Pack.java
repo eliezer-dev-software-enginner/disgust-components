@@ -83,8 +83,21 @@ public final class Pack {
         return OnChangeResult.of(BRL.format(amount), stored == null || stored.isEmpty() ? "0" : stored);
     }
 
+    /** Creates the default bordered Android input props for a Brazilian masked field.
+     * @param placeholder hint shown at rest and when the value is empty
+     * @return configured input props
+     */
     private static InputProps props(String placeholder) {
-        return new InputProps().label(placeholder).placeHolder(placeholder).outlined().fillWidth();
+        var theme = ThemeManager.theme();
+        return new InputProps()
+                .placeHolder(placeholder)
+                .fontSize(theme.typography().small())
+                .bgColor(theme.colors().surface())
+                .borderColor(theme.colors().border())
+                .borderWidth(theme.border().width())
+                .borderRadius(theme.border().radiusMd())
+                .paddingAll(10)
+                .fillWidth();
     }
 
     private static Column labeled(String label, Component field) {

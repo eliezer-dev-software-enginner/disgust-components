@@ -8,7 +8,8 @@
     "style": {"enumRef": "ButtonStyle", "default": "FILLED", "description": "Apresentação preenchida, delineada ou textual."},
     "size": {"enumRef": "ButtonSize", "default": "MEDIUM", "description": "Tipografia e espaçamento do controle."},
     "fillWidth": {"type": "boolean", "default": false, "description": "Ocupa a largura disponível no layout Android."},
-    "iconStart / iconEnd": {"type": "disgust.icons.Icon", "description": "Drawable Android no início ou fim; use somente uma posição."},
+    "iconStart": {"type": "disgust.icons.Icon", "description": "Ícone exibido antes do texto. Mutuamente exclusivo com iconEnd."},
+    "iconEnd": {"type": "disgust.icons.Icon", "description": "Ícone exibido depois do texto. Mutuamente exclusivo com iconStart."},
     "onClick": {"type": "Runnable", "required": true, "description": "Ação executada pelo evento de toque nativo."}
   },
   "enums": {
@@ -20,6 +21,7 @@
     "Props exige onClick antes da construção",
     "iconStart e iconEnd são mutuamente exclusivos",
     "IconButton exige um nome acessível não vazio",
+    "Texto e ícone ficam juntos e centralizados, a 8 dp um do outro, mesmo com fillWidth",
     "Os drawables são resolvidos pela bridge Android, sem JavaFX ou WebView"
   ],
   "examples": [
@@ -30,6 +32,12 @@
       "code": "var save = ButtonsPack.ContainedButton(\"Salvar\",\n        new ButtonsPack.Props()\n                .variant(ButtonVariant.PRIMARY)\n                .iconStart(AndroidIcon.SAVE)\n                .fillWidth()\n                .onClick(this::save));\n\nvar cancel = ButtonsPack.OutlinedButton(\"Cancelar\",\n        ButtonVariant.SECONDARY, this::cancel);"
     },
     {
+      "title": "Ícone depois do texto",
+      "description": "Com iconEnd, a seta vem logo após o texto, mesmo quando o botão ocupa toda a largura. Um drawable do próprio aplicativo vira Icon com uma lambda.",
+      "preview": [{"text":"Começar","variant":"PRIMARY","fillWidth":true,"icon":{"position":"end","name":"arrow-right"}}],
+      "code": "Icon avancar = (size, tint) ->\n        new ResourceIcon(\"ic_arrow_right\", \"Avançar\", size, tint);\n\nvar start = ButtonsPack.ContainedButton(\"Começar\",\n        new ButtonsPack.Props()\n                .variant(ButtonVariant.PRIMARY)\n                .fillWidth()\n                .iconEnd(avancar)\n                .onClick(this::start));"
+    },
+    {
       "title": "Botão somente com ícone",
       "description": "O nome acessível continua obrigatório mesmo sem texto visual.",
       "preview": [{"text":"⌕","variant":"PRIMARY","style":"OUTLINED"}],
@@ -37,7 +45,7 @@
     }
   ],
   "shortcuts": [
-    {"name":"ContainedButton / OutlinedButton / TextButton","overloads":[{"params":["text: String","props: Props"]},{"params":["text: String","variant: ButtonVariant","onClick: Runnable"]}]},
+    {"name":"ContainedButton / OutlinedButton / TextButton","overloads":[{"params":["text: String","props: Props"]},{"params":["text: String","variant: ButtonVariant","onClick: Runnable"]},{"params":["text: String","variant: ButtonVariant","fillWidth: boolean","onClick: Runnable"]}]},
     {"name":"IconButton","overloads":[{"params":["icon: Icon","accessibleLabel: String","onClick: Runnable"]}]}
   ]
 }

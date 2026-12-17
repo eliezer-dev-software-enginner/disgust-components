@@ -9,7 +9,7 @@
   },
   "constraints":[
     "AndroidIcon usa apenas nomes android:drawable resolvidos pela plataforma",
-    "ResourceIcon também aceita drawable/nome para recursos do aplicativo consumidor",
+    "ResourceIcon também aceita drawable/nome ou só o nome do recurso do aplicativo consumidor",
     "Cada create(...) devolve um componente novo",
     "Drawables inexistentes falham explicitamente durante a montagem"
   ],
