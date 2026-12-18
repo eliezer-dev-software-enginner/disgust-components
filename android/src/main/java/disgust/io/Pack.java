@@ -10,6 +10,8 @@ import megalodonte.base.components.Component;
 import megalodonte.base.state.ReadableState;
 import megalodonte.base.state.State;
 import megalodonte.base.theme.ThemeManager;
+import megalodonte.components.Circle;
+import megalodonte.components.Clickable;
 import megalodonte.components.DatePicker;
 import megalodonte.components.Select;
 import megalodonte.components.Text;
@@ -17,12 +19,17 @@ import megalodonte.components.inputs.Input;
 import megalodonte.components.inputs.OnChangeResult;
 import megalodonte.components.inputs.TextAreaInput;
 import megalodonte.components.layout_components.Column;
+import megalodonte.components.layout_components.Container;
 import megalodonte.components.layout_components.Row;
+import megalodonte.components.layout_components.Stack;
 import megalodonte.props.ColumnProps;
+import megalodonte.props.ContainerProps;
 import megalodonte.props.DatePickerProps;
 import megalodonte.props.InputProps;
 import megalodonte.props.SelectProps;
+import megalodonte.props.ShapeProps;
 import megalodonte.props.TextProps;
+import megalodonte.v2.Show;
 
 /**
  * Declarative Disgust compositions sized for native Android layouts.
@@ -532,6 +539,48 @@ public final class Pack {
      */
     public static Component SelectColumn(String label, List<String> items, State<String> selected, SelectProps props) {
         return labeled(label, new Select(selected, items, Objects.requireNonNull(props)));
+    }
+
+    /** Builds a notification bell with a reactive unread-count badge.
+     * Delegates to the five-argument overload with the theme primary color behind a white icon
+     * and no click action.
+     * @param count unread notifications; the badge shows while it is greater than zero
+     * @param icon bell icon, such as an application drawable
+     * @return the bell with its badge
+     */
+    public static Component NotificationBell(ReadableState<Integer> count, Icon icon) {
+        return NotificationBell(count, icon, null, "#FFFFFF", null);
+    }
+
+    /** Builds a notification bell: a 34dp circle with an 18dp icon and, at the top right, a 16dp
+     * badge in the theme danger color with the count in white. The badge overlaps the circle edge
+     * (the bell leaves 6dp free above and to the right) and follows {@code count}: the number
+     * changes with it, and the badge hides while the value is zero, negative or {@code null}.
+     * Read the theme when called, like the other factories.
+     * @param count unread notifications, observed by the badge
+     * @param icon bell icon, such as an application drawable
+     * @param bgColor circle color, or null for the theme primary color
+     * @param iconColor icon tint, or null to let the icon follow the theme
+     * @param onClick action run when the bell is tapped, or null for a bell that is not clickable
+     * @return the bell with its badge, clickable when {@code onClick} is given
+     * @throws NullPointerException if {@code count} or {@code icon} is null
+     */
+    public static Component NotificationBell(ReadableState<Integer> count, Icon icon, String bgColor,
+                                             String iconColor, Runnable onClick) {
+        Objects.requireNonNull(count, "count");
+        Objects.requireNonNull(icon, "icon");
+        var theme = ThemeManager.theme();
+        Component badge = new Stack().children(
+                new Circle(16, new ShapeProps().bgColor(theme.colors().danger())),
+                new Text(count.map(String::valueOf), new TextProps().fontSize(9).bold().textColor("#FFFFFF")));
+        Component bell = new Stack().children(
+                new Container(new ContainerProps().paddingTop(6).paddingRight(6)).children(
+                        new Stack().children(
+                                new Circle(34, new ShapeProps().bgColor(bgColor == null ? theme.colors().primary() : bgColor)),
+                                icon.create(18, iconColor))))
+                .childInCorner(Show.when(count.map(value -> value != null && value > 0), () -> badge),
+                        Stack.Corner.TOP_RIGHT, 0);
+        return onClick == null ? bell : new Clickable(bell).onClick(onClick);
     }
 
     /** Creates default themed border props for Android selects.

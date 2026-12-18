@@ -1,6 +1,10 @@
 (function (root) {
     const translations = {
       "de-DE": {
+        "2": "2",
+        "Sino de notificações": "Glocke für Benachrichtigungen",
+        "NotificationBell mostra um badge vermelho com a contagem no canto do sino. O número segue o State e o badge some quando ele é zero.": "NotificationBell zeigt ein rotes Badge mit der Anzahl in der Ecke der Glocke. Die Zahl folgt dem State, und das Badge verschwindet, wenn sie null ist.",
+        "NotificationBell esconde o badge quando a contagem é zero": "NotificationBell blendet das Badge aus, wenn die Anzahl null ist",
         "Campo de busca": "Suchfeld",
         "SearchInputColumn põe a lupa antes do placeholder e mostra a ação de busca no teclado. Um drawable do aplicativo substitui o ícone padrão.": "SearchInputColumn setzt die Lupe vor den Platzhalter und zeigt die Suchaktion auf der Tastatur. Ein Drawable der App ersetzt das Standardsymbol.",
         "Localizar documento": "Dokument suchen",
@@ -300,6 +304,10 @@
         "⌕": "?"
       },
       "en-US": {
+        "2": "2",
+        "Sino de notificações": "Notification bell",
+        "NotificationBell mostra um badge vermelho com a contagem no canto do sino. O número segue o State e o badge some quando ele é zero.": "NotificationBell shows a red badge with the count at the corner of the bell. The number follows the State, and the badge hides when it is zero.",
+        "NotificationBell esconde o badge quando a contagem é zero": "NotificationBell hides the badge when the count is zero",
         "Campo de busca": "Search field",
         "SearchInputColumn põe a lupa antes do placeholder e mostra a ação de busca no teclado. Um drawable do aplicativo substitui o ícone padrão.": "SearchInputColumn puts the magnifier before the placeholder and shows the search action on the keyboard. An app drawable replaces the default icon.",
         "Localizar documento": "Find document",
@@ -599,6 +607,10 @@
         "⌕": "?"
       },
       "es-ES": {
+        "2": "2",
+        "Sino de notificações": "Campana de notificaciones",
+        "NotificationBell mostra um badge vermelho com a contagem no canto do sino. O número segue o State e o badge some quando ele é zero.": "NotificationBell muestra una insignia roja con el conteo en la esquina de la campana. El número sigue al State y la insignia desaparece cuando es cero.",
+        "NotificationBell esconde o badge quando a contagem é zero": "NotificationBell oculta la insignia cuando el conteo es cero",
         "Campo de busca": "Campo de búsqueda",
         "SearchInputColumn põe a lupa antes do placeholder e mostra a ação de busca no teclado. Um drawable do aplicativo substitui o ícone padrão.": "SearchInputColumn coloca la lupa antes del placeholder y muestra la acción de búsqueda en el teclado. Un drawable de la aplicación reemplaza el icono predeterminado.",
         "Localizar documento": "Buscar documento",
@@ -898,6 +910,10 @@
         "⌕": "⌕"
       },
       "fr-FR": {
+        "2": "2",
+        "Sino de notificações": "Cloche de notifications",
+        "NotificationBell mostra um badge vermelho com a contagem no canto do sino. O número segue o State e o badge some quando ele é zero.": "NotificationBell affiche un badge rouge avec le nombre dans le coin de la cloche. Le nombre suit le State, et le badge disparaît quand il vaut zéro.",
+        "NotificationBell esconde o badge quando a contagem é zero": "NotificationBell masque le badge quand le nombre vaut zéro",
         "Campo de busca": "Champ de recherche",
         "SearchInputColumn põe a lupa antes do placeholder e mostra a ação de busca no teclado. Um drawable do aplicativo substitui o ícone padrão.": "SearchInputColumn place la loupe avant le placeholder et affiche l’action de recherche sur le clavier. Un drawable de l’application remplace l’icône par défaut.",
         "Localizar documento": "Rechercher un document",
@@ -1197,6 +1213,10 @@
         "⌕": "?"
       },
       "ja-JP": {
+        "2": "2",
+        "Sino de notificações": "通知ベル",
+        "NotificationBell mostra um badge vermelho com a contagem no canto do sino. O número segue o State e o badge some quando ele é zero.": "NotificationBell はベルの角に件数入りの赤いバッジを表示します。数字は State に追従し、0 のときバッジは非表示になります。",
+        "NotificationBell esconde o badge quando a contagem é zero": "NotificationBell は件数が 0 のときバッジを非表示にします",
         "Campo de busca": "検索フィールド",
         "SearchInputColumn põe a lupa antes do placeholder e mostra a ação de busca no teclado. Um drawable do aplicativo substitui o ícone padrão.": "SearchInputColumn はプレースホルダーの前に虫眼鏡を置き、キーボードに検索アクションを表示します。アプリの drawable で既定のアイコンを置き換えられます。",
         "Localizar documento": "書類を検索",
@@ -1496,6 +1516,10 @@
         "⌕": "????"
       },
       "zh-CN": {
+        "2": "2",
+        "Sino de notificações": "通知铃铛",
+        "NotificationBell mostra um badge vermelho com a contagem no canto do sino. O número segue o State e o badge some quando ele é zero.": "NotificationBell 在铃铛角上显示带数量的红色徽标。数字跟随 State，数量为零时徽标隐藏。",
+        "NotificationBell esconde o badge quando a contagem é zero": "数量为零时 NotificationBell 会隐藏徽标",
         "Campo de busca": "搜索框",
         "SearchInputColumn põe a lupa antes do placeholder e mostra a ação de busca no teclado. Um drawable do aplicativo substitui o ícone padrão.": "SearchInputColumn 将放大镜放在占位文字之前，并在键盘上显示搜索操作。应用自己的 drawable 可替换默认图标。",
         "Localizar documento": "查找单据",

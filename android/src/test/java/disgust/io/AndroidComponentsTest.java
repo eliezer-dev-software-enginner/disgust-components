@@ -118,6 +118,34 @@ class AndroidComponentsTest {
         return (Input) ((Column) component).children().get(1);
     }
 
+    @Test void notificationBellBadgeFollowsTheCount() {
+        var count = State.of(2);
+        var clicks = new AtomicInteger();
+        var clickable = (megalodonte.components.Clickable) Pack.NotificationBell(count,
+                (size, tint) -> new ResourceIcon("ic_bell", "Notificações", size, tint), "#0B4B91", "#FFFFFF",
+                clicks::incrementAndGet);
+        clickable.performClick();
+        assertEquals(1, clicks.get());
+
+        var bell = (megalodonte.components.layout_components.Stack) clickable.content();
+        var corner = bell.placements().get(1);
+        assertEquals(megalodonte.components.layout_components.Stack.Corner.TOP_RIGHT, corner.corner());
+        var show = (megalodonte.v2.Show) corner.component();
+        assertEquals(1, show.activeContent().size(), "a positive count shows the badge");
+        var badgeText = (megalodonte.components.Text) show.activeContent().get(0).children().get(1);
+        assertEquals("2", badgeText.value());
+
+        count.set(15);
+        assertEquals("15", badgeText.value(), "the badge number follows the state");
+        count.set(0);
+        assertTrue(show.activeContent().isEmpty(), "zero hides the badge");
+
+        var plain = Pack.NotificationBell(State.of(1), AndroidIcon.INFO);
+        assertInstanceOf(megalodonte.components.layout_components.Stack.class, plain,
+                "without onClick the bell is not clickable");
+        assertThrows(NullPointerException.class, () -> Pack.NotificationBell(count, null));
+    }
+
     @Test void searchInputShowsIconBeforeThePlaceholder() {
         var term = State.of("");
         Input search = Pack.SearchInput(term, "Buscar");
