@@ -24,6 +24,12 @@ import javafx.scene.text.TextBoundsType;
 import java.util.Objects;
 
 /**
+ * The Feather icon set (286 icons), drawn as glyphs of the bundled {@code feather.ttf} font.
+ * <p>Each constant holds the CSS-style description from the original Ikonli Feather pack
+ * ({@code "fth-arrow-down"}) and the code point of its glyph in the font's private use area
+ * ({@code U+E000} to {@code U+E11D}). Creating an icon renders that code point as a JavaFX
+ * {@code Text}, so icons scale without blurring and take any color.</p>
+ *
  * @author Andres Almiray
  */
 public enum Feather implements Icon {
@@ -314,6 +320,13 @@ public enum Feather implements Icon {
     ZOOM_IN("fth-zoom-in", '\ue11c'),
     ZOOM_OUT("fth-zoom-out", '\ue11d');
 
+    /**
+     * Finds an icon by its description, for example when the icon name comes from configuration or a
+     * database. The search is exact and case sensitive and includes the {@code fth-} prefix.
+     * @param description description such as {@code "fth-search"}
+     * @return the matching icon
+     * @throws IllegalArgumentException when no icon has that description
+     */
     public static Feather findByDescription(String description) {
         for (Feather font : values()) {
             if (font.getDescription().equals(description)) {
@@ -323,22 +336,51 @@ public enum Feather implements Icon {
         throw new IllegalArgumentException("Icon description '" + description + "' is invalid!");
     }
 
+    /**
+     * Ikonli-style name with the {@code fth-} prefix, unique per constant.
+     */
     private final String description;
+    /**
+     * Code point of the glyph in the bundled font.
+     */
     private final int code;
 
+    /**
+     * Associates a constant with its description and glyph.
+     * @param description Ikonli-style name, with the {@code fth-} prefix
+     * @param code Unicode code point of the glyph in the bundled font
+     */
     Feather(String description, int code) {
         this.description = description;
         this.code = code;
     }
 
+    /**
+     * Returns the Ikonli-style name, e.g. {@code "fth-arrow-down"}; the showcase search matches on it.
+     * @return the description
+     */
     public String getDescription() {
         return description;
     }
 
+    /**
+     * Returns the Unicode code point of the glyph in the bundled Feather font.
+     * @return the code point, between {@code 0xE000} and {@code 0xE11D}
+     */
     public int getCode() {
         return code;
     }
-    /** Creates a new JavaFX glyph using the bundled Feather font. */
+    /**
+     * Creates a new JavaFX glyph using the bundled Feather font. The text uses visual bounds, so its
+     * layout size follows the drawn glyph instead of the font's line height and the icon centers
+     * correctly next to labels. It carries the {@code disgust-icon} CSS class and ignores the mouse,
+     * so clicks go to the button or row that contains it.
+     * @param size glyph size in pixels
+     * @param color fill of the glyph
+     * @return a new icon component
+     * @throws IllegalArgumentException when {@code size} is not finite or not positive
+     * @throws NullPointerException when {@code color} is null
+     */
     @Override
     public Component create(double size, Paint color) {
         if (!Double.isFinite(size) || size <= 0) {

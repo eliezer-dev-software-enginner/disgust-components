@@ -4,10 +4,23 @@ import megalodonte.application.MegalodonteApp;
 import megalodonte.base.theme.ThemeManager;
 import megalodonte.theme.DefaultTheme;
 
-/** Local Megalodonte component showcase; no domain services or persistence. */
+/**
+ * Demo launcher of the Disgust component showcase. It is a local Megalodonte application with no
+ * domain services or persistence, used to try the components by hand; it is not part of the
+ * library API.
+ */
 public final class Main {
+    /**
+     * Entry-point holder; not instantiable.
+     */
     private Main() {}
 
+    /**
+     * Starts the showcase: applies Megalodonte's default theme (before any component reads theme
+     * sizes), opens a 1180 by 820 window with a minimum of 1040 by 650, and closes the showcase's
+     * tooltips when the window is closed.
+     * @param args JavaFX command-line arguments
+     */
     public static void main(String[] args) {
         ThemeManager.setTheme(new DefaultTheme());
         MegalodonteApp.appName("Disgust UI");
