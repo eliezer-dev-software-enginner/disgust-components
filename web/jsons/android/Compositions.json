@@ -11,7 +11,8 @@
     "Cada fábrica devolve uma árvore nova de Component",
     "Campos mobile ocupam a largura disponível por padrão",
     "Quantidade aceita inteiro; decimais de dinheiro e medidas preservam escalas diferentes",
-    "Não crie State dentro de render()"
+    "Não crie State dentro de render()",
+    "SearchInput usa AndroidIcon.SEARCH por padrão; sem tint, o ícone segue a cor secundária do tema"
   ],
   "examples":[
     {
@@ -26,10 +27,13 @@
       "preview":[{"control":"text","label":"Produto","placeholder":"Descrição"},{"control":"text","label":"Quantidade","value":"12"},{"control":"text","label":"Preço","value":"149,90"},{"control":"textarea","label":"Observações","wide":true}],
       "code":"return new Column(new ColumnProps().spacingOf(12).fillWidth()).children(\n        Pack.InputColumn(\"Produto\", product, \"Descrição\"),\n        Pack.InputColumnNumeric(\"Quantidade\", quantity, \"0\"),\n        Pack.InputColumnDecimalFixedTwo(\"Preço\", price, \"0,00\"),\n        Pack.TextAreaColumn(\"Observações\", notes, \"Detalhes\")\n);"
     },
-    {"title":"Campos com largura completa","description":"Rótulo acima de input ou select, com controle ocupando toda a largura do formulário.","preview":[{"control":"select","label":"Conexão *","options":["Selecione","Wi-Fi","USB"],"value":"Selecione","wide":true},{"control":"text","label":"Endereço *","placeholder":"Selecione","wide":true}],"code":"var connection = Pack.SelectColumnFullWidth(\"Conexão *\", connections, selectedConnection);\nvar address = Pack.InputColumnFullWidth(\"Endereço *\", addressState, \"Selecione\");"}
+    {"title":"Campos com largura completa","description":"Rótulo acima de input ou select, com controle ocupando toda a largura do formulário.","preview":[{"control":"select","label":"Conexão *","options":["Selecione","Wi-Fi","USB"],"value":"Selecione","wide":true},{"control":"text","label":"Endereço *","placeholder":"Selecione","wide":true}],"code":"var connection = Pack.SelectColumnFullWidth(\"Conexão *\", connections, selectedConnection);\nvar address = Pack.InputColumnFullWidth(\"Endereço *\", addressState, \"Selecione\");"},
+    {"title":"Campo de busca","description":"SearchInputColumn põe a lupa antes do placeholder e mostra a ação de busca no teclado. Um drawable do aplicativo substitui o ícone padrão.","preview":[{"control":"search","label":"Localizar documento","placeholder":"Busque nº doc, DANFE e fornecedor","wide":true}],"code":"private final State<String> documento = State.of(\"\");\n\nvar busca = Pack.SearchInputColumn(\"Localizar documento\", documento,\n        \"Busque nº doc, DANFE e fornecedor\", theme.inputBgColor(), true,\n        (size, tint) -> new ResourceIcon(\"ic_search\", \"Buscar\", size, tint));\n\nvar simples = Pack.SearchInput(documento, \"Buscar\");"}
   ],
   "shortcuts":[
     {"name":"InputColumnFullWidth","overloads":[{"params":["label: String","state: State<String>","placeholder: String"]},{"params":["label: String","state: State<String>","placeholder: String","disabled: boolean"]}]},
-    {"name":"SelectColumnFullWidth","overloads":[{"params":["label: String","items: List<String>","selected: State<String>"]}]}
+    {"name":"SelectColumnFullWidth","overloads":[{"params":["label: String","items: List<String>","selected: State<String>"]}]},
+    {"name":"SearchInput","overloads":[{"params":["state: State<String>","placeholder: String"]},{"params":["state: State<String>","placeholder: String","bgColor: String","icon: Icon"]}]},
+    {"name":"SearchInputColumn","overloads":[{"params":["label: String","state: State<String>","placeholder: String"]},{"params":["label: String","state: State<String>","placeholder: String","bgColor: String","boldLabel: boolean"]},{"params":["label: String","state: State<String>","placeholder: String","bgColor: String","boldLabel: boolean","icon: Icon"]}]}
   ]
 }

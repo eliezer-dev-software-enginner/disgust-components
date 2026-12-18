@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import disgust.icons.AndroidIcon;
+import disgust.icons.Icon;
 import megalodonte.base.components.Component;
 import megalodonte.base.state.ReadableState;
 import megalodonte.base.state.State;
@@ -172,6 +174,67 @@ public final class Pack {
         if (bgColor != null) props.bgColor(bgColor);
         if (resourceColor != null) props.textColor(resourceColor);
         return labeled(label, new Input(state, props), boldLabel);
+    }
+
+    /** Builds a search input with the platform search icon before the placeholder.
+     * @param state caller-owned search text
+     * @param placeholder hint shown when the value is empty
+     * @return a full-width search input whose keyboard shows the search action
+     */
+    public static Input SearchInput(State<String> state, String placeholder) {
+        return SearchInput(state, placeholder, null, AndroidIcon.SEARCH);
+    }
+
+    /** Builds a search input with a custom icon, such as an application drawable.
+     * @param state caller-owned search text
+     * @param placeholder hint shown when the value is empty
+     * @param bgColor background color for the input control, or null for the default themed color
+     * @param icon icon shown before the text; without its own tint it follows the theme
+     * @return a full-width search input whose keyboard shows the search action
+     */
+    public static Input SearchInput(State<String> state, String placeholder, String bgColor, Icon icon) {
+        Objects.requireNonNull(icon, "icon");
+        var props = getInputProps(placeholder)
+                .fontSize(bodySize())
+                .paddingTop(14).paddingDown(14).paddingLeft(16).paddingRight(16)
+                .imeAction(InputProps.ImeAction.SEARCH);
+        if (bgColor != null) props.bgColor(bgColor);
+        return new Input(state, props).icon(icon.create(22, null));
+    }
+
+    /** Builds a labeled search input with the platform search icon.
+     * @param label text shown above the control
+     * @param state caller-owned search text
+     * @param placeholder hint shown when the value is empty
+     * @return a labeled search input
+     */
+    public static Column SearchInputColumn(String label, State<String> state, String placeholder) {
+        return SearchInputColumn(label, state, placeholder, null, false, AndroidIcon.SEARCH);
+    }
+
+    /** Builds a labeled search input with a custom background and optional bold label.
+     * @param label text shown above the control
+     * @param state caller-owned search text
+     * @param placeholder hint shown when the value is empty
+     * @param bgColor background color for the input control, or null for the default themed color
+     * @param boldLabel whether the label should be rendered in bold
+     * @return a labeled search input
+     */
+    public static Column SearchInputColumn(String label, State<String> state, String placeholder, String bgColor, boolean boldLabel) {
+        return SearchInputColumn(label, state, placeholder, bgColor, boldLabel, AndroidIcon.SEARCH);
+    }
+
+    /** Builds a labeled search input with a custom icon.
+     * @param label text shown above the control
+     * @param state caller-owned search text
+     * @param placeholder hint shown when the value is empty
+     * @param bgColor background color for the input control, or null for the default themed color
+     * @param boldLabel whether the label should be rendered in bold
+     * @param icon icon shown before the text; without its own tint it follows the theme
+     * @return a labeled search input
+     */
+    public static Column SearchInputColumn(String label, State<String> state, String placeholder, String bgColor, boolean boldLabel, Icon icon) {
+        return labeled(label, SearchInput(state, placeholder, bgColor, icon), boldLabel);
     }
 
     public static Component InputColumnNumeric(String label, State<String> state, String placeholder) {

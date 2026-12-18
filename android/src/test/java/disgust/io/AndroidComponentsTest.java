@@ -118,6 +118,24 @@ class AndroidComponentsTest {
         return (Input) ((Column) component).children().get(1);
     }
 
+    @Test void searchInputShowsIconBeforeThePlaceholder() {
+        var term = State.of("");
+        Input search = Pack.SearchInput(term, "Buscar");
+        assertEquals("Buscar", search.props.getPlaceholder());
+        assertEquals("android:drawable/ic_menu_search", search.icon().resource());
+        assertNull(search.icon().tint(), "the bridge tints the icon from the theme");
+        assertEquals(megalodonte.props.InputProps.ImeAction.SEARCH, search.props.getImeAction());
+        search.dispatchChange("NF 123");
+        assertEquals("NF 123", term.get());
+
+        Column column = Pack.SearchInputColumn("Localizar documento", term, "Busque nº doc", "#f1f5f9", true,
+                (size, tint) -> new ResourceIcon("ic_search", "Buscar", size, tint));
+        Input custom = input(column);
+        assertEquals("ic_search", custom.icon().resource());
+        assertEquals("#f1f5f9", custom.props.getBgColor());
+        assertThrows(NullPointerException.class, () -> Pack.SearchInput(term, "Buscar", null, null));
+    }
+
     @Test void inputColumnShowsPlaceholderAtRestAndSupportsColors() {
         var state = State.of("");
         Input input = input(Pack.InputColumn("Endereço *", state, "http://localhost"));

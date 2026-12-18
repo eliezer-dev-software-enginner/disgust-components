@@ -1,6 +1,11 @@
 (function (root) {
     const translations = {
       "de-DE": {
+        "Campo de busca": "Suchfeld",
+        "SearchInputColumn põe a lupa antes do placeholder e mostra a ação de busca no teclado. Um drawable do aplicativo substitui o ícone padrão.": "SearchInputColumn setzt die Lupe vor den Platzhalter und zeigt die Suchaktion auf der Tastatur. Ein Drawable der App ersetzt das Standardsymbol.",
+        "Localizar documento": "Dokument suchen",
+        "Busque nº doc, DANFE e fornecedor": "Suche nach Beleg-Nr., DANFE und Lieferant",
+        "SearchInput usa AndroidIcon.SEARCH por padrão; sem tint, o ícone segue a cor secundária do tema": "SearchInput verwendet standardmäßig AndroidIcon.SEARCH; ohne tint folgt das Symbol der Sekundärfarbe des Themes",
         "Texto e ícone ficam juntos e centralizados, a 8 dp um do outro, mesmo com fillWidth": "Text und Symbol bleiben zusammen und zentriert, 8 dp voneinander entfernt, auch mit fillWidth",
         "Ícone depois do texto": "Symbol nach dem Text",
         "Com iconEnd, a seta vem logo após o texto, mesmo quando o botão ocupa toda a largura. Um drawable do próprio aplicativo vira Icon com uma lambda.": "Mit iconEnd steht der Pfeil direkt nach dem Text, auch wenn der Button die ganze Breite einnimmt. Ein Drawable der App selbst wird mit einem Lambda zu einem Icon.",
@@ -295,6 +300,11 @@
         "⌕": "?"
       },
       "en-US": {
+        "Campo de busca": "Search field",
+        "SearchInputColumn põe a lupa antes do placeholder e mostra a ação de busca no teclado. Um drawable do aplicativo substitui o ícone padrão.": "SearchInputColumn puts the magnifier before the placeholder and shows the search action on the keyboard. An app drawable replaces the default icon.",
+        "Localizar documento": "Find document",
+        "Busque nº doc, DANFE e fornecedor": "Search doc no., DANFE and supplier",
+        "SearchInput usa AndroidIcon.SEARCH por padrão; sem tint, o ícone segue a cor secundária do tema": "SearchInput uses AndroidIcon.SEARCH by default; without a tint, the icon follows the theme's secondary color",
         "Texto e ícone ficam juntos e centralizados, a 8 dp um do outro, mesmo com fillWidth": "Text and icon stay together and centered, 8 dp apart, even with fillWidth",
         "Ícone depois do texto": "Icon after the text",
         "Com iconEnd, a seta vem logo após o texto, mesmo quando o botão ocupa toda a largura. Um drawable do próprio aplicativo vira Icon com uma lambda.": "With iconEnd, the arrow comes right after the text, even when the button fills the width. Any drawable from the app itself becomes an Icon with a lambda.",
@@ -589,6 +599,11 @@
         "⌕": "?"
       },
       "es-ES": {
+        "Campo de busca": "Campo de búsqueda",
+        "SearchInputColumn põe a lupa antes do placeholder e mostra a ação de busca no teclado. Um drawable do aplicativo substitui o ícone padrão.": "SearchInputColumn coloca la lupa antes del placeholder y muestra la acción de búsqueda en el teclado. Un drawable de la aplicación reemplaza el icono predeterminado.",
+        "Localizar documento": "Buscar documento",
+        "Busque nº doc, DANFE e fornecedor": "Busque nº doc, DANFE y proveedor",
+        "SearchInput usa AndroidIcon.SEARCH por padrão; sem tint, o ícone segue a cor secundária do tema": "SearchInput usa AndroidIcon.SEARCH por defecto; sin tint, el icono sigue el color secundario del tema",
         "Texto e ícone ficam juntos e centralizados, a 8 dp um do outro, mesmo com fillWidth": "El texto y el icono quedan juntos y centrados, a 8 dp de distancia, incluso con fillWidth",
         "Ícone depois do texto": "Icono después del texto",
         "Com iconEnd, a seta vem logo após o texto, mesmo quando o botão ocupa toda a largura. Um drawable do próprio aplicativo vira Icon com uma lambda.": "Con iconEnd, la flecha aparece justo después del texto, incluso cuando el botón ocupa todo el ancho. Cualquier drawable de la propia aplicación se convierte en Icon con una lambda.",
@@ -883,6 +898,11 @@
         "⌕": "⌕"
       },
       "fr-FR": {
+        "Campo de busca": "Champ de recherche",
+        "SearchInputColumn põe a lupa antes do placeholder e mostra a ação de busca no teclado. Um drawable do aplicativo substitui o ícone padrão.": "SearchInputColumn place la loupe avant le placeholder et affiche l’action de recherche sur le clavier. Un drawable de l’application remplace l’icône par défaut.",
+        "Localizar documento": "Rechercher un document",
+        "Busque nº doc, DANFE e fornecedor": "Recherchez nº doc, DANFE et fournisseur",
+        "SearchInput usa AndroidIcon.SEARCH por padrão; sem tint, o ícone segue a cor secundária do tema": "SearchInput utilise AndroidIcon.SEARCH par défaut ; sans tint, l’icône suit la couleur secondaire du thème",
         "Texto e ícone ficam juntos e centralizados, a 8 dp um do outro, mesmo com fillWidth": "Le texte et l’icône restent groupés et centrés, à 8 dp l’un de l’autre, même avec fillWidth",
         "Ícone depois do texto": "Icône après le texte",
         "Com iconEnd, a seta vem logo após o texto, mesmo quando o botão ocupa toda a largura. Um drawable do próprio aplicativo vira Icon com uma lambda.": "Avec iconEnd, la flèche suit directement le texte, même lorsque le bouton occupe toute la largeur. Un drawable de l’application devient un Icon grâce à une lambda.",
@@ -1177,6 +1197,11 @@
         "⌕": "?"
       },
       "ja-JP": {
+        "Campo de busca": "検索フィールド",
+        "SearchInputColumn põe a lupa antes do placeholder e mostra a ação de busca no teclado. Um drawable do aplicativo substitui o ícone padrão.": "SearchInputColumn はプレースホルダーの前に虫眼鏡を置き、キーボードに検索アクションを表示します。アプリの drawable で既定のアイコンを置き換えられます。",
+        "Localizar documento": "書類を検索",
+        "Busque nº doc, DANFE e fornecedor": "書類番号、DANFE、仕入先で検索",
+        "SearchInput usa AndroidIcon.SEARCH por padrão; sem tint, o ícone segue a cor secundária do tema": "SearchInput は既定で AndroidIcon.SEARCH を使います。tint がない場合、アイコンはテーマのセカンダリカラーに従います",
         "Texto e ícone ficam juntos e centralizados, a 8 dp um do outro, mesmo com fillWidth": "fillWidth を使っても、テキストとアイコンは 8 dp の間隔で並んだまま中央に配置されます",
         "Ícone depois do texto": "テキストの後のアイコン",
         "Com iconEnd, a seta vem logo após o texto, mesmo quando o botão ocupa toda a largura. Um drawable do próprio aplicativo vira Icon com uma lambda.": "iconEnd を使うと、ボタンが横幅いっぱいでも矢印はテキストのすぐ後に表示されます。アプリ独自の drawable はラムダで Icon にできます。",
@@ -1471,6 +1496,11 @@
         "⌕": "????"
       },
       "zh-CN": {
+        "Campo de busca": "搜索框",
+        "SearchInputColumn põe a lupa antes do placeholder e mostra a ação de busca no teclado. Um drawable do aplicativo substitui o ícone padrão.": "SearchInputColumn 将放大镜放在占位文字之前，并在键盘上显示搜索操作。应用自己的 drawable 可替换默认图标。",
+        "Localizar documento": "查找单据",
+        "Busque nº doc, DANFE e fornecedor": "搜索单据号、DANFE 和供应商",
+        "SearchInput usa AndroidIcon.SEARCH por padrão; sem tint, o ícone segue a cor secundária do tema": "SearchInput 默认使用 AndroidIcon.SEARCH；未设置 tint 时，图标跟随主题的次要颜色",
         "Texto e ícone ficam juntos e centralizados, a 8 dp um do outro, mesmo com fillWidth": "即使使用 fillWidth，文字和图标也会保持在一起并居中，间距为 8 dp",
         "Ícone depois do texto": "文字后的图标",
         "Com iconEnd, a seta vem logo após o texto, mesmo quando o botão ocupa toda a largura. Um drawable do próprio aplicativo vira Icon com uma lambda.": "使用 iconEnd 时，即使按钮占满宽度，箭头也会紧跟在文字之后。应用自己的 drawable 可以通过 lambda 变成 Icon。",

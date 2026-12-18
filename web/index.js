@@ -267,6 +267,9 @@ function renderPreviewInput(item) {
         case "date":
             control = `<input id="${id}" type="date" value="${value}">`;
             break;
+        case "search":
+            control = `<span class="preview-search"><iconify-icon icon="feather:search"></iconify-icon><input id="${id}" type="search" value="${value}" placeholder="${placeholder}"></span>`;
+            break;
         default:
             control = `<input id="${id}" type="text" value="${value}" placeholder="${placeholder}">`;
     }

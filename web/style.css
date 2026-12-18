@@ -411,6 +411,10 @@ td code, .inline-code {
     resize: vertical;
 }
 
+.preview-search { position: relative; display: block; }
+.preview-search iconify-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); font-size: 20px; pointer-events: none; }
+.preview-field .preview-search input { padding: 14px 16px 14px 46px; border-radius: 10px; }
+
 .preview-check,
 .preview-switch,
 .preview-radio label {
