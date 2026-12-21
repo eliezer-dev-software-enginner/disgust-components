@@ -29,7 +29,7 @@ import megalodonte.props.InputProps;
 import megalodonte.props.SelectProps;
 import megalodonte.props.ShapeProps;
 import megalodonte.props.TextProps;
-import megalodonte.v2.Show;
+import megalodonte.Show;
 
 /**
  * Declarative Disgust compositions sized for native Android layouts.

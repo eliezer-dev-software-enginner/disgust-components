@@ -8,7 +8,7 @@ import megalodonte.base.theme.ThemeManager;
 import megalodonte.common_platform.ButtonVariant;
 import megalodonte.components.CircleIndicator;
 import megalodonte.components.layout_components.Stack;
-import megalodonte.v2.Show;
+import megalodonte.Show;
 
 /** Outlined action with a corner indicator for pending or running work. */
 public final class StatusButton {

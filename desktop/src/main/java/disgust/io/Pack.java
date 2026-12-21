@@ -29,7 +29,7 @@ import megalodonte.components.layout_components.Row;
 import megalodonte.components.inputs.Input;
 import megalodonte.props.*;
 import megalodonte.props.InputProps;
-import megalodonte.v2.ListState;
+import megalodonte.ListState;
 import disgust.icons.Icon;
 import disgust.icons.Feather;
 
