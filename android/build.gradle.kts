@@ -23,7 +23,7 @@ dependencies {
     api(if (jitpackBuild)
         "com.github.eliezer-dev-software-enginner.megalodonte-android:megalodonte-base-android:0.0.2"
         else "megalodonte:megalodonte-base-android:1.0.0-beta")
-    implementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner.pack-utilities:pack-formatters:v1.0.1"
+    implementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner.pack-utilities:pack-formatters:v1.0.2"
         else "pack.utilities:pack-formatters:1.0.0")
 
     testImplementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-theme:0.0.1"
