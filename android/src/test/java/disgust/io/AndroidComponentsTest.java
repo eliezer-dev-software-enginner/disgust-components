@@ -118,6 +118,52 @@ class AndroidComponentsTest {
         return (Input) ((Column) component).children().get(1);
     }
 
+    @Test void notificationBellBadgeFollowsTheCount() {
+        var count = State.of(2);
+        var clicks = new AtomicInteger();
+        var clickable = (megalodonte.components.Clickable) Pack.NotificationBell(count,
+                (size, tint) -> new ResourceIcon("ic_bell", "Notificações", size, tint), "#0B4B91", "#FFFFFF",
+                clicks::incrementAndGet);
+        clickable.performClick();
+        assertEquals(1, clicks.get());
+
+        var bell = (megalodonte.components.layout_components.Stack) clickable.content();
+        var corner = bell.placements().get(1);
+        assertEquals(megalodonte.components.layout_components.Stack.Corner.TOP_RIGHT, corner.corner());
+        var show = (megalodonte.v2.Show) corner.component();
+        assertEquals(1, show.activeContent().size(), "a positive count shows the badge");
+        var badgeText = (megalodonte.components.Text) show.activeContent().get(0).children().get(1);
+        assertEquals("2", badgeText.value());
+
+        count.set(15);
+        assertEquals("15", badgeText.value(), "the badge number follows the state");
+        count.set(0);
+        assertTrue(show.activeContent().isEmpty(), "zero hides the badge");
+
+        var plain = Pack.NotificationBell(State.of(1), AndroidIcon.INFO);
+        assertInstanceOf(megalodonte.components.layout_components.Stack.class, plain,
+                "without onClick the bell is not clickable");
+        assertThrows(NullPointerException.class, () -> Pack.NotificationBell(count, null));
+    }
+
+    @Test void searchInputShowsIconBeforeThePlaceholder() {
+        var term = State.of("");
+        Input search = Pack.SearchInput(term, "Buscar");
+        assertEquals("Buscar", search.props.getPlaceholder());
+        assertEquals("android:drawable/ic_menu_search", search.icon().resource());
+        assertNull(search.icon().tint(), "the bridge tints the icon from the theme");
+        assertEquals(megalodonte.props.InputProps.ImeAction.SEARCH, search.props.getImeAction());
+        search.dispatchChange("NF 123");
+        assertEquals("NF 123", term.get());
+
+        Column column = Pack.SearchInputColumn("Localizar documento", term, "Busque nº doc", "#f1f5f9", true,
+                (size, tint) -> new ResourceIcon("ic_search", "Buscar", size, tint));
+        Input custom = input(column);
+        assertEquals("ic_search", custom.icon().resource());
+        assertEquals("#f1f5f9", custom.props.getBgColor());
+        assertThrows(NullPointerException.class, () -> Pack.SearchInput(term, "Buscar", null, null));
+    }
+
     @Test void inputColumnShowsPlaceholderAtRestAndSupportsColors() {
         var state = State.of("");
         Input input = input(Pack.InputColumn("Endereço *", state, "http://localhost"));

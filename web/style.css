@@ -411,6 +411,13 @@ td code, .inline-code {
     resize: vertical;
 }
 
+.preview-bell { position: relative; display: inline-block; padding: 6px 6px 0 0; }
+.preview-bell-circle { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #0B4B91; color: #ffffff; font-size: 18px; }
+.preview-bell-badge { position: absolute; top: 0; right: 0; min-width: 16px; height: 16px; border-radius: 8px; background: #ef4444; color: #ffffff; font-size: 9px; line-height: 16px; text-align: center; }
+.preview-search { position: relative; display: block; }
+.preview-search iconify-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-secondary); font-size: 20px; pointer-events: none; }
+.preview-field .preview-search input { padding: 14px 16px 14px 46px; border-radius: 10px; }
+
 .preview-check,
 .preview-switch,
 .preview-radio label {

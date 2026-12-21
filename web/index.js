@@ -242,6 +242,8 @@ function renderPreviewInput(item) {
             return `<div class="preview-menu-item"><iconify-icon icon="feather:${item.icon || "box"}"></iconify-icon><span>${escapeHtml(tc(item.label))}</span></div>`;
         case "status-button":
             return `<span class="preview-status-button"><button class="preview-btn btn-size-medium btn-style-outlined">${escapeHtml(tc(item.text))}</button><span class="preview-status-dot" aria-hidden="true"></span></span>`;
+        case "bell":
+            return `<span class="preview-bell"><span class="preview-bell-circle"><iconify-icon icon="feather:bell"></iconify-icon></span>${Number(item.value) > 0 ? `<b class="preview-bell-badge">${escapeHtml(String(item.value))}</b>` : ""}</span>`;
         case "icon-grid":
             return `<div class="preview-icon-grid">${(item.items || []).map(icon => `<div><iconify-icon icon="feather:${icon.name}"></iconify-icon><span>${escapeHtml(tc(icon.label))}</span></div>`).join("")}</div>`;
         case "password":
@@ -266,6 +268,9 @@ function renderPreviewInput(item) {
             break;
         case "date":
             control = `<input id="${id}" type="date" value="${value}">`;
+            break;
+        case "search":
+            control = `<span class="preview-search"><iconify-icon icon="feather:search"></iconify-icon><input id="${id}" type="search" value="${value}" placeholder="${placeholder}"></span>`;
             break;
         default:
             control = `<input id="${id}" type="text" value="${value}" placeholder="${placeholder}">`;

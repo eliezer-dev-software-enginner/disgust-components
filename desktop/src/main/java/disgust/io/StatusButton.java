@@ -11,11 +11,28 @@ import megalodonte.common_platform.ButtonVariant;
 import megalodonte.components.layout_components.Stack;
 import megalodonte.v2.Show;
 
-/** Reusable outlined action with a corner dot for pending or running work. */
+/**
+ * Reusable outlined action with a corner dot for pending or running work, for example a "Sincronizar"
+ * button that signals unsent changes.
+ */
 public final class StatusButton {
+    /**
+     * Static factory; not instantiable.
+     */
     private StatusButton() { }
 
-    /** Composes the button and a noninteractive status dot driven by the supplied states. */
+    /**
+     * Composes an outlined primary button and a status dot driven by the supplied states. The dot is a
+     * 5px-radius circle in the theme primary color, placed 2px inside the top-right corner; it is
+     * visible while either state is true (null counts as false) and ignores the mouse, so clicks still
+     * reach the button under it.
+     * @param label button text
+     * @param pending true while there is work waiting to be done
+     * @param busy true while the work is running
+     * @param action action run on click
+     * @return a Stack with the button and the conditional dot
+     * @throws IllegalStateException when {@code action} is null
+     */
     public static Component outlined(String label, ReadableState<Boolean> pending,
                                      ReadableState<Boolean> busy, RunnableThrowing action) {
         var button = ButtonsPack.OutlinedButton(label, ButtonVariant.PRIMARY, action);
