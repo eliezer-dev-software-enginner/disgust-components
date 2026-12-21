@@ -130,7 +130,7 @@ class AndroidComponentsTest {
         var bell = (megalodonte.components.layout_components.Stack) clickable.content();
         var corner = bell.placements().get(1);
         assertEquals(megalodonte.components.layout_components.Stack.Corner.TOP_RIGHT, corner.corner());
-        var show = (megalodonte.v2.Show) corner.component();
+        var show = (megalodonte.Show) corner.component();
         assertEquals(1, show.activeContent().size(), "a positive count shows the badge");
         var badgeText = (megalodonte.components.Text) show.activeContent().get(0).children().get(1);
         assertEquals("2", badgeText.value());

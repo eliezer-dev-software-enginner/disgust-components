@@ -9,7 +9,7 @@ import megalodonte.base.state.ReadableState;
 import megalodonte.base.theme.ThemeManager;
 import megalodonte.common_platform.ButtonVariant;
 import megalodonte.components.layout_components.Stack;
-import megalodonte.v2.Show;
+import megalodonte.Show;
 
 /**
  * Reusable outlined action with a corner dot for pending or running work, for example a "Sincronizar"

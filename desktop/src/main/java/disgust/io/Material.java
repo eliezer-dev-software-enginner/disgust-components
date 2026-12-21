@@ -22,7 +22,7 @@ import megalodonte.components.layout_components.Stack;
 import megalodonte.props.CardProps;
 import megalodonte.props.RowProps;
 import megalodonte.props.TextProps;
-import megalodonte.v2.Show;
+import megalodonte.Show;
 
 import java.util.List;
 import java.util.Objects;
