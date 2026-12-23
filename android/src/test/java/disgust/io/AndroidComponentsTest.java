@@ -12,8 +12,10 @@ import megalodonte.common_platform.ButtonStyle;
 import megalodonte.common_platform.ButtonVariant;
 import megalodonte.components.Button;
 import megalodonte.components.ResourceIcon;
+import megalodonte.components.Text;
 import megalodonte.components.inputs.Input;
 import megalodonte.components.layout_components.Column;
+import megalodonte.components.layout_components.Row;
 import megalodonte.theme.DefaultTheme;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -228,5 +230,32 @@ class AndroidComponentsTest {
                 new ButtonsPack.Props().iconStart(AndroidIcon.SAVE).iconEnd(AndroidIcon.SEND).onClick(() -> { })));
         assertThrows(IllegalArgumentException.class,
                 () -> ButtonsPack.IconButton(AndroidIcon.SAVE, " ", () -> { }));
+    }
+
+    @Test void materialAlertShowsSeverityAndMessageInTheThemeColors() {
+        var colors = ThemeManager.theme().colors();
+        var alert = Material.alert(Material.Severity.SUCCESS, "Salvo");
+        assertEquals(colors.success(), alert.props().getBorderColor());
+        var row = (Row) alert.children().get(0);
+        var severity = (Text) row.children().get(0);
+        assertEquals("SUCCESS", severity.value());
+        assertEquals(colors.success(), severity.props().getTextColor());
+        assertEquals("Salvo", ((Text) row.children().get(1).children().get(0)).value());
+        assertEquals(colors.danger(), Material.alert(Material.Severity.ERROR, "x").props().getBorderColor());
+        assertThrows(IllegalArgumentException.class, () -> Material.alert(Material.Severity.INFO, " "));
+        assertThrows(NullPointerException.class, () -> Material.alert(null, "x"));
+    }
+
+    @Test void materialCompositionsValidateTheirContent() {
+        assertEquals("AB", ((Text) Material.avatar("ab").children().get(0)).value());
+        assertThrows(IllegalArgumentException.class, () -> Material.avatar("ABCD"));
+        assertThrows(IllegalArgumentException.class, () -> Material.chip("", Material.Severity.INFO));
+        assertEquals(5, Material.breadcrumbs(List.of("A", "B", "C")).children().size());
+        assertThrows(IllegalArgumentException.class, () -> Material.breadcrumbs(List.of()));
+        assertEquals(1, Material.badge(new Text("x"), 0).children().size());
+        assertEquals(2, Material.badge(new Text("x"), 100).children().size());
+        assertThrows(IllegalArgumentException.class, () -> Material.buttonGroup(List.of()));
+        assertEquals(2, Material.snackbar(new Text("Tela"), State.of(true), Material.Severity.INFO, "Oi")
+                .children().size());
     }
 }

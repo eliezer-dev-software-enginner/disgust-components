@@ -1,6 +1,13 @@
 (function (root) {
     const translations = {
       "de-DE": {
+        "Controla snackbar, switch e progress.": "Steuert Snackbar, Switch und Progress.",
+        "dialog, accordion, tabs, slider e radioGroup ainda não estão disponíveis no Android": "dialog, accordion, tabs, slider und radioGroup sind auf Android noch nicht verfügbar",
+        "Avatar, badge e breadcrumbs organizam identidade, contagem e contexto.": "Avatar, Badge und Breadcrumbs ordnen Identität, Anzahl und Kontext.",
+        "Agrupe botões e envolva conteúdo em paper.": "Gruppieren Sie Buttons und umgeben Sie Inhalte mit Paper.",
+        "Snackbar e progress comunicam o andamento.": "Snackbar und Progress zeigen den Fortschritt an.",
+        "Snackbar e progress": "Snackbar und Progress",
+        "Switch nativo com nome acessível.": "Nativer Switch mit barrierefreiem Namen.",
         "2": "2",
         "Sino de notificações": "Glocke für Benachrichtigungen",
         "NotificationBell mostra um badge vermelho com a contagem no canto do sino. O número segue o State e o badge some quando ele é zero.": "NotificationBell zeigt ein rotes Badge mit der Anzahl in der Ecke der Glocke. Die Zahl folgt dem State, und das Badge verschwindet, wenn sie null ist.",
@@ -304,6 +311,13 @@
         "⌕": "?"
       },
       "en-US": {
+        "Controla snackbar, switch e progress.": "Controls snackbar, switch and progress.",
+        "dialog, accordion, tabs, slider e radioGroup ainda não estão disponíveis no Android": "dialog, accordion, tabs, slider and radioGroup are not available on Android yet",
+        "Avatar, badge e breadcrumbs organizam identidade, contagem e contexto.": "Avatar, badge and breadcrumbs organize identity, count and context.",
+        "Agrupe botões e envolva conteúdo em paper.": "Group buttons and wrap content in paper.",
+        "Snackbar e progress comunicam o andamento.": "Snackbar and progress report what is happening.",
+        "Snackbar e progress": "Snackbar and progress",
+        "Switch nativo com nome acessível.": "Native switch with an accessible name.",
         "2": "2",
         "Sino de notificações": "Notification bell",
         "NotificationBell mostra um badge vermelho com a contagem no canto do sino. O número segue o State e o badge some quando ele é zero.": "NotificationBell shows a red badge with the count at the corner of the bell. The number follows the State, and the badge hides when it is zero.",
@@ -607,6 +621,13 @@
         "⌕": "?"
       },
       "es-ES": {
+        "Controla snackbar, switch e progress.": "Controla snackbar, switch y progress.",
+        "dialog, accordion, tabs, slider e radioGroup ainda não estão disponíveis no Android": "dialog, accordion, tabs, slider y radioGroup aún no están disponibles en Android",
+        "Avatar, badge e breadcrumbs organizam identidade, contagem e contexto.": "Avatar, badge y breadcrumbs organizan identidad, conteo y contexto.",
+        "Agrupe botões e envolva conteúdo em paper.": "Agrupa botones y envuelve contenido en paper.",
+        "Snackbar e progress comunicam o andamento.": "Snackbar y progress comunican el avance.",
+        "Snackbar e progress": "Snackbar y progress",
+        "Switch nativo com nome acessível.": "Switch nativo con nombre accesible.",
         "2": "2",
         "Sino de notificações": "Campana de notificaciones",
         "NotificationBell mostra um badge vermelho com a contagem no canto do sino. O número segue o State e o badge some quando ele é zero.": "NotificationBell muestra una insignia roja con el conteo en la esquina de la campana. El número sigue al State y la insignia desaparece cuando es cero.",
@@ -910,6 +931,13 @@
         "⌕": "⌕"
       },
       "fr-FR": {
+        "Controla snackbar, switch e progress.": "Contrôle snackbar, switch et progress.",
+        "dialog, accordion, tabs, slider e radioGroup ainda não estão disponíveis no Android": "dialog, accordion, tabs, slider et radioGroup ne sont pas encore disponibles sur Android",
+        "Avatar, badge e breadcrumbs organizam identidade, contagem e contexto.": "Avatar, badge et breadcrumbs organisent l'identité, le compteur et le contexte.",
+        "Agrupe botões e envolva conteúdo em paper.": "Regroupez des boutons et placez du contenu dans paper.",
+        "Snackbar e progress comunicam o andamento.": "Snackbar et progress indiquent l'avancement.",
+        "Snackbar e progress": "Snackbar et progress",
+        "Switch nativo com nome acessível.": "Switch natif avec un nom accessible.",
         "2": "2",
         "Sino de notificações": "Cloche de notifications",
         "NotificationBell mostra um badge vermelho com a contagem no canto do sino. O número segue o State e o badge some quando ele é zero.": "NotificationBell affiche un badge rouge avec le nombre dans le coin de la cloche. Le nombre suit le State, et le badge disparaît quand il vaut zéro.",
@@ -1213,6 +1241,13 @@
         "⌕": "?"
       },
       "ja-JP": {
+        "Controla snackbar, switch e progress.": "snackbar、switch、progress を制御します。",
+        "dialog, accordion, tabs, slider e radioGroup ainda não estão disponíveis no Android": "dialog、accordion、tabs、slider、radioGroup は Android ではまだ利用できません",
+        "Avatar, badge e breadcrumbs organizam identidade, contagem e contexto.": "Avatar、badge、breadcrumbs で識別情報、件数、位置を整理します。",
+        "Agrupe botões e envolva conteúdo em paper.": "ボタンをまとめ、コンテンツを paper で囲みます。",
+        "Snackbar e progress comunicam o andamento.": "Snackbar と progress で進行状況を伝えます。",
+        "Snackbar e progress": "Snackbar と progress",
+        "Switch nativo com nome acessível.": "アクセシブルな名前を持つネイティブの switch です。",
         "2": "2",
         "Sino de notificações": "通知ベル",
         "NotificationBell mostra um badge vermelho com a contagem no canto do sino. O número segue o State e o badge some quando ele é zero.": "NotificationBell はベルの角に件数入りの赤いバッジを表示します。数字は State に追従し、0 のときバッジは非表示になります。",
@@ -1516,6 +1551,13 @@
         "⌕": "????"
       },
       "zh-CN": {
+        "Controla snackbar, switch e progress.": "控制 snackbar、switch 和 progress。",
+        "dialog, accordion, tabs, slider e radioGroup ainda não estão disponíveis no Android": "dialog、accordion、tabs、slider 和 radioGroup 尚不支持 Android",
+        "Avatar, badge e breadcrumbs organizam identidade, contagem e contexto.": "Avatar、badge 和 breadcrumbs 用于组织身份、计数和上下文。",
+        "Agrupe botões e envolva conteúdo em paper.": "将按钮分组，并用 paper 包裹内容。",
+        "Snackbar e progress comunicam o andamento.": "Snackbar 和 progress 用于反馈进度。",
+        "Snackbar e progress": "Snackbar 和 progress",
+        "Switch nativo com nome acessível.": "带无障碍名称的原生 switch。",
         "2": "2",
         "Sino de notificações": "通知铃铛",
         "NotificationBell mostra um badge vermelho com a contagem no canto do sino. O número segue o State e o badge some quando ele é zero.": "NotificationBell 在铃铛角上显示带数量的红色徽标。数字跟随 State，数量为零时徽标隐藏。",
