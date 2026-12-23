@@ -1,0 +1,253 @@
+package disgust.io;
+
+import disgust.icons.Icon;
+import megalodonte.base.components.Component;
+import megalodonte.base.state.State;
+import megalodonte.base.theme.ThemeColors;
+import megalodonte.base.theme.ThemeManager;
+import megalodonte.components.Card;
+import megalodonte.components.ProgressBar;
+import megalodonte.components.Switch;
+import megalodonte.components.Text;
+import megalodonte.components.Button;
+import megalodonte.components.layout_components.Column;
+import megalodonte.components.layout_components.Row;
+import megalodonte.components.layout_components.Stack;
+import megalodonte.props.CardProps;
+import megalodonte.props.ColumnProps;
+import megalodonte.props.RowProps;
+import megalodonte.props.TextProps;
+import megalodonte.Show;
+
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * Material-style compositions for Android, built entirely from native Megalodonte components, with
+ * the same names and signatures as the desktop class.
+ * <p>Colors come from the active Megalodonte theme (primary, success, warning, danger, surface and
+ * text colors) and are read when each component is created, so the theme must be configured
+ * first. Factories validate their text arguments and throw {@link IllegalArgumentException} for
+ * blank labels, so an empty status never reaches the screen.</p>
+ * <p>The desktop {@code dialog}, {@code accordion}, {@code tabs}, {@code slider} and
+ * {@code radioGroup} are not here: Megalodonte Android has no component for them yet.</p>
+ */
+public final class Material {
+    /**
+     * Importance of a message; it selects the accent color: {@code INFO} uses the theme primary color,
+     * {@code SUCCESS} success, {@code WARNING} warning and {@code ERROR} danger.
+     */
+    public enum Severity { INFO, SUCCESS, WARNING, ERROR }
+
+    /**
+     * Static factory; not instantiable.
+     */
+    private Material() {}
+
+    /**
+     * Reads the palette of the current theme.
+     * @return the theme colors
+     * @throws NullPointerException when no Megalodonte theme has been configured
+     */
+    private static ThemeColors colors() {
+        return Objects.requireNonNull(ThemeManager.theme(), "Configure the Megalodonte theme first").colors();
+    }
+
+    /**
+     * Maps a severity to its theme color (see {@link Severity}).
+     * @param severity message importance
+     * @return the hex color of the accent
+     * @throws NullPointerException when {@code severity} is null or no theme is configured
+     */
+    private static String accent(Severity severity) {
+        var palette = colors();
+        return switch (Objects.requireNonNull(severity, "severity")) {
+            case INFO -> palette.primary();
+            case SUCCESS -> palette.success();
+            case WARNING -> palette.warning();
+            case ERROR -> palette.danger();
+        };
+    }
+
+    /**
+     * Creates a non-modal, full-width status message: the severity name in bold (e.g. {@code INFO}),
+     * followed by the message, on the theme surface color with a 1dp border in the accent color,
+     * 6dp radius and 12dp padding. The severity name works as an accessible label, so the meaning
+     * does not rely on color alone.
+     * @param severity importance, which picks the accent color
+     * @param message text of the alert
+     * @return the alert card
+     * @throws IllegalArgumentException when {@code message} is null or blank
+     * @throws NullPointerException when {@code severity} is null
+     */
+    public static Card alert(Severity severity, String message) {
+        if (message == null || message.isBlank()) throw new IllegalArgumentException("message must not be blank");
+        return new Card(new Row(new RowProps().spacingOf(8).fillWidth()).children(
+                new Text(severity.name(), new TextProps().bold().textColor(accent(severity))),
+                // Takes the width left by the severity, so a long message wraps inside the card.
+                new Column(new ColumnProps().fillWidth()).children(
+                        new Text(message, new TextProps().textColor(colors().textPrimary())))),
+                new CardProps().bgColor(colors().surface()).borderColor(accent(severity))
+                        .borderWidth(1).borderRadius(6).paddingAll(12).fillWidth());
+    }
+
+    /**
+     * Creates a small status label, suitable for filters and metadata: a pill (16dp radius, 10dp by
+     * 5dp padding) filled with the accent color, with the text in the surface color.
+     * @param label chip text
+     * @param severity importance, which picks the fill color
+     * @return the chip card
+     * @throws IllegalArgumentException when {@code label} is null or blank
+     * @throws NullPointerException when {@code severity} is null
+     */
+    public static Card chip(String label, Severity severity) {
+        if (label == null || label.isBlank()) throw new IllegalArgumentException("label must not be blank");
+        return new Card(new Text(label, new TextProps().textColor(colors().surface())),
+                new CardProps().bgColor(accent(severity)).borderRadius(16).paddingLeft(10)
+                        .paddingRight(10).paddingTop(5).paddingDown(5));
+    }
+
+    /**
+     * Overlays a numbered marker on the top-right corner of a component, e.g. unread notifications on a
+     * bell icon. The marker is an {@code INFO} chip. Counts above 99 are shown as {@code "99+"} to
+     * keep the badge small; zero or negative counts hide it, returning the content alone in a
+     * {@code Stack}. The count is fixed: build the badge again to change it.
+     * @param content component that receives the marker
+     * @param count number to display
+     * @return a Stack with the content and, when {@code count > 0}, the marker
+     * @throws NullPointerException when {@code content} is null
+     */
+    public static Component badge(Component content, int count) {
+        Objects.requireNonNull(content, "content");
+        var stack = new Stack().children(content);
+        if (count > 0) {
+            var text = count > 99 ? "99+" : Integer.toString(count);
+            stack.childInCorner(chip(text, Severity.INFO), Stack.Corner.TOP_RIGHT, 0);
+        }
+        return stack;
+    }
+
+    /**
+     * Creates a rounded avatar showing a person's initials in bold, upper case, on the theme primary
+     * color.
+     * @param initials one to three characters, e.g. {@code "dg"} (shown as {@code DG})
+     * @return the avatar card
+     * @throws IllegalArgumentException when {@code initials} is null, blank or longer than three
+     * characters
+     */
+    public static Card avatar(String initials) {
+        if (initials == null || initials.isBlank() || initials.length() > 3) {
+            throw new IllegalArgumentException("initials must contain one to three characters");
+        }
+        return new Card(new Text(initials.toUpperCase(),
+                new TextProps().bold().textColor(colors().surface())),
+                new CardProps().bgColor(colors().primary()).borderRadius(24).paddingAll(10));
+    }
+
+    /**
+     * Creates a navigation trail such as {@code Início / Componentes / Material}: labels separated by
+     * slashes, 8dp apart. The last label, the current page, uses the primary text color and the others
+     * the secondary text color. The labels are plain text, not links.
+     * @param labels trail from the root to the current page
+     * @return a Row with the labels and separators
+     * @throws NullPointerException when {@code labels} is null
+     * @throws IllegalArgumentException when the list is empty or a label is null or blank
+     */
+    public static Row breadcrumbs(List<String> labels) {
+        Objects.requireNonNull(labels, "labels");
+        if (labels.isEmpty()) throw new IllegalArgumentException("breadcrumbs requires a label");
+        var row = new Row(new RowProps().spacingOf(8));
+        for (int index = 0; index < labels.size(); index++) {
+            String label = labels.get(index);
+            if (label == null || label.isBlank()) throw new IllegalArgumentException("breadcrumb label is blank");
+            if (index > 0) row.c_child(new Text("/", new TextProps().textColor(colors().textSecondary())));
+            row.c_child(new Text(label, new TextProps().textColor(index == labels.size() - 1
+                    ? colors().textPrimary() : colors().textSecondary())));
+        }
+        return row;
+    }
+
+    /**
+     * Places related buttons side by side, 4dp apart.
+     * @param buttons buttons in display order
+     * @return a Row with the buttons
+     * @throws NullPointerException when {@code buttons} is null
+     * @throws IllegalArgumentException when the list is empty
+     */
+    public static Row buttonGroup(List<Button> buttons) {
+        Objects.requireNonNull(buttons, "buttons");
+        if (buttons.isEmpty()) throw new IllegalArgumentException("buttonGroup requires a button");
+        return new Row(new RowProps().spacingOf(4)).items(buttons);
+    }
+
+    /**
+     * Creates the icon-only action button of a screen. It is currently a regular
+     * {@code ButtonsPack.IconButton}: no floating position, elevation or circular shape is applied.
+     * @param icon icon definition shown on the button
+     * @param accessibleLabel name read by screen readers
+     * @param action action run when the button is activated
+     * @return the button
+     * @throws IllegalArgumentException when {@code accessibleLabel} is null or blank
+     */
+    public static Button floatingActionButton(Icon icon, String accessibleLabel, Runnable action) {
+        return ButtonsPack.IconButton(icon, accessibleLabel, action);
+    }
+
+    /**
+     * Creates a horizontal separator line between sections.
+     * @return the line
+     */
+    public static Component divider() {
+        return new Column(new ColumnProps().height(1).fillWidth().bgColor(colors().border()));
+    }
+
+    /**
+     * Wraps content in a surface: theme surface color, 6dp radius and 16dp padding.
+     * @param content component placed on the surface
+     * @return the card
+     * @throws NullPointerException when {@code content} is null
+     */
+    public static Card paper(Component content) {
+        return new Card(Objects.requireNonNull(content, "content"),
+                new CardProps().bgColor(colors().surface()).borderRadius(6).paddingAll(16));
+    }
+
+    /**
+     * Places a controlled message over the current screen content: while {@code open} is true an
+     * {@link #alert(Severity, String)} appears 16dp from the bottom-left corner of {@code content}.
+     * Wrap the screen (or the area the message belongs to) with it. The alert is created only when it
+     * is shown, so an invalid severity or message is reported then, not when the snackbar is built.
+     * There is no automatic timeout; the caller sets {@code open} back to false.
+     * @param content component the message is laid over
+     * @param open caller-owned visibility flag
+     * @param severity importance of the message
+     * @param message text of the message; must not be blank
+     * @return a Stack with the content and the conditional alert
+     * @throws NullPointerException when {@code content} or {@code open} is null
+     */
+    public static Stack snackbar(Component content, State<Boolean> open, Severity severity, String message) {
+        return new Stack().children(Objects.requireNonNull(content, "content"))
+                .childInCorner(Show.when(Objects.requireNonNull(open, "open"), () -> alert(severity, message)),
+                        Stack.Corner.BOTTOM_LEFT, 16);
+    }
+
+    /**
+     * Creates an on/off switch; same as {@code InputsPack.switchControl} but without the null check.
+     * @param accessibleLabel name read by screen readers
+     * @param selected caller-owned on/off flag
+     * @return the switch
+     */
+    public static Switch switchControl(String accessibleLabel, State<Boolean> selected) {
+        return new Switch(accessibleLabel, selected);
+    }
+
+    /**
+     * Creates a determinate progress bar.
+     * @param percent caller-owned progress from 0 to 100
+     * @return the progress bar
+     * @throws NullPointerException when {@code percent} is null
+     */
+    public static ProgressBar progress(State<Integer> percent) {
+        return new ProgressBar(Objects.requireNonNull(percent, "percent"));
+    }
+}

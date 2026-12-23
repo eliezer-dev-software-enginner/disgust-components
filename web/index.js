@@ -5,7 +5,7 @@ const CATALOGS = {
         "BrazilianInputs.json", "Tooltip.json", "Icons.json", "StatusButton.json"
     ],
     android: [
-        "android/ButtonsPack.json", "android/Inputs.json",
+        "android/ButtonsPack.json", "android/Inputs.json", "android/Material.json",
         "android/Compositions.json", "android/BrazilianInputs.json", "android/Icons.json",
         "android/StatusButton.json"
     ]

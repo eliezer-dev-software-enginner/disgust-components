@@ -1,6 +1,6 @@
 # Material-style components
 
-`disgust.io.Material` provides desktop-native compositions inspired by the
+`disgust.io.Material` provides native compositions inspired by the
 [Material UI component catalog](https://mui.com/material-ui/all-components/).
 It is an API for Megalodonte applications, not a port of React or CSS. Configure
 `ThemeManager` before constructing components. Every returned visual component
@@ -34,6 +34,12 @@ var controls = new Column().children(
     Material.chip("Ready", Material.Severity.SUCCESS)
 );
 ```
+
+On Android, `disgust.io.Material` has the same names and signatures for `alert`,
+`chip`, `badge`, `avatar`, `breadcrumbs`, `buttonGroup`, `floatingActionButton`,
+`divider`, `paper`, `snackbar`, `switchControl` and `progress`. `dialog`,
+`accordion`, `tabs`, `slider` and `radioGroup` are desktop-only until Megalodonte
+Android has those controls.
 
 Autocomplete, rating, transfer lists, data grids, pickers, charts,
 tree views, timeline and advanced overlays are not yet part of this API. They

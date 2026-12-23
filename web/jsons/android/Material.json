@@ -1,0 +1,149 @@
+{
+  "component": "Material",
+  "package": "disgust.io.Material",
+  "description": "Composições nativas de estilo Material construídas com componentes Megalodonte e as cores do tema ativo.",
+  "props": {
+    "state": {
+      "type": "State<T>",
+      "required": false,
+      "description": "Controla snackbar, switch e progress."
+    },
+    "content": {
+      "type": "Component",
+      "required": false,
+      "description": "Conteúdo nativo preservado por superfícies e sobreposições."
+    },
+    "severity": {
+      "enumRef": "Severity",
+      "default": "INFO",
+      "description": "Cor semântica de alertas, chips e snackbar."
+    }
+  },
+  "enums": {
+    "Severity": [
+      {
+        "value": "INFO"
+      },
+      {
+        "value": "SUCCESS"
+      },
+      {
+        "value": "WARNING"
+      },
+      {
+        "value": "ERROR"
+      }
+    ]
+  },
+  "constraints": [
+    "Configure ThemeManager antes de criar as composições",
+    "Alertas e chips exigem texto não vazio",
+    "Avatar aceita de um a três caracteres",
+    "Breadcrumbs e grupos de botões exigem ao menos um item",
+    "dialog, accordion, tabs, slider e radioGroup ainda não estão disponíveis no Android"
+  ],
+  "examples": [
+    {
+      "title": "Status e metadados",
+      "description": "Alertas ocupam a largura disponível; chips apresentam estados compactos.",
+      "preview": [
+        {
+          "control": "alert",
+          "severity": "success",
+          "text": "Alterações salvas"
+        },
+        {
+          "control": "alert",
+          "severity": "warning",
+          "text": "Revise os dados"
+        },
+        {
+          "control": "chip",
+          "severity": "info",
+          "text": "Em análise"
+        },
+        {
+          "control": "chip",
+          "severity": "error",
+          "text": "Bloqueado"
+        }
+      ],
+      "code": "var saved = Material.alert(Severity.SUCCESS, \"Alterações salvas\");\nvar review = Material.alert(Severity.WARNING, \"Revise os dados\");\nvar status = Material.chip(\"Em análise\", Severity.INFO);"
+    },
+    {
+      "title": "Identidade e navegação",
+      "description": "Avatar, badge e breadcrumbs organizam identidade, contagem e contexto.",
+      "preview": [
+        {
+          "control": "avatar",
+          "text": "MD"
+        },
+        {
+          "control": "badge",
+          "text": "UI",
+          "count": 12
+        },
+        {
+          "control": "breadcrumbs",
+          "items": [
+            "Início",
+            "Clientes",
+            "Maria"
+          ]
+        }
+      ],
+      "code": "var avatar = Material.avatar(\"MD\");\nvar notifications = Material.badge(avatar, 12);\nvar path = Material.breadcrumbs(List.of(\"Início\", \"Clientes\", \"Maria\"));"
+    },
+    {
+      "title": "Ações e superfícies",
+      "description": "Agrupe botões e envolva conteúdo em paper.",
+      "preview": [
+        {
+          "text": "Salvar",
+          "variant": "PRIMARY"
+        },
+        {
+          "text": "Cancelar",
+          "variant": "SECONDARY",
+          "style": "OUTLINED"
+        },
+        {
+          "control": "divider"
+        },
+        {
+          "control": "paper",
+          "title": "Resumo do pedido",
+          "text": "3 itens · R$ 480,00"
+        }
+      ],
+      "code": "var actions = Material.buttonGroup(List.of(saveButton, cancelButton));\nvar add = Material.floatingActionButton(AndroidIcon.ADD, \"Adicionar\", this::add);\nvar separator = Material.divider();\nvar surface = Material.paper(summary);"
+    },
+    {
+      "title": "Snackbar e progress",
+      "description": "Snackbar e progress comunicam o andamento.",
+      "preview": [
+        {
+          "control": "snackbar",
+          "text": "Pedido enviado com sucesso"
+        },
+        {
+          "control": "progress",
+          "value": 68
+        }
+      ],
+      "code": "var feedback = Material.snackbar(screen, State.of(true), Severity.SUCCESS, \"Pedido enviado\");\nvar progress = Material.progress(State.of(68));"
+    },
+    {
+      "title": "Controles de formulário",
+      "description": "Switch nativo com nome acessível.",
+      "preview": [
+        {
+          "control": "switch",
+          "label": "Sincronização automática",
+          "checked": true
+        }
+      ],
+      "code": "var automatic = Material.switchControl(\"Sincronização automática\", State.of(true));"
+    }
+  ]
+}
