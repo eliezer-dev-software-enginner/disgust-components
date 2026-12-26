@@ -3,6 +3,7 @@ package disgust.io;
 import disgust.icons.Icon;
 import megalodonte.base.components.Component;
 import megalodonte.base.async.RunnableThrowing;
+import megalodonte.base.state.ReadableState;
 import megalodonte.base.state.State;
 import megalodonte.base.theme.ThemeColors;
 import megalodonte.base.theme.ThemeManager;
@@ -83,12 +84,18 @@ public final class Material {
      * @throws NullPointerException when {@code severity} is null
      */
     public static Card alert(Severity severity, String message) {
+        Objects.requireNonNull(severity);
         if (message == null || message.isBlank()) throw new IllegalArgumentException("message must not be blank");
         return new Card(new Row(new RowProps().spacingOf(8)).children(
                 new Text(severity.name(), new TextProps().bold().textColor(accent(severity))),
                 new Text(message, new TextProps().textColor(colors().textPrimary()))),
                 new CardProps().bgColor(colors().surface()).borderColor(accent(severity))
                         .borderWidth(1).borderRadius(6).paddingAll(12).fillWidth());
+    }
+
+    public static Card alert(Severity severity, ReadableState<String> messageState) {
+        Objects.requireNonNull(messageState);
+        return alert(severity, messageState.get());
     }
 
     /**
