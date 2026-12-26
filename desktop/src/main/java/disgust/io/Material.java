@@ -94,8 +94,15 @@ public final class Material {
     }
 
     public static Card alert(Severity severity, ReadableState<String> messageState) {
+        Objects.requireNonNull(severity);
         Objects.requireNonNull(messageState);
-        return alert(severity, messageState.get());
+        String message = messageState.get();
+        if (message == null || message.isBlank()) throw new IllegalArgumentException("message must not be blank");
+        return new Card(new Row(new RowProps().spacingOf(8)).children(
+                new Text(severity.name(), new TextProps().bold().textColor(accent(severity))),
+                new Text(messageState, new TextProps().textColor(colors().textPrimary()))),
+                new CardProps().bgColor(colors().surface()).borderColor(accent(severity))
+                        .borderWidth(1).borderRadius(6).paddingAll(12).fillWidth());
     }
 
     /**
