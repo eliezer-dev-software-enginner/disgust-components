@@ -105,6 +105,18 @@ public final class Material {
                         .borderWidth(1).borderRadius(6).paddingAll(12).fillWidth());
     }
 
+    public static Card alert(Severity severity,String title, ReadableState<String> messageState) {
+        Objects.requireNonNull(severity);
+        Objects.requireNonNull(messageState);
+        String message = messageState.get();
+        if (message == null || message.isBlank()) throw new IllegalArgumentException("message must not be blank");
+        return new Card(new Row(new RowProps().spacingOf(8)).children(
+                new Text(title, new TextProps().bold().textColor(accent(severity))),
+                new Text(messageState, new TextProps().textColor(colors().textPrimary()))),
+                new CardProps().bgColor(colors().surface()).borderColor(accent(severity))
+                        .borderWidth(1).borderRadius(6).paddingAll(12).fillWidth());
+    }
+
     /**
      * Creates a small status label, suitable for filters and metadata: a pill (16px radius, 10px by
      * 5px padding) filled with the accent color, with the text in the surface color.
