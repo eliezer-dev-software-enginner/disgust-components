@@ -1,32 +1,27 @@
 package disgust.io;
 
 import disgust.icons.Icon;
-import megalodonte.base.components.Component;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
+import megalodonte.Show;
+import megalodonte.base.UI;
 import megalodonte.base.async.RunnableThrowing;
+import megalodonte.base.components.Component;
 import megalodonte.base.state.ReadableState;
 import megalodonte.base.state.State;
+import megalodonte.base.state.SubscriptionScope;
 import megalodonte.base.theme.ThemeColors;
 import megalodonte.base.theme.ThemeManager;
-import megalodonte.components.Accordion;
-import megalodonte.components.Card;
-import megalodonte.components.LineHorizontal;
-import megalodonte.components.Modal;
-import megalodonte.components.ProgressBar;
-import megalodonte.components.RadioGroup;
-import megalodonte.components.Slider;
-import megalodonte.components.Switch;
-import megalodonte.components.Tabs;
-import megalodonte.components.Text;
-import megalodonte.components.Button;
+import megalodonte.components.*;
 import megalodonte.components.layout_components.Row;
 import megalodonte.components.layout_components.Stack;
 import megalodonte.props.CardProps;
 import megalodonte.props.RowProps;
 import megalodonte.props.TextProps;
-import megalodonte.Show;
 
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * Material-style compositions built entirely from native Megalodonte components.
@@ -264,6 +259,164 @@ public final class Material {
     public static Stack snackbar(Component content, State<Boolean> open, Severity severity, String message) {
         return new Stack().children(Objects.requireNonNull(content, "content"))
                 .childInCorner(Show.when(Objects.requireNonNull(open, "open"), () -> alert(severity, message)),
+                        Stack.Corner.BOTTOM_LEFT, 16);
+    }
+
+    /**
+     * Places a controlled message over the current screen content: while {@code open} is true an
+     * {@link #alert(Severity, String)} appears 16px from the bottom-left corner of {@code content}.
+     * Wrap the screen (or the area the message belongs to) with it. The alert is created only when it
+     * is shown, so an invalid severity or message is reported then, not when the snackbar is built.
+     * There is no automatic timeout; the caller sets {@code open} back to false.
+     * @param content component the message is laid over
+     * @param open caller-owned visibility flag
+     * @param severity importance of the message
+     * @param message text of the message; must not be blank
+     * @return a Stack with the content and the conditional alert
+     * @throws NullPointerException when {@code content} or {@code open} is null
+     */
+    public static Stack snackbar(Component content, State<Boolean> open, Severity severity, ReadableState<String> message) {
+        return new Stack().children(Objects.requireNonNull(content, "content"))
+                .childInCorner(Show.when(Objects.requireNonNull(open, "open"), () -> alert(severity, message)),
+                        Stack.Corner.BOTTOM_LEFT, 16);
+    }
+
+    /**
+     * Places a controlled message over the current screen content: while {@code open} is true an
+     * {@link #alert(Severity, String)} appears 16px from the bottom-left corner of {@code content}.
+     * Wrap the screen (or the area the message belongs to) with it. The alert is created only when it
+     * is shown, so an invalid severity or message is reported then, not when the snackbar is built.
+     * There is no automatic timeout; the caller sets {@code open} back to false.
+     * @param content component the message is laid over
+     * @param open caller-owned visibility flag
+     * @param severity importance of the message
+     * @param message text of the message; must not be blank
+     * @param durationMillis duration of the alert
+     * @return a Stack with the content and the conditional alert
+     * @throws NullPointerException when {@code content} or {@code open} is null
+     */
+    public static Stack snackbar(Component content, State<Boolean> open, Severity severity,
+                                 String message, long durationMillis) {
+        Objects.requireNonNull(content, "content");
+        Objects.requireNonNull(open, "open");
+        State<Boolean> state = Objects.requireNonNull(open, "open");
+
+        if (durationMillis <= 0) {
+            return snackbar(content, state, severity, message);
+        }
+
+        AtomicReference<PauseTransition> timerRef = new AtomicReference<>();
+
+        Runnable cancelTimer = () -> {
+            PauseTransition current = timerRef.getAndSet(null);
+            if (current != null) {
+                current.stop();
+            }
+        };
+
+        Runnable scheduleDismiss = () -> UI.runOnUi(() -> {
+            cancelTimer.run();
+            PauseTransition timer = new PauseTransition(Duration.millis(durationMillis));
+            timer.setOnFinished(e -> {
+                timerRef.compareAndSet(timer, null);
+                state.set(false);
+            });
+            timerRef.set(timer);
+            timer.playFromStart();
+        });
+
+        try {
+            SubscriptionScope.onClose(cancelTimer);
+        } catch (RuntimeException ignored) {
+            // Fora de um escopo de renderização ativo
+        }
+
+        state.subscribe(isOpen -> {
+            if (Boolean.TRUE.equals(isOpen)) {
+                scheduleDismiss.run();
+            } else {
+                UI.runOnUi(cancelTimer);
+            }
+        });
+
+        // Dispara o timer já na montagem se o state inicial vier true
+        if (Boolean.TRUE.equals(state.get())) {
+            scheduleDismiss.run();
+        }
+
+        return new Stack().children(content)
+                .childInCorner(Show.when(state, () -> alert(severity, message)),
+                        Stack.Corner.BOTTOM_LEFT, 16);
+    }
+
+    /**
+     * Places a controlled message over the current screen content: while {@code open} is true an
+     * {@link #alert(Severity, String)} appears 16px from the bottom-left corner of {@code content}.
+     * Wrap the screen (or the area the message belongs to) with it. The alert is created only when it
+     * is shown, so an invalid severity or message is reported then, not when the snackbar is built.
+     * There is no automatic timeout; the caller sets {@code open} back to false.
+     * @param content component the message is laid over
+     * @param open caller-owned visibility flag
+     * @param severity importance of the message
+     * @param message text of the message; must not be blank
+     * @param durationMillis duration of the alert
+     * @return a Stack with the content and the conditional alert
+     * @throws NullPointerException when {@code content} or {@code open} is null
+     */
+    public static Stack snackbar(Component content, State<Boolean> open, Severity severity,
+                                 ReadableState<String> message, long durationMillis) {
+        Objects.requireNonNull(content, "content");
+        Objects.requireNonNull(open, "open");
+        Objects.requireNonNull(message, "message");
+        Objects.requireNonNull(message.get(), "message content");
+
+        State<Boolean> state = Objects.requireNonNull(open, "open");
+
+        if (durationMillis <= 0) {
+            return snackbar(content, state, severity, message);
+        }
+
+        AtomicReference<PauseTransition> timerRef = new AtomicReference<>();
+
+        Runnable cancelTimer = () -> {
+            PauseTransition current = timerRef.getAndSet(null);
+            if (current != null) {
+                current.stop();
+            }
+        };
+
+        Runnable scheduleDismiss = () -> UI.runOnUi(() -> {
+            cancelTimer.run();
+            PauseTransition timer = new PauseTransition(Duration.millis(durationMillis));
+            timer.setOnFinished(e -> {
+                timerRef.compareAndSet(timer, null);
+                state.set(false);
+            });
+            timerRef.set(timer);
+            timer.playFromStart();
+        });
+
+        try {
+            SubscriptionScope.onClose(cancelTimer);
+        } catch (RuntimeException ignored) {
+            // Fora de um escopo de renderização ativo
+        }
+
+        state.subscribe(isOpen -> {
+            if (Boolean.TRUE.equals(isOpen)) {
+                scheduleDismiss.run();
+            } else {
+                UI.runOnUi(cancelTimer);
+            }
+        });
+
+        // Dispara o timer já na montagem se o state inicial vier true
+        if (Boolean.TRUE.equals(state.get())) {
+            scheduleDismiss.run();
+        }
+
+        return new Stack().children(content)
+                .childInCorner(Show.when(state, () -> alert(severity, message)),
                         Stack.Corner.BOTTOM_LEFT, 16);
     }
 
