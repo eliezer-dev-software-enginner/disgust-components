@@ -1,6 +1,15 @@
 (function (root) {
     const translations = {
       "de-DE": {
+        "Texto do componente. Com State ou ReadableState, a tela acompanha cada mudança.": "Text der Komponente. Mit State oder ReadableState folgt die Anzeige jeder Änderung.",
+        "Tempo do snackbar na tela, em milissegundos. Zero ou menos desativa o fechamento automático.": "Anzeigedauer der Snackbar in Millisekunden. Null oder weniger schaltet das automatische Schließen ab.",
+        "Com ReadableState, só o valor inicial é validado; não deixe o texto vazio depois": "Mit ReadableState wird nur der Anfangswert geprüft; lassen Sie den Text später nicht leer",
+        "Textos reativos": "Reaktive Texte",
+        "Os componentes com texto aceitam ReadableState<String>; o contador do badge aceita ReadableState<Integer>.": "Komponenten mit Text akzeptieren ReadableState<String>; der Zähler des Badge akzeptiert ReadableState<Integer>.",
+        "Snackbar com tempo": "Snackbar mit Zeitlimit",
+        "Fecha sozinho após o tempo informado e volta o State para false.": "Schließt sich nach der angegebenen Zeit selbst und setzt den State auf false zurück.",
+        "Sincronizando 3 de 10": "Synchronisierung 3 von 10",
+        "Pedidos (3)": "Bestellungen (3)",
         "Controla snackbar, switch e progress.": "Steuert Snackbar, Switch und Progress.",
         "dialog, accordion, tabs, slider e radioGroup ainda não estão disponíveis no Android": "dialog, accordion, tabs, slider und radioGroup sind auf Android noch nicht verfügbar",
         "Avatar, badge e breadcrumbs organizam identidade, contagem e contexto.": "Avatar, Badge und Breadcrumbs ordnen Identität, Anzahl und Kontext.",
@@ -311,6 +320,15 @@
         "⌕": "?"
       },
       "en-US": {
+        "Texto do componente. Com State ou ReadableState, a tela acompanha cada mudança.": "Component text. With State or ReadableState, the screen follows every change.",
+        "Tempo do snackbar na tela, em milissegundos. Zero ou menos desativa o fechamento automático.": "Time the snackbar stays on screen, in milliseconds. Zero or less turns off automatic closing.",
+        "Com ReadableState, só o valor inicial é validado; não deixe o texto vazio depois": "With ReadableState, only the initial value is validated; do not leave the text empty later",
+        "Textos reativos": "Reactive texts",
+        "Os componentes com texto aceitam ReadableState<String>; o contador do badge aceita ReadableState<Integer>.": "Components with text accept ReadableState<String>; the badge counter accepts ReadableState<Integer>.",
+        "Snackbar com tempo": "Timed snackbar",
+        "Fecha sozinho após o tempo informado e volta o State para false.": "Closes by itself after the given time and sets the State back to false.",
+        "Sincronizando 3 de 10": "Syncing 3 of 10",
+        "Pedidos (3)": "Orders (3)",
         "Controla snackbar, switch e progress.": "Controls snackbar, switch and progress.",
         "dialog, accordion, tabs, slider e radioGroup ainda não estão disponíveis no Android": "dialog, accordion, tabs, slider and radioGroup are not available on Android yet",
         "Avatar, badge e breadcrumbs organizam identidade, contagem e contexto.": "Avatar, badge and breadcrumbs organize identity, count and context.",
@@ -621,6 +639,15 @@
         "⌕": "?"
       },
       "es-ES": {
+        "Texto do componente. Com State ou ReadableState, a tela acompanha cada mudança.": "Texto del componente. Con State o ReadableState, la pantalla sigue cada cambio.",
+        "Tempo do snackbar na tela, em milissegundos. Zero ou menos desativa o fechamento automático.": "Tiempo del snackbar en pantalla, en milisegundos. Cero o menos desactiva el cierre automático.",
+        "Com ReadableState, só o valor inicial é validado; não deixe o texto vazio depois": "Con ReadableState, solo se valida el valor inicial; no dejes el texto vacío después",
+        "Textos reativos": "Textos reactivos",
+        "Os componentes com texto aceitam ReadableState<String>; o contador do badge aceita ReadableState<Integer>.": "Los componentes con texto aceptan ReadableState<String>; el contador del badge acepta ReadableState<Integer>.",
+        "Snackbar com tempo": "Snackbar con tiempo",
+        "Fecha sozinho após o tempo informado e volta o State para false.": "Se cierra solo tras el tiempo indicado y devuelve el State a false.",
+        "Sincronizando 3 de 10": "Sincronizando 3 de 10",
+        "Pedidos (3)": "Pedidos (3)",
         "Controla snackbar, switch e progress.": "Controla snackbar, switch y progress.",
         "dialog, accordion, tabs, slider e radioGroup ainda não estão disponíveis no Android": "dialog, accordion, tabs, slider y radioGroup aún no están disponibles en Android",
         "Avatar, badge e breadcrumbs organizam identidade, contagem e contexto.": "Avatar, badge y breadcrumbs organizan identidad, conteo y contexto.",
@@ -931,6 +958,15 @@
         "⌕": "⌕"
       },
       "fr-FR": {
+        "Texto do componente. Com State ou ReadableState, a tela acompanha cada mudança.": "Texte du composant. Avec State ou ReadableState, l'écran suit chaque changement.",
+        "Tempo do snackbar na tela, em milissegundos. Zero ou menos desativa o fechamento automático.": "Durée d'affichage du snackbar, en millisecondes. Zéro ou moins désactive la fermeture automatique.",
+        "Com ReadableState, só o valor inicial é validado; não deixe o texto vazio depois": "Avec ReadableState, seule la valeur initiale est validée ; ne laissez pas le texte vide ensuite",
+        "Textos reativos": "Textes réactifs",
+        "Os componentes com texto aceitam ReadableState<String>; o contador do badge aceita ReadableState<Integer>.": "Les composants avec texte acceptent ReadableState<String> ; le compteur du badge accepte ReadableState<Integer>.",
+        "Snackbar com tempo": "Snackbar temporisé",
+        "Fecha sozinho após o tempo informado e volta o State para false.": "Se ferme seul après la durée indiquée et remet le State à false.",
+        "Sincronizando 3 de 10": "Synchronisation 3 sur 10",
+        "Pedidos (3)": "Commandes (3)",
         "Controla snackbar, switch e progress.": "Contrôle snackbar, switch et progress.",
         "dialog, accordion, tabs, slider e radioGroup ainda não estão disponíveis no Android": "dialog, accordion, tabs, slider et radioGroup ne sont pas encore disponibles sur Android",
         "Avatar, badge e breadcrumbs organizam identidade, contagem e contexto.": "Avatar, badge et breadcrumbs organisent l'identité, le compteur et le contexte.",
@@ -1241,6 +1277,15 @@
         "⌕": "?"
       },
       "ja-JP": {
+        "Texto do componente. Com State ou ReadableState, a tela acompanha cada mudança.": "コンポーネントのテキスト。State または ReadableState を渡すと、変更が画面に反映されます。",
+        "Tempo do snackbar na tela, em milissegundos. Zero ou menos desativa o fechamento automático.": "snackbar の表示時間（ミリ秒）。0 以下で自動的に閉じなくなります。",
+        "Com ReadableState, só o valor inicial é validado; não deixe o texto vazio depois": "ReadableState では初期値だけが検証されます。その後もテキストを空にしないでください",
+        "Textos reativos": "リアクティブなテキスト",
+        "Os componentes com texto aceitam ReadableState<String>; o contador do badge aceita ReadableState<Integer>.": "テキストを持つコンポーネントは ReadableState<String> を、badge の件数は ReadableState<Integer> を受け取ります。",
+        "Snackbar com tempo": "時間制限付き snackbar",
+        "Fecha sozinho após o tempo informado e volta o State para false.": "指定した時間が過ぎると自動で閉じ、State を false に戻します。",
+        "Sincronizando 3 de 10": "同期中 3/10",
+        "Pedidos (3)": "注文 (3)",
         "Controla snackbar, switch e progress.": "snackbar、switch、progress を制御します。",
         "dialog, accordion, tabs, slider e radioGroup ainda não estão disponíveis no Android": "dialog、accordion、tabs、slider、radioGroup は Android ではまだ利用できません",
         "Avatar, badge e breadcrumbs organizam identidade, contagem e contexto.": "Avatar、badge、breadcrumbs で識別情報、件数、位置を整理します。",
@@ -1551,6 +1596,15 @@
         "⌕": "????"
       },
       "zh-CN": {
+        "Texto do componente. Com State ou ReadableState, a tela acompanha cada mudança.": "组件文本。使用 State 或 ReadableState 时，界面会随每次更改而更新。",
+        "Tempo do snackbar na tela, em milissegundos. Zero ou menos desativa o fechamento automático.": "snackbar 在屏幕上停留的时间（毫秒）。零或更小的值会关闭自动消失。",
+        "Com ReadableState, só o valor inicial é validado; não deixe o texto vazio depois": "使用 ReadableState 时只验证初始值；之后不要让文本为空",
+        "Textos reativos": "响应式文本",
+        "Os componentes com texto aceitam ReadableState<String>; o contador do badge aceita ReadableState<Integer>.": "带文本的组件接受 ReadableState<String>；badge 的计数接受 ReadableState<Integer>。",
+        "Snackbar com tempo": "定时 snackbar",
+        "Fecha sozinho após o tempo informado e volta o State para false.": "在指定时间后自动关闭，并将 State 恢复为 false。",
+        "Sincronizando 3 de 10": "正在同步 3/10",
+        "Pedidos (3)": "订单 (3)",
         "Controla snackbar, switch e progress.": "控制 snackbar、switch 和 progress。",
         "dialog, accordion, tabs, slider e radioGroup ainda não estão disponíveis no Android": "dialog、accordion、tabs、slider 和 radioGroup 尚不支持 Android",
         "Avatar, badge e breadcrumbs organizam identidade, contagem e contexto.": "Avatar、badge 和 breadcrumbs 用于组织身份、计数和上下文。",

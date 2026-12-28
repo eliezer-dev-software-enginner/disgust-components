@@ -5,16 +5,24 @@
   "props": {
     "state": {"type":"State<T>","required":false,"description":"Controla dialog, snackbar, accordion, tabs, switch, slider, radio e progress."},
     "content": {"type":"Component","required":false,"description":"Conteúdo nativo preservado por superfícies e sobreposições."},
-    "severity": {"enumRef":"Severity","default":"INFO","description":"Cor semântica de alertas, chips e snackbar."}
+    "severity": {"enumRef":"Severity","default":"INFO","description":"Cor semântica de alertas, chips e snackbar."},
+    "text": {"type":"String | ReadableState<String>","required":false,"description":"Texto do componente. Com State ou ReadableState, a tela acompanha cada mudança."},
+    "durationMillis": {"type":"long","required":false,"description":"Tempo do snackbar na tela, em milissegundos. Zero ou menos desativa o fechamento automático."}
   },
   "enums": {"Severity":[{"value":"INFO"},{"value":"SUCCESS"},{"value":"WARNING"},{"value":"ERROR"}]},
-  "constraints": ["Configure ThemeManager antes de criar as composições","Alertas e chips exigem texto não vazio","Avatar aceita de um a três caracteres","Breadcrumbs e grupos de botões exigem ao menos um item"],
+  "constraints": ["Configure ThemeManager antes de criar as composições","Alertas e chips exigem texto não vazio","Avatar aceita de um a três caracteres","Breadcrumbs e grupos de botões exigem ao menos um item","Com ReadableState, só o valor inicial é validado; não deixe o texto vazio depois"],
   "examples": [
     {
       "title":"Status e metadados",
       "description":"Alertas ocupam a largura disponível; chips apresentam estados compactos.",
       "preview":[{"control":"alert","severity":"success","text":"Alterações salvas"},{"control":"alert","severity":"warning","text":"Revise os dados"},{"control":"chip","severity":"info","text":"Em análise"},{"control":"chip","severity":"error","text":"Bloqueado"}],
       "code":"var saved = Material.alert(Severity.SUCCESS, \"Alterações salvas\");\nvar review = Material.alert(Severity.WARNING, \"Revise os dados\");\nvar status = Material.chip(\"Em análise\", Severity.INFO);"
+    },
+    {
+      "title":"Textos reativos",
+      "description":"Os componentes com texto aceitam ReadableState<String>; o contador do badge aceita ReadableState<Integer>.",
+      "preview":[{"control":"alert","severity":"info","text":"Sincronizando 3 de 10"},{"control":"chip","severity":"info","text":"Sincronizando 3 de 10"},{"control":"badge","text":"MD","count":3},{"control":"breadcrumbs","items":["Início","Pedidos (3)"]},{"control":"tabs","items":["Pedidos (3)","Clientes"],"selected":0}],
+      "code":"var status = State.of(\"Sincronizando 3 de 10\");\nvar orders = State.of(3);\n\nvar alert = Material.alert(Severity.INFO, status);\nvar chip = Material.chip(status, Severity.INFO);\nvar badge = Material.badge(Material.avatar(\"MD\"), orders);\nvar path = Material.breadcrumbs(State.of(\"Início\"), orders.map(total -> \"Pedidos (\" + total + \")\"));\nvar tabs = Material.tabs(State.of(0),\n        new Material.TabPage(orders.map(total -> \"Pedidos (\" + total + \")\"), ordersPanel),\n        new Material.TabPage(State.of(\"Clientes\"), clientsPanel));\n\nstatus.set(\"Sincronizando 4 de 10\"); // todos acompanham"
     },
     {
       "title":"Identidade e navegação",
@@ -33,6 +41,12 @@
       "description":"Accordion controla conteúdo recolhível; snackbar e progress comunicam o andamento.",
       "preview":[{"control":"accordion","title":"Detalhes técnicos","text":"Conteúdo controlado por State<Boolean>."},{"control":"snackbar","text":"Pedido enviado com sucesso"},{"control":"progress","value":68}],
       "code":"var accordion = Material.accordion(\"Detalhes técnicos\", details, State.of(true));\nvar feedback = Material.snackbar(screen, State.of(true), Severity.SUCCESS, \"Pedido enviado\");\nvar progress = Material.progress(State.of(68));"
+    },
+    {
+      "title":"Snackbar com tempo",
+      "description":"Fecha sozinho após o tempo informado e volta o State para false.",
+      "preview":[{"control":"snackbar","text":"Pedido enviado com sucesso"}],
+      "code":"var open = State.of(false);\nvar message = State.of(\"\");\nvar screen = Material.snackbar(content, open, Severity.SUCCESS, message, 3000);\n\nmessage.set(\"Pedido enviado com sucesso\");\nopen.set(true); // some depois de 3 segundos"
     },
     {
       "title":"Controles de formulário",
