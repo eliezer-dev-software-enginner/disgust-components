@@ -1,0 +1,82 @@
+{
+  "component": "Carousel",
+  "package": "disgust.io.Carousel",
+  "description": "Sequência de imagens com texto e indicadores, trocada por arraste.",
+  "props": {
+    "slides": {
+      "type": "List<Carousel.Slide>",
+      "required": true,
+      "description": "Slides na ordem de exibição; ao menos um."
+    },
+    "current": {
+      "type": "State<Integer>",
+      "required": true,
+      "description": "Índice do slide visível, guardado em um campo da tela."
+    },
+    "imageSize": {
+      "type": "double, double",
+      "required": false,
+      "description": "Largura e altura da imagem em dp; o padrão é 300 x 300."
+    },
+    "autoPlayMillis": {
+      "type": "long",
+      "required": false,
+      "description": "Tempo de cada slide em milissegundos; zero ou menos desliga o avanço automático."
+    },
+    "activeColor": {
+      "type": "String",
+      "required": false,
+      "description": "Cor do indicador do slide atual; o padrão é a cor primária do tema."
+    },
+    "inactiveColor": {
+      "type": "String",
+      "required": false,
+      "description": "Cor dos demais indicadores; o padrão é a cor de borda do tema."
+    },
+    "navigationButtons": {
+      "type": "String, String",
+      "required": false,
+      "description": "Nomes dos botões anterior e próximo; sem eles, os botões não aparecem."
+    }
+  },
+  "constraints": [
+    "O arraste para no primeiro e no último slide; o avanço automático volta ao primeiro",
+    "O avanço automático só funciona enquanto a tela exibe o componente",
+    "Use navigationButtons quando a troca não puder depender do arraste"
+  ],
+  "examples": [
+    {
+      "title": "Apresentação do aplicativo",
+      "description": "Avança a cada 4 segundos e aceita arraste.",
+      "preview": [
+        {
+          "control": "carousel",
+          "text": "Tudo pronto para começar",
+          "count": 3,
+          "selected": 0
+        }
+      ],
+      "code": "private final State<Integer> slide = State.of(0);\n\nvar carousel = Carousel.of(List.of(\n        new Carousel.Slide(\"welcome.png\", \"Tudo pronto para começar\"),\n        new Carousel.Slide(\"sync.png\", \"Sincronize seus dados\"),\n        new Carousel.Slide(\"done.png\", \"Acompanhe cada operação\")),\n    slide, new Carousel.Props()\n        .imageSize(320, 350)\n        .autoPlayMillis(4000)\n        .navigationButtons(\"Anterior\", \"Próximo\"));"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "of",
+      "overloads": [
+        {
+          "params": [
+            "slides: List<Carousel.Slide>",
+            "current: State<Integer>"
+          ]
+        },
+        {
+          "params": [
+            "slides: List<Carousel.Slide>",
+            "current: State<Integer>",
+            "props: Carousel.Props"
+          ]
+        }
+      ]
+    }
+  ]
+}

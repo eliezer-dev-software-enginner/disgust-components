@@ -7,7 +7,7 @@ const CATALOGS = {
     android: [
         "android/ButtonsPack.json", "android/Inputs.json", "android/Material.json",
         "android/Compositions.json", "android/BrazilianInputs.json", "android/Icons.json",
-        "android/StatusButton.json"
+        "android/StatusButton.json", "android/Carousel.json"
     ]
 };
 
@@ -244,6 +244,8 @@ function renderPreviewInput(item) {
             return `<div class="preview-menu-item"><iconify-icon icon="feather:${item.icon || "box"}"></iconify-icon><span>${escapeHtml(tc(item.label))}</span></div>`;
         case "status-button":
             return `<span class="preview-status-button"><button class="preview-btn btn-size-medium btn-style-outlined">${escapeHtml(tc(item.text))}</button><span class="preview-status-dot" aria-hidden="true"></span></span>`;
+        case "carousel":
+            return `<div class="preview-carousel"><div class="preview-carousel-image" aria-hidden="true">▧</div><span>${escapeHtml(tc(item.text))}</span><div class="preview-carousel-bars" aria-hidden="true">${Array.from({ length: item.count }, (_, index) => `<i class="${index === (item.selected || 0) ? "active" : ""}"></i>`).join("")}</div></div>`;
         case "bell":
             return `<span class="preview-bell"><span class="preview-bell-circle"><iconify-icon icon="feather:bell"></iconify-icon></span>${Number(item.value) > 0 ? `<b class="preview-bell-badge">${escapeHtml(String(item.value))}</b>` : ""}</span>`;
         case "icon-grid":

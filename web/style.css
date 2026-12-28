@@ -385,6 +385,12 @@ td code, .inline-code {
     flex: 1 1 100%;
 }
 
+.preview-carousel { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 220px; text-align: center; }
+.preview-carousel-image { display: grid; place-items: center; width: 160px; height: 160px; border: 1px solid var(--border); color: var(--text-secondary); font-size: 48px; }
+.preview-carousel-bars { display: flex; gap: 6px; }
+.preview-carousel-bars i { width: 16px; height: 6px; border-radius: 3px; background: var(--border); }
+.preview-carousel-bars i.active { width: 24px; background: var(--primary); }
+
 .preview-status-button { position: relative; display: inline-flex; }
 .preview-status-button button { border: 1px solid var(--primary); color: var(--primary); background: transparent; }
 .preview-status-dot { position: absolute; top: 2px; right: 2px; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); pointer-events: none; }
