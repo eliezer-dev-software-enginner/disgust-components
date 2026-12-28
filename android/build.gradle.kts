@@ -26,6 +26,9 @@ dependencies {
     implementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner.pack-utilities:pack-formatters:v1.0.2"
         else "pack.utilities:pack-formatters:1.0.0")
 
+    // Android API stubs for android.os.Handler; the device provides the real classes.
+    compileOnly("com.google.android:android:4.1.1.4") { isTransitive = false }
+
     testImplementation(if (jitpackBuild) "com.github.eliezer-dev-software-enginner:megalodonte-theme:0.0.1"
         else "megalodonte:megalodonte-theme:1.0.0-beta")
     testImplementation(platform("org.junit:junit-bom:5.10.0"))

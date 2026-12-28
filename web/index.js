@@ -124,7 +124,9 @@ function parseRoute() {
 function selectPlatform(platform) {
     activePlatform = platform;
     rebuildNav();
-    render(Object.keys(components[platform])[0]);
+    // Keeps the open component when the other platform documents it too.
+    render(components[platform][activeComponent]
+        ? activeComponent : Object.keys(components[platform])[0]);
 }
 
 function rebuildNav() {
@@ -352,7 +354,7 @@ function renderPropsTable(data) {
     const rows = Object.entries(data.props).map(([name, p]) => `
         <tr>
             <td><code>${name}</code>${p.required ? `<span class="badge badge-required">${t("required")}</span>` : ""}</td>
-            <td><code>${p.enumRef || p.type}</code></td>
+            <td><code>${escapeHtml(p.enumRef || p.type)}</code></td>
             <td>${p.default !== undefined ? `<code>${p.default}</code>` : "—"}</td>
             <td>${escapeHtml(tc(p.description))}</td>
         </tr>

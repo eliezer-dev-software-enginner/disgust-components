@@ -188,4 +188,71 @@ class IconsAndTooltipTest {
             assertThrows(IllegalArgumentException.class, () -> Material.avatar(""));
         });
     }
+
+    @Test
+    void materialTextsFollowStates() throws Exception {
+        onFx(() -> {
+            var text = State.of("Um");
+            var initials = State.of("ab");
+            var count = State.of(0);
+            var alert = Material.alert(Material.Severity.INFO, "Aviso", text).getJavaFxNode();
+            var chip = Material.chip(text, Material.Severity.INFO).getJavaFxNode();
+            var avatar = Material.avatar(initials).getJavaFxNode();
+            var crumbs = Material.breadcrumbs(State.of("Home"), text).getJavaFxNode();
+            var badge = Material.badge(new megalodonte.components.Text("x"), count).getJavaFxNode();
+            var body = new megalodonte.components.Text("Body");
+            var accordion = (javafx.scene.control.TitledPane)
+                    Material.accordion(text, body, State.of(false)).getJavaFxNode();
+            var tabs = (javafx.scene.control.TabPane) Material.tabs(State.of(0),
+                    new Material.TabPage(text, new megalodonte.components.Text("Page"))).getJavaFxNode();
+            var toggle = (javafx.scene.control.ToggleButton)
+                    Material.switchControl(text, State.of(true)).getJavaFxNode();
+            var radio = Material.radioGroup(text, java.util.List.of(
+                    new megalodonte.components.RadioGroup.Option("a", "A")), State.of("a")).getJavaFxNode();
+            var action = Material.floatingActionButton((size, color) -> new megalodonte.components.Text("+"),
+                    text, () -> { }).getJavaFxNode();
+            assertEquals(java.util.List.of("x"), texts(badge));
+
+            text.set("Dois");
+            initials.set("cd");
+            count.set(120);
+            assertEquals(java.util.List.of("Aviso", "Dois"), texts(alert));
+            assertEquals(java.util.List.of("Dois"), texts(chip));
+            assertEquals(java.util.List.of("CD"), texts(avatar));
+            assertEquals(java.util.List.of("Home", "/", "Dois"), texts(crumbs));
+            assertEquals(java.util.List.of("x", "99+"), texts(badge));
+            assertEquals("Dois", accordion.getText());
+            assertEquals("Dois", tabs.getTabs().get(0).getText());
+            assertEquals("Dois", toggle.getText());
+            assertEquals("Dois", toggle.getAccessibleText());
+            assertEquals("Dois", radio.getAccessibleText());
+            assertEquals("Dois", action.getAccessibleText());
+
+            var blank = State.of("");
+            assertThrows(IllegalArgumentException.class, () -> Material.chip(blank, Material.Severity.INFO));
+            assertThrows(IllegalArgumentException.class, () -> Material.accordion(blank, body, State.of(false)));
+            assertThrows(IllegalArgumentException.class, () -> new Material.TabPage(blank, body));
+            assertThrows(IllegalArgumentException.class, () -> Material.breadcrumbs());
+        });
+    }
+
+    @Test
+    void snackbarClosesItselfAfterTheDuration() throws Exception {
+        var open = State.of(false);
+        var closed = new CountDownLatch(1);
+        onFx(() -> {
+            Material.snackbar(new megalodonte.components.Text("Screen"), open, Material.Severity.INFO,
+                    State.of("Saved"), 100);
+            open.set(true);
+            open.subscribe(value -> { if (!value) closed.countDown(); });
+        });
+        assertTrue(closed.await(5, TimeUnit.SECONDS));
+    }
+
+    private static java.util.List<String> texts(javafx.scene.Node node) {
+        if (node instanceof javafx.scene.text.Text text) return java.util.List.of(text.getText());
+        if (node instanceof javafx.scene.Parent parent) return parent.getChildrenUnmodifiable().stream()
+                .filter(javafx.scene.Node::isVisible).flatMap(child -> texts(child).stream()).toList();
+        return java.util.List.of();
+    }
 }

@@ -258,4 +258,104 @@ class AndroidComponentsTest {
         assertEquals(2, Material.snackbar(new Text("Tela"), State.of(true), Material.Severity.INFO, "Oi")
                 .children().size());
     }
+
+    @Test void materialTextsFollowStates() {
+        var text = State.of("Um");
+        var alert = Material.alert(Material.Severity.INFO, "Aviso", text);
+        var row = (Row) alert.children().get(0);
+        assertEquals("Aviso", ((Text) row.children().get(0)).value());
+        var message = (Text) row.children().get(1).children().get(0);
+        var chip = (Text) Material.chip(text, Material.Severity.INFO).children().get(0);
+        var initials = State.of("ab");
+        var avatar = (Text) Material.avatar(initials).children().get(0);
+        var crumb = (Text) Material.breadcrumbs(State.of("Início"), text).children().get(2);
+        assertEquals("AB", avatar.value());
+
+        text.set("Dois");
+        initials.set("cd");
+        assertEquals("Dois", message.value());
+        assertEquals("Dois", chip.value());
+        assertEquals("Dois", crumb.value());
+        assertEquals("CD", avatar.value());
+
+        var blank = State.of(" ");
+        assertThrows(IllegalArgumentException.class, () -> Material.alert(Material.Severity.INFO, blank));
+        assertThrows(IllegalArgumentException.class, () -> Material.chip(blank, Material.Severity.INFO));
+        assertThrows(IllegalArgumentException.class, () -> Material.avatar(State.of("ABCD")));
+        assertThrows(IllegalArgumentException.class, () -> Material.breadcrumbs());
+        assertThrows(IllegalArgumentException.class, () -> Material.switchControl(blank, State.of(true)));
+    }
+
+    @Test void materialBadgeFollowsTheCount() {
+        var count = State.of(0);
+        var badge = Material.badge(new Text("x"), count);
+        var show = find(badge, megalodonte.Show.class);
+        var number = find(show, Text.class);
+        assertFalse(show.condition().get());
+        count.set(120);
+        assertTrue(show.condition().get());
+        assertEquals("99+", number.value());
+        count.set(null);
+        assertFalse(show.condition().get());
+    }
+
+    @Test void materialSwitchAndActionAreRebuiltWithTheNewLabel() {
+        var label = State.of("Ligar");
+        var on = State.of(true);
+        var list = find(Material.switchControl(label, on), megalodonte.ForEach.class);
+        assertEquals("Ligar", ((megalodonte.components.Switch) list.components().get(0)).accessibleLabel());
+        label.set("Desligar");
+        list.refresh();
+        var rebuilt = (megalodonte.components.Switch) list.components().get(0);
+        assertEquals("Desligar", rebuilt.accessibleLabel());
+        assertSame(on, rebuilt.state());
+
+        var action = find(Material.floatingActionButton(AndroidIcon.ADD, label, () -> { }), megalodonte.ForEach.class);
+        assertEquals("Desligar", ((Button) action.components().get(0)).accessibleLabel());
+    }
+
+    @Test void snackbarMessageMayBeBlankWhileClosed() {
+        var message = State.of("");
+        var snackbar = Material.snackbar(new Text("Tela"), State.of(false), Material.Severity.INFO, message, 3000);
+        var show = find(snackbar, megalodonte.Show.class);
+        message.set("Salvo");
+        assertInstanceOf(AutoDismiss.class, show.condition());
+        assertEquals("Salvo", ((Text) show.trueContent().children().get(0).children().get(1).children().get(0)).value());
+        assertThrows(IllegalArgumentException.class, () -> Material.snackbar(
+                new Text("Tela"), State.of(false), Material.Severity.INFO, " ", 3000));
+    }
+
+    @Test void autoDismissClosesReopensAndStopsWithTheScreen() {
+        var pending = new java.util.ArrayList<Runnable>();
+        var open = State.of(true);
+        var shown = new java.util.ArrayList<Boolean>();
+        var visible = new AutoDismiss(open, 3000, (task, delay) -> {
+            assertEquals(3000, delay);
+            pending.add(task);
+            return () -> pending.remove(task);
+        });
+
+        var subscription = visible.observe(shown::add);
+        assertEquals(1, pending.size());
+        pending.get(0).run();
+        assertFalse(open.get());
+        open.set(true);
+        assertEquals(1, pending.size());
+        open.set(false);
+        assertEquals(0, pending.size());
+        open.set(true);
+        subscription.close();
+        assertEquals(0, pending.size());
+        assertEquals(List.of(true, false, true, false, true), shown);
+    }
+
+    private static <T extends megalodonte.base.components.Component> T find(
+            megalodonte.base.components.Component root, Class<T> type) {
+        if (type.isInstance(root)) return type.cast(root);
+        for (var child : root.children()) {
+            T found = find(child, type);
+            if (found != null) return found;
+        }
+        return null;
+    }
 }

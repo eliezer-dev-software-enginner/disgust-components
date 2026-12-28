@@ -19,8 +19,14 @@ The new switch, slider, radio group, accordion and tabs are implemented in
 `megalodonte-components`, where platform controls belong. They bind to
 Megalodonte `State` objects; Disgust only exposes them through a themed API.
 `Material.snackbar` is controlled by a boolean state and is placed over a screen
-component; the caller decides when to dismiss it. `Material.badge` renders a
-fixed count and caps display at `99+`.
+component; the caller dismisses it, or passes `durationMillis` to have it close
+by itself. `Material.badge` caps display at `99+`.
+
+Factories that show text also accept `ReadableState<String>`, and the component
+follows the state: `alert`, `chip`, `avatar`, `breadcrumbs`, `snackbar`,
+`floatingActionButton`, `accordion`, `tabs` (through `Material.TabPage`),
+`switchControl` and `radioGroup` (group name only). `badge` accepts
+`ReadableState<Integer>`. Only the value at creation is validated.
 
 ```java
 ThemeManager.setTheme(new DefaultTheme());
@@ -35,7 +41,7 @@ var controls = new Column().children(
 );
 ```
 
-On Android, `disgust.io.Material` has the same names and signatures for `alert`,
+On Android, `disgust.io.Material` has the same names and parameters for `alert`,
 `chip`, `badge`, `avatar`, `breadcrumbs`, `buttonGroup`, `floatingActionButton`,
 `divider`, `paper`, `snackbar`, `switchControl` and `progress`. `dialog`,
 `accordion`, `tabs`, `slider` and `radioGroup` are desktop-only until Megalodonte
