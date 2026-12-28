@@ -11,6 +11,7 @@ import megalodonte.base.theme.ThemeManager;
 import megalodonte.common_platform.ButtonStyle;
 import megalodonte.common_platform.ButtonVariant;
 import megalodonte.components.Button;
+import megalodonte.components.Card;
 import megalodonte.components.ResourceIcon;
 import megalodonte.components.Text;
 import megalodonte.components.inputs.Input;
@@ -357,5 +358,33 @@ class AndroidComponentsTest {
             if (found != null) return found;
         }
         return null;
+    }
+
+    @Test void alertDialogAsksOnASurfaceAndFollowsTheMessage() {
+        var open = State.of(true);
+        var message = State.of("Um item");
+        var confirm = ButtonsPack.TextButton("Limpar", ButtonVariant.DANGER, () -> { });
+        var dismiss = ButtonsPack.TextButton("Cancelar", ButtonVariant.PRIMARY, () -> open.set(false));
+        var dialog = Material.alertDialog(open, "Limpar?", message, confirm, dismiss);
+        assertSame(open, dialog.visible());
+        var card = (Card) dialog.content();
+        assertEquals(ThemeManager.theme().colors().surface(), card.props().getBgColor());
+        var parts = card.children().get(0).children();
+        assertEquals("Limpar?", ((Text) parts.get(0)).value());
+        message.set("Dois itens");
+        assertEquals("Dois itens", ((Text) parts.get(2)).value());
+        assertEquals(List.of(dismiss, confirm), parts.get(4).children());
+
+        dismiss.dispatchClick();
+        assertFalse(open.get());
+        open.set(true);
+        dialog.dismiss();
+        assertFalse(open.get());
+
+        assertThrows(IllegalArgumentException.class, () -> Material.alertDialog(open, " ", message, confirm, dismiss));
+        assertThrows(IllegalArgumentException.class, () -> Material.alertDialog(open, "a", State.of(""), confirm, dismiss));
+        assertThrows(NullPointerException.class, () -> Material.alertDialog(open, "a", message, null, dismiss));
+        assertThrows(NullPointerException.class, () -> Material.dialog(null, new Text("x")));
+        assertEquals("x", ((Text) Material.dialog(open, new Text("x")).content().children().get(0)).value());
     }
 }

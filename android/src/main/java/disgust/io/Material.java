@@ -7,7 +7,9 @@ import megalodonte.base.state.State;
 import megalodonte.base.theme.ThemeColors;
 import megalodonte.base.theme.ThemeManager;
 import megalodonte.components.Card;
+import megalodonte.components.Modal;
 import megalodonte.components.ProgressBar;
+import megalodonte.components.SpacerVertical;
 import megalodonte.components.Switch;
 import megalodonte.components.Text;
 import megalodonte.components.Button;
@@ -33,7 +35,7 @@ import java.util.Objects;
  * <p>Factories that show text also accept a {@link ReadableState}: the component follows the state
  * without being rebuilt by the caller. In those overloads only the value at creation is validated;
  * keep later values non-null and non-blank.</p>
- * <p>The desktop {@code dialog}, {@code accordion}, {@code tabs}, {@code slider} and
+ * <p>The desktop {@code accordion}, {@code tabs}, {@code slider} and
  * {@code radioGroup} are not here: Megalodonte Android has no component for them yet.</p>
  */
 public final class Material {
@@ -151,6 +153,54 @@ public final class Material {
                 new Column(new ColumnProps().fillWidth()).children(message)),
                 new CardProps().bgColor(colors().surface()).borderColor(accent(severity))
                         .borderWidth(1).borderRadius(6).paddingAll(12).fillWidth());
+    }
+
+    /**
+     * Creates a popup over the screen whose content is placed on a {@link #paper(Component)} surface.
+     * Set the state to true to open it; a tap outside, the system Back or setting it to false closes
+     * it. It can go anywhere in the screen tree and takes no space there.
+     * @param open caller-owned visibility flag
+     * @param content dialog body
+     * @return the popup
+     * @throws NullPointerException when {@code open} or {@code content} is null
+     */
+    public static Modal dialog(State<Boolean> open, Component content) {
+        return new Modal(Objects.requireNonNull(open, "open"), paper(content));
+    }
+
+    /**
+     * Creates a popup that asks for a decision, like the Jetpack Compose {@code AlertDialog}: title,
+     * message and two buttons at the end, on the theme surface color. It opens and closes as
+     * {@link #dialog(State, Component)}. The buttons do not close it by themselves, so their actions
+     * must set {@code open} to false.
+     * <pre>{@code
+     * Material.alertDialog(open, "Clear the list?", message,
+     *         ButtonsPack.TextButton("Clear", ButtonVariant.DANGER, this::clear),
+     *         ButtonsPack.TextButton("Cancel", ButtonVariant.PRIMARY, () -> open.set(false)));
+     * }</pre>
+     * @param open caller-owned visibility flag
+     * @param title short question or statement
+     * @param messageState caller-owned details; the current value must not be blank
+     * @param confirm button that accepts, placed last
+     * @param dismiss button that refuses, placed before {@code confirm}
+     * @return the popup
+     * @throws IllegalArgumentException when the title or the current message is null or blank
+     * @throws NullPointerException when another argument is null
+     */
+    public static Modal alertDialog(State<Boolean> open, String title, ReadableState<String> messageState,
+                                    Button confirm, Button dismiss) {
+        if (title == null || title.isBlank()) throw new IllegalArgumentException("title must not be blank");
+        requireText(messageState, "message");
+        Objects.requireNonNull(confirm, "confirm");
+        Objects.requireNonNull(dismiss, "dismiss");
+        return new Modal(Objects.requireNonNull(open, "open"), new Card(
+                new Column(new ColumnProps().fillWidth()).children(
+                        new Text(title, new TextProps().fontSize(20).bold().textColor(colors().textPrimary())),
+                        new SpacerVertical(12),
+                        new Text(messageState, new TextProps().fontSize(14).textColor(colors().textSecondary())),
+                        new SpacerVertical(20),
+                        new Row(new RowProps().fillWidth().spacingOf(8).rightHorizontally()).children(dismiss, confirm)),
+                new CardProps().fillWidth().elevation(0).bgColor(colors().surface()).borderRadius(24).paddingAll(24)));
     }
 
     /**
