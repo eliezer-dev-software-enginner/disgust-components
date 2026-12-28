@@ -569,6 +569,22 @@ td code, .inline-code {
 
 .preview-dialog button,
 .preview-image-selector button { justify-self: end; padding: 7px 12px; }
+/* Popup do Android: tela escurecida atrás do cartão. */
+.preview-alert-dialog {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 360px;
+    padding: 72px 22px;
+    border-radius: 12px;
+    background: linear-gradient(#02294b 0 48px, #7d7e80 48px);
+}
+.preview-alert-dialog-card { display: grid; gap: 12px; width: 100%; padding: 24px; border-radius: 24px; background: white; }
+.preview-alert-dialog-card strong { font-size: 20px; }
+.preview-alert-dialog-card span { color: #64748b; font-size: 14px; }
+.preview-alert-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+.preview-alert-dialog-actions button { padding: 10px 16px; border: 0; background: transparent; box-shadow: none; color: var(--primary); }
+.preview-alert-dialog-actions button.danger { color: #ef4444; }
 .preview-snackbar { padding: 12px 16px; border-radius: 6px; background: #1f2937; color: white; }
 
 .preview-accordion { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 6px; }

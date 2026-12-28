@@ -202,9 +202,13 @@
       "description": "alertDialog abre sobre a tela; tocar fora ou voltar também fecha.",
       "preview": [
         {
-          "control": "dialog",
+          "control": "alertDialog",
           "title": "Confirmar exclusão",
-          "text": "Esta ação precisa de confirmação."
+          "text": "Esta ação precisa de confirmação.",
+          "options": [
+            "Cancelar",
+            "Excluir"
+          ]
         }
       ],
       "code": "var open = State.of(false);\nvar message = State.of(\"Esta ação precisa de confirmação.\");\n\nvar dialog = Material.alertDialog(open, \"Confirmar exclusão\", message,\n        ButtonsPack.TextButton(\"Excluir\", ButtonVariant.DANGER, this::delete),\n        ButtonsPack.TextButton(\"Cancelar\", ButtonVariant.PRIMARY, () -> open.set(false)));"
