@@ -291,10 +291,12 @@ class AndroidComponentsTest {
         var count = State.of(0);
         var badge = Material.badge(new Text("x"), count);
         var show = find(badge, megalodonte.Show.class);
-        var number = find(show, Text.class);
         assertFalse(show.condition().get());
         count.set(120);
         assertTrue(show.condition().get());
+        // The runtime builds the marker the first time it is shown.
+        show.buildActive();
+        var number = find(show, Text.class);
         assertEquals("99+", number.value());
         count.set(null);
         assertFalse(show.condition().get());
@@ -317,10 +319,13 @@ class AndroidComponentsTest {
 
     @Test void snackbarMessageMayBeBlankWhileClosed() {
         var message = State.of("");
-        var snackbar = Material.snackbar(new Text("Tela"), State.of(false), Material.Severity.INFO, message, 3000);
+        var open = State.of(false);
+        var snackbar = Material.snackbar(new Text("Tela"), open, Material.Severity.INFO, message, 3000);
         var show = find(snackbar, megalodonte.Show.class);
         message.set("Salvo");
         assertInstanceOf(AutoDismiss.class, show.condition());
+        open.set(true);
+        show.buildActive();
         assertEquals("Salvo", ((Text) show.trueContent().children().get(0).children().get(1).children().get(0)).value());
         assertThrows(IllegalArgumentException.class, () -> Material.snackbar(
                 new Text("Tela"), State.of(false), Material.Severity.INFO, " ", 3000));
