@@ -106,8 +106,25 @@ public final class Material {
      * @throws NullPointerException when {@code severity} is null
      */
     public static Card alert(Severity severity, String message) {
+        return alert(severity, Objects.requireNonNull(severity, "severity").name(), message);
+    }
+
+    /**
+     * Creates an alert with a fixed message and a title of its own in place of the severity name, e.g.
+     * to show it in the user's language; otherwise the same as {@link #alert(Severity, String)}.
+     * <pre>{@code
+     * Material.alert(Material.Severity.SUCCESS, "Sucesso", "Dados salvos.");
+     * }</pre>
+     * @param severity importance, which picks the accent color
+     * @param title bold text before the message; it should state the importance
+     * @param message text of the alert
+     * @return the alert card
+     * @throws IllegalArgumentException when {@code message} is null or blank
+     * @throws NullPointerException when {@code severity} is null
+     */
+    public static Card alert(Severity severity, String title, String message) {
         if (message == null || message.isBlank()) throw new IllegalArgumentException("message must not be blank");
-        return alert(severity, severity.name(), new Text(message, new TextProps().textColor(colors().textPrimary())));
+        return alert(severity, title, new Text(message, new TextProps().textColor(colors().textPrimary())));
     }
 
     /**
@@ -515,8 +532,45 @@ public final class Material {
      */
     public static Stack snackbar(Component content, State<Boolean> open, Severity severity,
                                  ReadableState<String> message, long durationMillis) {
-        Objects.requireNonNull(severity, "severity");
-        return snackbar(content, open, alert(severity, severity.name(), new Text(
+        return snackbar(content, open, severity, Objects.requireNonNull(severity, "severity").name(), message,
+                durationMillis);
+    }
+
+    /**
+     * Places a message that closes itself, with a title of its own in place of the severity name, e.g.
+     * to show it in the user's language; otherwise the same as
+     * {@link #snackbar(Component, State, Severity, String, long)}.
+     * @param content component the message is laid over
+     * @param open caller-owned visibility flag; set to false when the time is up
+     * @param severity importance, which picks the accent color
+     * @param title bold text before the message; it should state the importance
+     * @param message text of the message; must not be blank
+     * @param durationMillis time on screen, in milliseconds; zero or less disables the timeout
+     * @return a Stack with the content and the conditional alert
+     * @throws NullPointerException when {@code content}, {@code open} or {@code severity} is null
+     * @throws IllegalArgumentException when {@code message} is null or blank
+     */
+    public static Stack snackbar(Component content, State<Boolean> open, Severity severity, String title,
+                                 String message, long durationMillis) {
+        return snackbar(content, open, alert(severity, title, message), durationMillis);
+    }
+
+    /**
+     * Places a message that closes itself, with a title of its own and text that follows a state;
+     * otherwise the same as {@link #snackbar(Component, State, Severity, ReadableState, long)}.
+     * @param content component the message is laid over
+     * @param open caller-owned visibility flag; set to false when the time is up
+     * @param severity importance, which picks the accent color
+     * @param title bold text before the message; it should state the importance
+     * @param message caller-owned text of the message; its values must not be null
+     * @param durationMillis time on screen, in milliseconds; zero or less disables the timeout
+     * @return a Stack with the content and the conditional alert
+     * @throws NullPointerException when {@code content}, {@code open}, {@code severity} or
+     * {@code message} is null
+     */
+    public static Stack snackbar(Component content, State<Boolean> open, Severity severity, String title,
+                                 ReadableState<String> message, long durationMillis) {
+        return snackbar(content, open, alert(severity, title, new Text(
                 Objects.requireNonNull(message, "message"), new TextProps().textColor(colors().textPrimary()))),
                 durationMillis);
     }
