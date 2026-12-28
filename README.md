@@ -65,6 +65,14 @@ outlined button with a small circle in its top right corner. The circle appears
 while either state is true, as in amigo-pdf's “Sobrescrever” action. Desktop
 accepts `RunnableThrowing` for the action; Android accepts `Runnable`.
 
+`Carousel.of(slides, current, props)` is available on Android only. It shows
+images one at a time with a text and page indicators, changes slide by dragging
+and, with `autoPlayMillis`, by itself while the screen shows it. The image box
+defaults to 300 x 300 dp and does not shrink on narrow screens; set it with
+`imageSize`. Automatic advance is off by default because it also runs during a
+drag and while the app is in the background, and screen readers may announce each
+new text. `navigationButtons(previous, next)` adds an alternative to dragging.
+
 `AndroidIcon` uses drawables supplied by Android. Custom vector drawables from
 the consuming app use the same factory:
 
