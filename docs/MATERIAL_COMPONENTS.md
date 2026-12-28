@@ -44,7 +44,9 @@ var controls = new Column().children(
 On Android, `disgust.io.Material` has the same names and parameters for `alert`,
 `chip`, `badge`, `avatar`, `breadcrumbs`, `buttonGroup`, `floatingActionButton`,
 `divider`, `paper`, `dialog`, `snackbar`, `switchControl` and `progress`. It also
-has `alertDialog`, a popup with title, message and two buttons. `accordion`, `tabs`, `slider` and `radioGroup` are desktop-only until Megalodonte
+has `alertDialog`, a popup with title, message and two buttons, and lets every
+`alert` and self-closing `snackbar` replace the severity name with a title of
+their own, e.g. in the user's language. `accordion`, `tabs`, `slider` and `radioGroup` are desktop-only until Megalodonte
 Android has those controls. `disgust.io.Carousel` is the opposite: it is
 Android-only because it depends on the framework `Swipeable`. It pages through
 images and is unrelated to `slider`, which picks a number.

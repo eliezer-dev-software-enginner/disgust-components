@@ -331,6 +331,24 @@ class AndroidComponentsTest {
                 new Text("Tela"), State.of(false), Material.Severity.INFO, " ", 3000));
     }
 
+    @Test void alertsAndSnackbarsAcceptATitleOfTheirOwn() {
+        var alert = Material.alert(Material.Severity.SUCCESS, "Sucesso", "Dados salvos");
+        assertEquals("Sucesso", ((Text) alert.children().get(0).children().get(0)).value());
+        assertEquals("SUCCESS", ((Text) Material.alert(Material.Severity.SUCCESS, "Dados salvos")
+                .children().get(0).children().get(0)).value());
+        assertThrows(IllegalArgumentException.class, () -> Material.alert(Material.Severity.ERROR, "Erro", " "));
+
+        for (var snackbar : List.of(
+                Material.snackbar(new Text("Tela"), State.of(true), Material.Severity.ERROR, "Erro", "Falhou", 3000),
+                Material.snackbar(new Text("Tela"), State.of(true), Material.Severity.ERROR, "Erro", State.of("Falhou"), 3000))) {
+            var show = find(snackbar, megalodonte.Show.class);
+            show.buildActive();
+            var row = show.trueContent().children().get(0);
+            assertEquals("Erro", ((Text) row.children().get(0)).value());
+            assertEquals("Falhou", ((Text) row.children().get(1).children().get(0)).value());
+        }
+    }
+
     @Test void autoDismissClosesReopensAndStopsWithTheScreen() {
         var pending = new java.util.ArrayList<Runnable>();
         var open = State.of(true);
