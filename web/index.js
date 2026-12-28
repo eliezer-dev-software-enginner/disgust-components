@@ -224,6 +224,10 @@ function renderPreviewInput(item) {
             return `<div class="preview-paper"><strong>${escapeHtml(tc(item.title))}</strong><span>${escapeHtml(tc(item.text || ""))}</span></div>`;
         case "dialog":
             return `<div class="preview-dialog"><strong>${escapeHtml(tc(item.title))}</strong><span>${escapeHtml(tc(item.text))}</span><button>${t("close")}</button></div>`;
+        case "alertDialog": {
+            const [dismiss, confirm] = item.options;
+            return `<div class="preview-alert-dialog"><div class="preview-alert-dialog-card"><strong>${escapeHtml(tc(item.title))}</strong><span>${escapeHtml(tc(item.text))}</span><div class="preview-alert-dialog-actions"><button>${escapeHtml(tc(dismiss))}</button><button class="danger">${escapeHtml(tc(confirm))}</button></div></div></div>`;
+        }
         case "snackbar":
             return `<div class="preview-snackbar">${escapeHtml(tc(item.text))}</div>`;
         case "accordion":

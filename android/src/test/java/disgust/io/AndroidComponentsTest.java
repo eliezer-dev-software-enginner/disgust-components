@@ -11,6 +11,7 @@ import megalodonte.base.theme.ThemeManager;
 import megalodonte.common_platform.ButtonStyle;
 import megalodonte.common_platform.ButtonVariant;
 import megalodonte.components.Button;
+import megalodonte.components.Card;
 import megalodonte.components.ResourceIcon;
 import megalodonte.components.Text;
 import megalodonte.components.inputs.Input;
@@ -290,10 +291,12 @@ class AndroidComponentsTest {
         var count = State.of(0);
         var badge = Material.badge(new Text("x"), count);
         var show = find(badge, megalodonte.Show.class);
-        var number = find(show, Text.class);
         assertFalse(show.condition().get());
         count.set(120);
         assertTrue(show.condition().get());
+        // The runtime builds the marker the first time it is shown.
+        show.buildActive();
+        var number = find(show, Text.class);
         assertEquals("99+", number.value());
         count.set(null);
         assertFalse(show.condition().get());
@@ -316,10 +319,13 @@ class AndroidComponentsTest {
 
     @Test void snackbarMessageMayBeBlankWhileClosed() {
         var message = State.of("");
-        var snackbar = Material.snackbar(new Text("Tela"), State.of(false), Material.Severity.INFO, message, 3000);
+        var open = State.of(false);
+        var snackbar = Material.snackbar(new Text("Tela"), open, Material.Severity.INFO, message, 3000);
         var show = find(snackbar, megalodonte.Show.class);
         message.set("Salvo");
         assertInstanceOf(AutoDismiss.class, show.condition());
+        open.set(true);
+        show.buildActive();
         assertEquals("Salvo", ((Text) show.trueContent().children().get(0).children().get(1).children().get(0)).value());
         assertThrows(IllegalArgumentException.class, () -> Material.snackbar(
                 new Text("Tela"), State.of(false), Material.Severity.INFO, " ", 3000));
@@ -357,5 +363,33 @@ class AndroidComponentsTest {
             if (found != null) return found;
         }
         return null;
+    }
+
+    @Test void alertDialogAsksOnASurfaceAndFollowsTheMessage() {
+        var open = State.of(true);
+        var message = State.of("Um item");
+        var confirm = ButtonsPack.TextButton("Limpar", ButtonVariant.DANGER, () -> { });
+        var dismiss = ButtonsPack.TextButton("Cancelar", ButtonVariant.PRIMARY, () -> open.set(false));
+        var dialog = Material.alertDialog(open, "Limpar?", message, confirm, dismiss);
+        assertSame(open, dialog.visible());
+        var card = (Card) dialog.content();
+        assertEquals(ThemeManager.theme().colors().surface(), card.props().getBgColor());
+        var parts = card.children().get(0).children();
+        assertEquals("Limpar?", ((Text) parts.get(0)).value());
+        message.set("Dois itens");
+        assertEquals("Dois itens", ((Text) parts.get(2)).value());
+        assertEquals(List.of(dismiss, confirm), parts.get(4).children());
+
+        dismiss.dispatchClick();
+        assertFalse(open.get());
+        open.set(true);
+        dialog.dismiss();
+        assertFalse(open.get());
+
+        assertThrows(IllegalArgumentException.class, () -> Material.alertDialog(open, " ", message, confirm, dismiss));
+        assertThrows(IllegalArgumentException.class, () -> Material.alertDialog(open, "a", State.of(""), confirm, dismiss));
+        assertThrows(NullPointerException.class, () -> Material.alertDialog(open, "a", message, null, dismiss));
+        assertThrows(NullPointerException.class, () -> Material.dialog(null, new Text("x")));
+        assertEquals("x", ((Text) Material.dialog(open, new Text("x")).content().children().get(0)).value());
     }
 }
