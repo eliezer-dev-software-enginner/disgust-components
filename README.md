@@ -47,8 +47,8 @@ Megalodonte Android bridge:
 ```kotlin
 repositories { google(); mavenCentral(); maven { url = uri("https://jitpack.io") } }
 dependencies {
-    implementation("com.github.eliezer-dev-software-enginner.megalodonte-android:megalodonte-bridge-android:0.0.5")
-    implementation("com.github.eliezer-dev-software-enginner.disgust-components:disgust-components-android:0.0.6")
+    implementation("com.github.eliezer-dev-software-enginner.megalodonte-android:megalodonte-bridge-android:0.0.7")
+    implementation("com.github.eliezer-dev-software-enginner.disgust-components:disgust-components-android:0.0.7")
 }
 ```
 
@@ -94,7 +94,7 @@ Android renderer.
 
 `desktop/icons` is a separate Gradle subproject and Java module
 (`disgust.icons`), published on JitPack as
-`com.github.eliezer-dev-software-enginner.disgust-components:disgust-icons:0.0.6`.
+`com.github.eliezer-dev-software-enginner.disgust-components:disgust-icons:0.0.7`.
 Its Maven Local coordinate remains `disgust:disgust-icons:1.0.0-beta`. It depends
 on `megalodonte-base-desktop` and JavaFX without depending on the Desktop
 components artifact or
@@ -236,7 +236,7 @@ Desktop applications normally consume the independently tagged JitPack module:
 ```kotlin
 repositories { mavenCentral(); maven { url = uri("https://jitpack.io") } }
 dependencies {
-    implementation("com.github.eliezer-dev-software-enginner.disgust-components:distust-io-components:0.0.6")
+    implementation("com.github.eliezer-dev-software-enginner.disgust-components:distust-io-components:0.0.7")
 }
 ```
 
