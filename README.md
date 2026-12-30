@@ -282,8 +282,16 @@ therefore in its aggregate tasks as well. Showcase tests generate previews in
 ```
 
 The second command publishes the Desktop components, Desktop icons and Android
-components artifacts to Maven Local. Applications that only need Desktop icons
-locally can use:
+components artifacts to Maven Local. To publish only one platform library, use
+the corresponding module task:
+
+```powershell
+./gradlew.bat :desktop:publishToMavenLocal
+./gradlew.bat :desktop:icons:publishToMavenLocal
+./gradlew.bat :android:publishToMavenLocal
+```
+
+Applications that only need Desktop icons locally can use:
 
 ```kotlin
 implementation("disgust:disgust-icons:1.0.0-beta")
