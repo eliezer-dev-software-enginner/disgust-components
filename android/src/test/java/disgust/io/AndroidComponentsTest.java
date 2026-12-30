@@ -349,6 +349,27 @@ class AndroidComponentsTest {
         }
     }
 
+    @Test void alertsAcceptAnActionAfterTheMessage() {
+        var clicks = new AtomicInteger();
+        java.util.function.Supplier<Button> undo = () -> ButtonsPack.TextButton("Desfazer", ButtonVariant.SUCCESS, clicks::incrementAndGet);
+        var message = State.of("Removido");
+        var severity = Material.Severity.SUCCESS;
+        String[] titles = {"SUCCESS", "Sucesso", "SUCCESS", "Sucesso"};
+        var alerts = List.of(Material.alert(severity, "Removido", undo.get()),
+                Material.alert(severity, "Sucesso", "Removido", undo.get()),
+                Material.alert(severity, message, undo.get()), Material.alert(severity, "Sucesso", message, undo.get()));
+        for (int i = 0; i < titles.length; i++) {
+            var row = alerts.get(i).children().get(0);
+            var texts = row.children().get(0).children().get(0);
+            assertEquals(titles[i], ((Text) texts.children().get(0)).value());
+            assertEquals("Removido", ((Text) texts.children().get(1).children().get(0)).value());
+            ((Button) row.children().get(1)).dispatchClick();
+            assertEquals(i + 1, clicks.get());
+        }
+        assertThrows(NullPointerException.class, () -> Material.alert(severity, "x", (Button) null));
+        assertThrows(IllegalArgumentException.class, () -> Material.alert(severity, " ", undo.get()));
+    }
+
     @Test void autoDismissClosesReopensAndStopsWithTheScreen() {
         var pending = new java.util.ArrayList<Runnable>();
         var open = State.of(true);
