@@ -157,19 +157,117 @@ public final class Material {
     }
 
     /**
-     * Builds the card shared by the alerts and snackbars.
+     * Creates an alert with an action at the right end, after the message, such as a button to undo or
+     * retry; otherwise the same as {@link #alert(Severity, String)}. The message wraps in the width left
+     * by the action, so keep the action short. A tap on the action does not hide the alert.
+     * <pre>{@code
+     * Material.alert(Material.Severity.SUCCESS, "Item removed.",
+     *         ButtonsPack.TextButton("UNDO", new ButtonsPack.Props().variant(ButtonVariant.SUCCESS).small().onClick(this::undo)));
+     * }</pre>
+     * @param severity importance, which picks the accent color
+     * @param message text of the alert
+     * @param action component with its own click, usually a small text button
+     * @return the alert card
+     * @throws IllegalArgumentException when {@code message} is null or blank
+     * @throws NullPointerException when {@code severity} or {@code action} is null
+     */
+    public static Card alert(Severity severity, String message, Component action) {
+        return alert(severity, Objects.requireNonNull(severity, "severity").name(), message, action);
+    }
+
+    /**
+     * Creates an alert with a title of its own and an action; see
+     * {@link #alert(Severity, String, String)} and {@link #alert(Severity, String, Component)}.
+     * @param severity importance, which picks the accent color
+     * @param title bold text before the message; it should state the importance
+     * @param message text of the alert
+     * @param action component with its own click, usually a small text button
+     * @return the alert card
+     * @throws IllegalArgumentException when {@code message} is null or blank
+     * @throws NullPointerException when {@code severity} or {@code action} is null
+     */
+    public static Card alert(Severity severity, String title, String message, Component action) {
+        if (message == null || message.isBlank()) throw new IllegalArgumentException("message must not be blank");
+        return alertCard(severity, withAction(alertText(severity, title,
+                new Text(message, new TextProps().textColor(colors().textPrimary()))), action));
+    }
+
+    /**
+     * Creates an alert with an action whose message follows a state; see
+     * {@link #alert(Severity, ReadableState)} and {@link #alert(Severity, String, Component)}.
+     * @param severity importance, which picks the accent color and the bold label
+     * @param messageState caller-owned message; its current value must not be blank
+     * @param action component with its own click, usually a small text button
+     * @return the alert card
+     * @throws IllegalArgumentException when the current message is null or blank
+     * @throws NullPointerException when an argument is null
+     */
+    public static Card alert(Severity severity, ReadableState<String> messageState, Component action) {
+        return alert(severity, Objects.requireNonNull(severity, "severity").name(), messageState, action);
+    }
+
+    /**
+     * Creates an alert with a title of its own and an action, whose message follows a state; see
+     * {@link #alert(Severity, String, ReadableState)} and {@link #alert(Severity, String, Component)}.
+     * @param severity importance, which picks the accent color
+     * @param title bold text before the message; it should state the importance
+     * @param messageState caller-owned message; its current value must not be blank
+     * @param action component with its own click, usually a small text button
+     * @return the alert card
+     * @throws IllegalArgumentException when the current message is null or blank
+     * @throws NullPointerException when {@code severity}, {@code messageState} or {@code action} is null
+     */
+    public static Card alert(Severity severity, String title, ReadableState<String> messageState, Component action) {
+        requireText(messageState, "message");
+        return alertCard(severity, withAction(alertText(severity, title,
+                new Text(messageState, new TextProps().textColor(colors().textPrimary()))), action));
+    }
+
+    /**
+     * Builds the alert without an action, shared with the snackbars.
      * @param severity importance, which picks the accent color
      * @param title bold text before the message
      * @param message message already styled
      * @return the alert card
      */
     private static Card alert(Severity severity, String title, Text message) {
-        return new Card(new Row(new RowProps().spacingOf(8).fillWidth()).children(
+        return alertCard(severity, alertText(severity, title, message));
+    }
+
+    /**
+     * Places the title before the message.
+     * @param severity importance, which picks the title color
+     * @param title bold text before the message
+     * @param message message already styled
+     * @return the row with both texts
+     */
+    private static Row alertText(Severity severity, String title, Text message) {
+        return new Row(new RowProps().spacingOf(8).fillWidth()).children(
                 new Text(title, new TextProps().bold().textColor(accent(severity))),
                 // Takes the width left by the title, so a long message wraps inside the card.
-                new Column(new ColumnProps().fillWidth()).children(message)),
-                new CardProps().bgColor(colors().surface()).borderColor(accent(severity))
-                        .borderWidth(1).borderRadius(6).paddingAll(12).fillWidth());
+                new Column(new ColumnProps().fillWidth()).children(message));
+    }
+
+    /**
+     * Places the action at the right end, vertically centered with the texts.
+     * @param text title and message
+     * @param action caller's component
+     * @return the row with the texts and the action
+     */
+    private static Row withAction(Row text, Component action) {
+        return new Row(new RowProps().spacingOf(8).fillWidth().centerVertically()).children(
+                new Column(new ColumnProps().fillWidth()).children(text), Objects.requireNonNull(action, "action"));
+    }
+
+    /**
+     * Builds the bordered surface shared by the alerts.
+     * @param severity importance, which picks the border color
+     * @param content texts and the optional action
+     * @return the alert card
+     */
+    private static Card alertCard(Severity severity, Component content) {
+        return new Card(content, new CardProps().bgColor(colors().surface()).borderColor(accent(severity))
+                .borderWidth(1).borderRadius(6).paddingAll(12).fillWidth());
     }
 
     /**
